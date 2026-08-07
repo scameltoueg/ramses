@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f1210">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>RAMSES — Sherif's Hybrid Athlete Program</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23b8e26a'/%3E%3Cstop offset='1' stop-color='%235a7d2a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%23141a15' stroke='%232a332c' stroke-width='2'/%3E%3Cpath d='M12 52 L22 52 L52 12 L42 12 Z' fill='%23d9b45b' opacity='0.3'/%3E%3Crect x='16.5' y='6.5' width='31' height='47' rx='15.5' fill='none' stroke='%23d9b45b' stroke-width='2.4' opacity='0.9'/%3E%3Cline x1='25' y1='57.5' x2='39' y2='57.5' stroke='%23d9b45b' stroke-width='2.4'/%3E%3Ctext x='32.5' y='42' font-size='32' font-weight='900' font-style='italic' text-anchor='middle' fill='url(%23g)' font-family='Arial'%3ER%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0f1210; --card:#171c18; --card2:#1d2420; --line:#2a332c;
+    --text:#e8ece8; --muted:#9aa89e; --accent:#8fbf3f; --accent2:#5a7d2a;
+    --gold:#d9b45b; --red:#d97b5b; --blue:#6ba3c9; --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
+  body{background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.5; padding-top:calc(58px + env(safe-area-inset-top)); padding-bottom:40px;}
+  .wrap{max-width:640px; margin:0 auto; padding:14px 14px 20px;}
+  header.app{padding:8px 0 10px;}
+  .brand{display:flex; gap:10px; align-items:center;}
+  .brand .logo{width:42px; height:42px; flex-shrink:0;}
+  header.app h1{font-size:1.3rem; letter-spacing:.12em; font-style:italic; background:linear-gradient(120deg,#b8e26a,#5a7d2a); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
+  header.app .sub{font-size:.66rem; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); margin-top:-1px;}
+  .pointerbar{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;}
+  .chip{font-size:.72rem; padding:3px 10px; border:1px solid var(--line); border-radius:999px; color:var(--muted);}
+  .chip b{color:var(--accent); font-weight:700;}
+  .chip.deload{border-color:var(--gold); color:var(--gold);}
+  .banner{border-left:3px solid var(--gold); background:var(--card2); padding:10px 14px; border-radius:0 10px 10px 0; margin:12px 0; font-size:.85rem;}
+  .banner.ok{border-color:var(--accent);}
+  .banner.warn{border-color:var(--red);}
+  h2{font-size:1.15rem; margin:16px 0 10px;}
+  h3{font-size:.95rem; margin:16px 0 8px; color:var(--accent);}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px; margin-bottom:12px;}
+  .card.done{border-color:var(--accent2);}
+  .card.skipped{opacity:.55;}
+  .exhead{display:flex; justify-content:space-between; align-items:flex-start; gap:8px;}
+  .exname{font-weight:700; font-size:.98rem;}
+  .slotlabel{font-size:.68rem; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin-bottom:2px;}
+  .tag{display:inline-block; font-size:.64rem; text-transform:uppercase; letter-spacing:.06em; padding:2px 7px; border-radius:6px; font-weight:700; margin-left:6px; vertical-align:middle;}
+  .tag.power{background:#3a2f1a; color:var(--gold);}
+  .tag.strength{background:#25301c; color:var(--accent);}
+  .tag.hyp{background:#1c2a33; color:var(--blue);}
+  .tag.cond{background:#332119; color:var(--red);}
+  .target{font-size:.85rem; color:var(--text); margin-top:6px;}
+  .target b{color:var(--accent);}
+  .lasttime{font-size:.8rem; color:var(--muted); margin-top:4px;}
+  .lasttime b{color:var(--gold); font-weight:600;}
+  .note{font-size:.78rem; color:var(--muted); margin-top:4px;}
+  select.swap{background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 8px; font-size:16px; max-width:190px;}
+  .setrows{margin-top:10px; display:flex; flex-direction:column; gap:6px;}
+  .setrow{display:flex; gap:6px; align-items:center;}
+  .setrow .setnum{width:26px; font-size:.75rem; color:var(--muted); text-align:center;}
+  .setrow input{background:var(--bg); border:1px solid var(--line); border-radius:8px; color:var(--text); padding:11px 8px; width:88px; font-size:16px; text-align:center;}
+  .setrow input:focus{border-color:var(--accent2); outline:none;}
+  .setrow .x{color:var(--muted); font-size:.8rem;}
+  .setrow button.del{background:none; border:none; color:var(--muted); font-size:1rem; padding:4px 8px; cursor:pointer;}
+  .rowbtns{display:flex; gap:8px; margin-top:10px;}
+  button.mini{background:var(--card2); border:1px solid var(--line); color:var(--text); border-radius:9px; padding:10px 14px; font-size:.82rem; cursor:pointer; min-height:40px;}
+  button.mini:active{background:var(--accent2);}
+  button.mini.ghost{color:var(--muted);}
+  .checkitem{display:flex; align-items:flex-start; gap:10px;}
+  .checkitem input[type=checkbox]{width:22px; height:22px; accent-color:var(--accent); margin-top:2px; flex-shrink:0;}
+  .checkitem .body{flex:1;}
+  .checkitem input.notefield{background:var(--bg); border:1px solid var(--line); border-radius:8px; color:var(--text); padding:9px 10px; width:100%; font-size:16px; margin-top:6px;}
+  .bigbtn{display:block; width:100%; background:var(--accent); color:#10160c; border:none; border-radius:12px; padding:15px; font-size:1.05rem; font-weight:800; cursor:pointer; margin-top:14px;}
+  .bigbtn:disabled{background:var(--card2); color:var(--muted); border:1px solid var(--line);}
+  .bigbtn.secondary{background:var(--card2); color:var(--text); border:1px solid var(--line); font-weight:600;}
+  a.skiplink{display:block; text-align:center; color:var(--muted); font-size:.82rem; margin-top:10px; text-decoration:underline; cursor:pointer;}
+  nav.bottom{position:fixed; top:0; left:0; right:0; background:rgba(15,18,16,.97); border-bottom:1px solid var(--line); display:flex; z-index:2147483000; backdrop-filter:blur(8px); padding-top:env(safe-area-inset-top);}
+  nav.bottom button{flex:1; background:none; border:none; color:var(--muted); padding:9px 2px 10px; font-size:.68rem; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px;}
+  nav.bottom button .ico{font-size:1.15rem; line-height:1;}
+  nav.bottom button.active{color:var(--accent);}
+  section.page{display:none;}
+  section.page.show{display:block;}
+  table{width:100%; border-collapse:collapse; font-size:.82rem; margin:8px 0;}
+  th{color:var(--muted); text-align:left; font-weight:600; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; padding:6px 8px; border-bottom:1px solid var(--line);}
+  td{padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  td.cur{background:var(--card2); color:var(--accent); font-weight:700; border-radius:6px;}
+  details{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin-bottom:10px;}
+  details summary{cursor:pointer; font-size:.9rem; font-weight:600;}
+  details summary .muted{color:var(--muted); font-weight:400; font-size:.8rem;}
+  .muted{color:var(--muted);}
+  .small{font-size:.83rem;}
+  .settingrow{margin-bottom:14px;}
+  .settingrow label{display:block; font-size:.78rem; color:var(--muted); margin-bottom:4px;}
+  .settingrow input, .settingrow select{background:var(--bg); border:1px solid var(--line); border-radius:8px; color:var(--text); padding:11px 10px; font-size:16px; width:100%;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;}
+  .divider{border-top:1px solid var(--line); margin:20px 0;}
+  .histset{font-size:.8rem; color:var(--muted); padding:2px 0;}
+  .histset b{color:var(--text); font-weight:600;}
+  .prevweek{color:var(--gold);}
+  .blockbar{border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:12px; padding:10px 14px; margin:6px 0 4px; background:var(--card); display:flex; justify-content:space-between; align-items:center; gap:10px;}
+  .blockbar.bA{border-left-color:var(--blue);}
+  .blockbar.bB{border-left-color:var(--accent);}
+  .blockbar.bC{border-left-color:var(--gold);}
+  .blockbar.bD{border-left-color:var(--muted);}
+  .blockbar .bname{font-weight:800; font-size:.92rem;}
+  .blockbar .bdesc{font-size:.75rem; color:var(--muted); margin-top:1px;}
+  .blockbar .bwk{font-size:.72rem; color:var(--muted); white-space:nowrap; text-align:right;}
+  .blockbar .bwk b{color:var(--text);}
+  .locknote{font-size:.72rem; color:var(--gold); margin-top:4px;}
+  .resttimer{position:fixed; left:10px; right:10px; top:calc(env(safe-area-inset-top) + 56px); background:var(--card2); border:1px solid var(--accent2); border-radius:12px; padding:8px 12px; z-index:2147482999; display:none; align-items:center; gap:10px; box-shadow:0 6px 24px rgba(0,0,0,.55);}
+  .resttimer.on{display:flex;}
+  .resttimer.done{border-color:var(--gold); animation:rtpulse 1s infinite;}
+  @keyframes rtpulse{50%{background:#3a2f1a;}}
+  .resttimer .t{font-size:1.35rem; font-weight:800; font-variant-numeric:tabular-nums; color:var(--accent); min-width:64px;}
+  .resttimer.done .t{color:var(--gold);}
+  .resttimer .lbl{flex:1; font-size:.72rem; color:var(--muted); line-height:1.25;}
+  .resttimer button.mini{padding:7px 10px; min-height:34px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="app">
+    <div class="brand" onclick="showPage('today')" style="cursor:pointer;" title="Back to Today"><svg class="logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8e26a"/><stop offset="1" stop-color="#5a7d2a"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="#141a15" stroke="#2a332c" stroke-width="2"/><path d="M12 52 L22 52 L52 12 L42 12 Z" fill="#d9b45b" opacity="0.3"/><rect x="16.5" y="6.5" width="31" height="47" rx="15.5" fill="none" stroke="#d9b45b" stroke-width="2.4" opacity="0.9"/><line x1="25" y1="57.5" x2="39" y2="57.5" stroke="#d9b45b" stroke-width="2.4"/><text x="32.5" y="42" font-size="32" font-weight="900" font-style="italic" text-anchor="middle" fill="url(#rg)" font-family="-apple-system,Helvetica,Arial,sans-serif">R</text></svg><div><h1>RAMSES</h1><div class="sub">Resistance · Athleticism · Muscle · Speed · Endurance · Strength</div></div></div>
+    <div class="pointerbar" id="pointerbar"></div>
+  </header>
+  <div id="storagebanner"></div>
+  <section class="page" id="page-home"></section>
+  <section class="page show" id="page-today"></section>
+  <section class="page" id="page-history"></section>
+  <section class="page" id="page-week"></section>
+  <section class="page" id="page-blocks"></section>
+  <section class="page" id="page-settings"></section>
+</div>
+<nav class="bottom">
+  <button data-page="home"><span class="ico">⌂</span>Home</button>
+  <button class="active" data-page="today"><span class="ico">▶</span>Today</button>
+  <button data-page="week"><span class="ico">▦</span>Week</button>
+  <button data-page="blocks"><span class="ico">◫</span>Blocks</button>
+  <button data-page="history"><span class="ico">≡</span>History</button>
+  <button data-page="settings"><span class="ico">⚙</span>Settings</button>
+</nav>
+<div class="resttimer" id="resttimer"><div class="t">0:00</div><div class="lbl"></div><button class="mini" onclick="addRest(30)">+30s</button><button class="mini ghost" onclick="stopRest()">✕</button></div>
+<script>
+/* ============ STORAGE (safe: falls back to memory in previews) ============ */
+var mem = {};
+var store = (function(){
+  try { localStorage.setItem('__t','1'); localStorage.removeItem('__t'); return localStorage; }
+  catch(e){ return { getItem:function(k){return mem[k]||null;}, setItem:function(k,v){mem[k]=v;}, removeItem:function(k){delete mem[k];} }; }
+})();
+var PERSISTENT = (function(){ try { localStorage.setItem('__t','1'); localStorage.removeItem('__t'); return true; } catch(e){ return false; } })();
+
+var KEY = 'hab_tracker_v1';
+function defaultState(){
+  return {
+    version:1,
+    pointer:{cycle:1, week:1, day:1},
+    e1rms:{squat:null, bench:null, deadlift:null, chin:null, ohp:null},
+    slotChoices:{},        // slotId -> chosen exercise name
+    logs:[],               // completed sessions
+    draft:null,            // {key, items:{slotId:{ex, sets:[{w,r}], skipped, checked, note}}}
+    setupDone:false,
+    lastExport:0,
+    lastBackupNudge:0
+  };
+}
+var state = (function(){
+  try { var raw = store.getItem(KEY); if(raw) return JSON.parse(raw); } catch(e){}
+  return defaultState();
+})();
+function save(){ try{ store.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+/* ============ PROGRAM ENGINE ============ */
+var DAY_NAMES = {1:'Push A — Horizontal Press Strength',2:'Speed & Agility',3:'Legs A — Quad + Power',4:'Pull A — Strength',5:'Upper B — Vertical + Aesthetics + Tempo',6:'Legs B — Posterior + Power',7:'Zone 2 / Recovery'};
+var DAY_CNS = {1:'CNS mod-high · short',2:'CNS very high · short',3:'CNS high · long',4:'CNS mod-high · short',5:'CNS moderate · metabolic',6:'CNS high · long',7:'CNS very low'};
+
+function blockInfo(week){
+  if(week<=4)  return {code:'A', name:'Block A — BUILD (hypertrophy bias)', wk:week, deload:false};
+  if(week===5) return {code:'A', name:'Block A — DELOAD', wk:4, deload:true};
+  if(week<=9)  return {code:'B', name:'Block B — LOAD (strength/power)', wk:week-5, deload:false};
+  if(week===10)return {code:'B', name:'Block B — DELOAD', wk:4, deload:true};
+  if(week<=14) return {code:'C', name:'Block C — EXPRESS (athletic)', wk:week-10, deload:false};
+  return {code:'C', name:'Block C — DELOAD · end of cycle', wk:4, deload:true};
+}
+
+var BLOCK_META = {
+  A:{title:'BUILD', desc:'Hypertrophy bias — chase reps and pumps; strength maintained, power minimal'},
+  B:{title:'LOAD', desc:'Strength/power bias — heavy MM waves, dead-stops, contrast supersets'},
+  C:{title:'EXPRESS', desc:'Athletic bias — full speed ladder, crisp low-volume lifting'},
+  D:{title:'DELOAD', desc:'Half sets, −20% load, keep speed crisp · re-test e1RMs at week\'s end'}
+};
+function daysSince(ts){ return ts ? (Date.now()-ts)/86400000 : 99999; }
+function choiceKey(id){ var p=state.pointer, bi=blockInfo(p.week); return id+'#c'+p.cycle+bi.code; }
+function getChoice(id, menu, defEx){
+  var k=choiceKey(id);
+  if(state.slotChoices[k]) return state.slotChoices[k];
+  if(!menu || menu.length<2) return defEx;
+  var p=state.pointer, bi=blockInfo(p.week);
+  var idx = ((p.cycle-1) + 'ABC'.indexOf(bi.code)) % menu.length;
+  if(idx<0) idx=0;
+  return menu[idx];
+}
+
+var WAVE_A = [[12,10,10,8],[8,8,6,6],[8,6,6,4],[8,6,6,12]];
+var WAVE_B = [[5,4,4,3],[6,6,4,4],[6,4,4,2],[4,3,3,2]];
+var PCT_A  = [0.70,0.72,0.75,0.72];
+var PCT_B  = [0.83,0.85,0.90,0.88];
+
+function fmtWave(w){ return w.join('-'); }
+function loadHint(lift, pct, deload){
+  var e1 = state.e1rms[lift];
+  if(!e1) return '';
+  var p = deload ? pct*0.8 : pct;
+  var kg = Math.round(e1*p/2.5)*2.5;
+  return ' · top ~'+kg+' kg';
+}
+function mainScheme(lift, bi){
+  var wv, pct, note='';
+  if(bi.code==='A'){ wv = WAVE_A[bi.wk-1]; pct = PCT_A[bi.wk-1]; if(bi.wk===4) note='Last set = back-off AMRAP feel'; }
+  else if(bi.code==='B'){ wv = WAVE_B[bi.wk-1]; pct = PCT_B[bi.wk-1]; note='MM Strength wave — 3+ min rests'; }
+  else { wv = [4,4,4]; pct = 0.82; note='Express: crisp bar speed, stop 2 short'; }
+  if(bi.deload){ wv = wv.slice(0, Math.ceil(wv.length/2)); note='DELOAD: −20% load, keep speed'; }
+  return { target: fmtWave(wv)+' reps'+loadHint(lift,pct,bi.deload), sets:wv.length, note:note };
+}
+function accScheme(sets, reps, bi, failNote){
+  var s = sets + (bi.code==='A'?1:0) - (bi.code==='B'?1:0);
+  if(s<2) s=2;
+  if(bi.deload) s = Math.ceil(s/2);
+  var n = '';
+  if(bi.code==='A' && failNote) n = failNote;
+  if(bi.deload) n = 'Deload: easy effort';
+  return { target: s+' × '+reps, sets:s, note:n };
+}
+function fixed(sets,reps,bi,extra){
+  var s = bi.deload? Math.ceil(sets/2): sets;
+  return { target: s+' × '+reps, sets:s, note: extra||'' };
+}
+
+var REST_BY_TAG={ strength:{s:210,l:'3–6 min · full recovery'}, power:{s:105,l:'90 s–2 min · gated by speed'}, hyp:{s:105,l:'1.5–3 min'}, cond:{s:120,l:'as prescribed'} };
+function itemRest(it){ return it.rest || REST_BY_TAG[it.tag] || REST_BY_TAG.hyp; }
+
+/* Day templates. Item types: 'info' (text), 'check' (checkbox+note), 'sets' (loggable) */
+function dayTemplate(day, bi){
+  var t = [];
+  function info(txt){ t.push({type:'info', text:txt}); }
+  function check(id,label,detail){ t.push({type:'check', id:id, label:label, detail:detail||''}); }
+  function sets(id,slot,ex,menu,scheme,tag,rest){ t.push({type:'sets', id:id, slot:slot, ex:ex, menu:menu, scheme:scheme, tag:tag||'strength', rest:rest||null}); }
+
+  if(day===1){
+    info('Prep: alternating band rear-delt pulls · one-minute pushup · Grappler/Crusher (~6 min). Shoulder CARs only if cranky.');
+    sets('d1power','Power — athletic pushup','Plyo Push-ups',['Plyo Push-ups','Bear-Crawl Slam-Ball Pushups','DB Archer Pushups','Adjusted Planche Pushups','Landmine Fly Pushups'], fixed(2,'3–5 · max speed',bi, bi.code==='B'?'Contrast: superset with bench':''),'power');
+    sets('d1ds','Dead-stop press','Pin Press',['Pin Press','Floor Press','CG Block Bench Press'], {target:'1 × 3 @ ~85%'+loadHint('bench',0.85,bi.deload), sets:1, note:'Settle fully, drive max speed'},'strength');
+    sets('d1main','Main press','Flat Bench Press',['Flat Bench Press','CG Incline Bench Press'], mainScheme('bench',bi),'strength');
+    sets('d1hyp1','Hypertrophy press','SA Incline DB Press',['SA Incline DB Press','DB Incline Bench Press','Heavy-Deficit Bench SA KB Press'], accScheme(3,'8–10',bi),'hyp');
+    sets('d1fly','Fly slot','DB Floor Flys',['DB Floor Flys','Cable Chest Fly','Seated Cable Flies'], accScheme(2,'10–12',bi),'hyp',{s:75,l:'60–90 s'});
+    sets('d1delt','Delts SS','DB Lateral Raises ⇄ Rear-Delt Flies',['DB Lateral Raises ⇄ Rear-Delt Flies','Band Archer Laterals ⇄ Rear-Delt Pulls'], accScheme(3,'10–15 (failure OK)',bi),'hyp',{s:75,l:'60–90 s · rest after the pair'});
+    sets('d1tri','Triceps','Cable Triceps Extension',['Cable Triceps Extension','Weighted Dips','Eccentric Tricep Pushups','TRX Skull Crushers'], accScheme(2,'8–12',bi),'hyp',{s:75,l:'60–90 s'});
+  }
+  if(day===2){
+    info('Warm-up 10–15 min: jog → A-skips, scissor skips, banded high-knee switch, leg-cycling drills. Same drills every week — deliberately: speed is a skill (Judd: \"same drills for 15 years\"). Rests: ~20:1 rest-to-work, ≥3 min per all-out rep, accels 1–2 min. This is NOT cardio — fully fresh or don\'t sprint. Never within 48 h of heavy hams/adductors/Nordics. 40 yd is the template cap; 60–200 m at the same volume is fine if you have the space.');
+    info('Stairs done right: 20 continuous steps, cone every 2nd–3rd step. No hill or 20+ stairs? Sub the resisted/incline slot with (in order of preference): sled/prowler push · band-resisted sprint · max-incline treadmill sprint · weight-vest accelerations · repeat a short stair flight (even 10–12 steps).');
+    if(bi.code==='C' && !bi.deload){
+      var lad = {1:['Resisted accelerations 6 × 15–20 yd (sled push / band-resisted / max-incline treadmill — the stair-sprint substitute)','Stair jumps → or low-box jump-ups 4–6 × 4','High-knee runs 6 × 20–30 yd','Bulgarian split jumps 3 × 8–10/side'],
+                 2:['10-yd accelerations 4–6 ×','Incline/resisted sprints 4 × 15–20 yd','Sub-max high-knee 40s 2–4 ×','Drop jump to vertical 5–6 × 1'],
+                 3:['10-yd accelerations 4 ×','Sub-max 40s 2 ×','FULL 40-yd sprints 3 × (first full-speed week!)','Successive broad jumps 4 × 4'],
+                 4:['10-yd accelerations 4–6 ×','Sub-max 40s 2 ×','FULL 40-yd sprints 4–5 ×','Drop jump lunges / rear-foot banded split jumps 2–3 sets']}[bi.wk];
+      for(var i=0;i<lad.length;i++) check('d2c'+i, lad[i], '');
+      check('d2agil','Agility 10–15 min: pro-agility · W runs · crossover & square-up · two-in-two-out','');
+    } else if(bi.deload){
+      check('d2dl1','Deload: skips + drills crisp, 10-yd accelerations 4 ×','');
+      check('d2dl2','2 × sub-max 40s, nothing all-out','');
+    } else {
+      check('d2a','10-yd accelerations 5–6 × (walk-back rest)','');
+      check('d2b','Resisted acceleration slot 4–6 × 15–20 yd — sled/prowler push, band-resisted sprint, or max-incline treadmill sprint','');
+      check('d2c','Sub-max high-knee 40s 2–4 × (mechanics focus)','');
+      check('d2d','Agility 15–20 min: pick 2–3 — pro-agility · L-drill · box drill · dot drill · W runs','');
+    }
+    check('d2core','Finisher: reverse plank hip flexion / swing-leg tuck-ups / banded plank knee tucks — 2–3 sets','');
+  }
+  if(day===3){
+    info('Prep: MM leg circuit — slow walking lunges · moving side lunges · med-ball toss to RDL. ADD McGill Big 3 before the bar in Block B. Then pogo hops 4×20.');
+    sets('d3power','Ballistic','Trap-Bar Jump Squats',['Trap-Bar Jump Squats','DB Jump Squats','Slam-Ball Split Jumps','Successive Broad Jumps'], fixed(2,'5 · max intent',bi, bi.code==='B'?'Contrast: superset with squat':''),'power');
+    sets('d3ds','Dead-stop squat','Pin Squat',['Pin Squat','Box Squat','Banded Dead-Stop Zercher Squat'], {target:'1 × 3 @ ~85%'+loadHint('squat',0.85,bi.deload), sets:1, note:'Sit fully, explode up'},'strength');
+    sets('d3main','Main squat','Back Squat',['Back Squat','Zercher Wave Squats','Heels-Elevated Hack Squat'], mainScheme('squat',bi),'strength');
+    sets('d3lunge','Lunge slot','Walking Lunges',['Walking Lunges','FFE Rear Lunges','Bulgarian Split Squat','DB/Zercher Cossack Squats','Deficit Step-Ups'], accScheme(3,'6–8 /leg',bi),'hyp',{s:150,l:'2–3 min'});
+    sets('d3quad','Quad isolation','Leg Extensions',['Leg Extensions','Hack Sissy Squat','Banded Sissy Squat','Cannonball Squat'], accScheme(2,'10–12',bi, 'Block A: last set to failure OK'),'hyp',{s:75,l:'60–90 s'});
+    sets('d3calf','Calves (SS adductors)','Standing Calf Raises',['Standing Calf Raises','SL DB Calf Raises'], accScheme(3,'10–15',bi),'hyp',{s:75,l:'60–90 s · SS adductors'});
+    check('d3add','Adductors: Copenhagen planks 2 × 30 s/side (superset with calves)','');
+    sets('d3core','Core','Hanging Leg Raises',['Hanging Leg Raises','Hip Flexor Sit-Ups'], fixed(2,'8–12',bi),'hyp',{s:75,l:'60–90 s'});
+  }
+  if(day===4){
+    info('Prep: SA band rows · straight-arm pulldowns · rear-delt floor sweepers. ADD McGill Big 3 before dead-stop rows in Block B. Then fast jump rope 3–4 × 30 s.');
+    check('d4throw','OH med-ball throws 3 × 5 — throw as high as possible (posterior power)','');
+    sets('d4chin','Weighted chin-ups','Weighted Chin-Ups',['Weighted Chin-Ups','MM Chin Scheme (2×8 + failure)','Typewriter Pullups (assisted)'], (function(){ var s=mainScheme('chin',bi); s.note=(s.note?s.note+' · ':'')+'Dead hang every rep; log ADDED kg — hint reflects added-load e1RM, go much lighter on 10–12-rep weeks'; return s; })(),'strength');
+    sets('d4row','Dead-stop row','Pendlay Row',['Pendlay Row','SA DB Row (floor dead-stop)','Barbell Cheat Rows','KB Gorilla Rows'], {target:'1 × 3 heavy + 2 × 6–8'+loadHint('deadlift',0.35,false), sets:3, note:'Set 1 from dead stop, max pull speed'},'strength');
+    sets('d4csrow','Hypertrophy row','Chest-Supported Incline DB Row',['Chest-Supported Incline DB Row','CS Incline Upright Row','Seated Rows','Underhand Seated Rows'], accScheme(3,'8–12',bi),'hyp');
+    sets('d4pull','Pulldown','Strict Lat Pulldown',['Strict Lat Pulldown','Reverse-Grip Pulldowns','Neutral-Grip Pulldown'], accScheme(2,'10–12',bi,'Straight-arm pulldowns live on D5'),'hyp');
+    sets('d4iso','Face pulls ⇄ curls','Face Pulls ⇄ Cable Curls',['Face Pulls ⇄ Cable Curls','Band Rear-Delt Pulls ⇄ Banded KB Curls','Face Pulls ⇄ Seated DB Curls'], accScheme(2,'10–15',bi,'Hammers live on D5 — keep these supinated/cable'),'hyp',{s:75,l:'60–90 s · rest after the pair'});
+  }
+  if(day===5){
+    info('Prep: alternating band rear-delt pulls · banded rotational front raises · shoulder-tap pushups. External-rotation holds before overhead. This is the metabolic day — short rests, isolation to failure.');
+    sets('d5press','Vertical press','Standing Military Press',['Standing Military Press','KB SA Z Press','Kneeling Banded Landmine Press','SA DB Clean to Overhead'], (function(){ var wv=bi.deload?2:3; return {target:wv+' × 5'+loadHint('ohp',0.80,bi.deload), sets:wv, note:bi.code==='C'?'Express: keep crisp':''}; })(),'strength');
+    sets('d5inc','Incline DB press','Incline DB Press',['Incline DB Press','Incline DB Svend Press to Flys'], accScheme(3,'8–12',bi),'hyp');
+    sets('d5lat','Light lat dose','Cable Straight-Arm Pulldowns',['Cable Straight-Arm Pulldowns','Light Pulldown'], fixed(2,'10–12 · easy',bi,'Back was heavy yesterday — skip if D4 was brutal'),'hyp',{s:75,l:'60–90 s'});
+    sets('d5hp','High pulls','DB High Pulls',['DB High Pulls','Walking DB Alternate High Pulls','Hang High Pulls'], accScheme(2,'8–10',bi),'hyp');
+    sets('d5side','Laterals drop set','Seated Lateral Raise Drop Set',['Seated Lateral Raise Drop Set','Leaning SA DB Lateral','Seated Plate V Raises'], fixed(2,'12–15 + drop',bi),'hyp',{s:75,l:'60–90 s'});
+    sets('d5arm1','Arms SS 1','EZ Curls ⇄ CG Floor Press',['EZ Curls ⇄ CG Floor Press'], accScheme(3,'8–12',bi,'Failure on last set OK'),'hyp',{s:75,l:'60–90 s · rest after the pair'});
+    sets('d5arm2','Arms SS 2','Incline Curls ⇄ DB Skull Crushers',['Incline Curls ⇄ DB Skull Crushers'], accScheme(3,'8–12',bi),'hyp',{s:75,l:'60–90 s · rest after the pair'});
+    sets('d5arm3','Arms SS 3','Hammer Curls ⇄ Cable Pushdown',['Hammer Curls ⇄ Cable Pushdown','Seated DB Curls-to-Hammer ⇄ Banded Extensions'], accScheme(2,'10–12',bi),'hyp',{s:75,l:'60–90 s · rest after the pair'});
+    check('d5fore','Forearms (towel holds/pinches) + heavy cable crunches 2–3 sets','');
+    check('d5tempo','Tempo finisher 15–20 min: ~10 s effort / ~60 s easy · HR 120–140 · spin bike or slam-ball shoulder throws'+(bi.code==='C'?' (Block C: tempo lives here)':''),'');
+  }
+  if(day===6){
+    if(bi.code==='C' && !bi.deload) check('d6speed','Block C opener: 15 min MM-Speed-D2 dose — straight-leg bounding 4×20 yd · stair/box jump-ups or sled pushes — BEFORE lifting','');
+    info('Prep: banded RDL bird dogs · band lateral walks · Copenhagen planks · med-ball toss to RDL. Hip openers only if hips unready. McGill covered by bird dogs.');
+    sets('d6swing','Ballistic hinge','Banded KB Front Swings',['Banded KB Front Swings','KB Front Swings','SA DB Snatch'], fixed(2,'5–8 · max hip snap',bi, bi.code==='B'?'Contrast: superset with deadlift':''),'power');
+    sets('d6main','Deadlift (dead-stop)','Conventional Deadlift',['Conventional Deadlift','Frog-Stance Deadlift','Trap-Bar Deadlift'], (function(){ var s=mainScheme('deadlift',bi); s.note=(s.note?s.note+' · ':'')+'Every rep from true dead stop; set 1 heaviest'; return s; })(),'strength');
+    sets('d6rdl','RDL','Barbell RDL',['Barbell RDL','SL KB RDL','Assisted SL Barbell RDL'], accScheme(3,'6–8',bi),'hyp',{s:150,l:'2–3 min'});
+    sets('d6nord','Nordics','Bent-Hip Nordics',['Bent-Hip Nordics','Nordic Curls','Stability-Ball Assisted Nordics'], fixed(2,'4–7 slow ecc (log reps, w=0)',bi,'Judd: keep ≥2 days from sprinting (D6→D2 = 3 ✓); day-after-sprints (D3) also sanctioned. Block C: cap at 2 easy sets while sprint volume is high'),'hyp',{s:120,l:'~2 min'});
+    sets('d6hip','Hip extension','Banded 45° Hip Extension',['Banded 45° Hip Extension','Bent-Knee Hip Extensions','Barbell Hip Thrusts','Banded Roman Chair Extension'], accScheme(2,'8–12 · fast eccentric',bi),'hyp');
+    sets('d6curl','Leg curls','Lying Leg Curls',['Lying Leg Curls','DB Leg Curl','Any Leg Curls'], accScheme(2,'8–12',bi),'hyp',{s:75,l:'60–90 s'});
+    sets('d6calf','Leg-press calves','Leg-Press Calf Raises',['Leg-Press Calf Raises','Alternate Leg-Press Calves'], accScheme(3,'10–15 · pause at stretch',bi),'hyp',{s:75,l:'60–90 s'});
+    sets('d6core','Hip flexor sit-ups','Hip Flexor Sit-Ups',['Hip Flexor Sit-Ups'], fixed(2,'6–10 /side (log reps)',bi),'hyp',{s:75,l:'60–90 s'});
+  }
+  if(day===7){
+    info('Zone 2: 45–60 min conversational pace — weighted hike, easy jog, bike. Plus 10–20 min mobility/CARs flow. Once or twice a month: swap for 20-min LT + 2 × 4-min VO₂ pushes.');
+    check('d7z2','Zone 2 done (log duration/mode in the note)','');
+    check('d7mob','Mobility 10–20 min','');
+  }
+  return t;
+}
+
+/* ============ HELPERS ============ */
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function pkey(){ var p=state.pointer; return 'c'+p.cycle+'w'+p.week+'d'+p.day; }
+function todayISO(){ return new Date().toISOString().slice(0,10); }
+function fmtDate(iso){ var d=new Date(iso+'T00:00:00'); return d.toLocaleDateString(undefined,{day:'numeric',month:'short'}); }
+
+function draft(){
+  if(!state.draft || state.draft.key!==pkey()){ state.draft={key:pkey(), items:{}}; }
+  return state.draft;
+}
+function ditem(id){
+  var d=draft();
+  if(!d.items[id]) d.items[id]={sets:[], skipped:false, checked:false, note:'', ex:null};
+  return d.items[id];
+}
+
+/* last performance of an exercise, scanning logs newest-first */
+function lastPerf(exName){
+  for(var i=state.logs.length-1;i>=0;i--){
+    var lg=state.logs[i];
+    if(lg.status!=='completed') continue;
+    for(var j=0;j<lg.entries.length;j++){
+      var en=lg.entries[j];
+      if(en.ex===exName && !en.skipped && en.sets && en.sets.length){
+        return {date:lg.date, sets:en.sets};
+      }
+    }
+  }
+  return null;
+}
+function fmtSets(sets){
+  return sets.map(function(s){ return (s.w||s.w===0? s.w : '–')+'×'+s.r; }).join(', ');
+}
+
+/* ============ RENDER: TODAY ============ */
+function renderPointer(){
+  var p=state.pointer, bi=blockInfo(p.week);
+  var el=document.getElementById('pointerbar');
+  el.innerHTML =
+    '<span class="chip">Cycle <b>'+p.cycle+'</b></span>'+
+    '<span class="chip">Week <b>'+p.week+'</b>/15</span>'+
+    '<span class="chip">Day <b>'+p.day+'</b></span>'+
+    '<span class="chip'+(bi.deload?' deload':'')+'">'+(bi.deload?'DELOAD':'Block '+bi.code+' · wk '+bi.wk)+'</span>';
+}
+
+function renderToday(){
+  var p=state.pointer, bi=blockInfo(p.week);
+  var tpl=dayTemplate(p.day,bi);
+  var d=draft();
+  var html='';
+  if(PERSISTENT && state.logs.length>=6 && daysSince(state.lastExport)>21 && daysSince(state.lastBackupNudge)>7){
+    html+='<div class="banner warn"><b>Backup reminder.</b> Your training history lives only in this browser — if the phone or browser data is lost, so are the logs. Tap Export: a file called hybrid-athlete-backup-DATE.json downloads to Files/Downloads — move it to iCloud/Drive. Restore anytime via Settings → Import.'+
+    '<div class="rowbtns"><button class="mini" onclick="exportData(); state.lastBackupNudge=Date.now(); save(); renderToday();">Export now</button>'+
+    '<button class="mini ghost" onclick="state.lastBackupNudge=Date.now(); save(); renderToday();">Remind me next week</button></div></div>';
+  }
+  if(!state.setupDone){
+    html+='<div class="banner warn"><b>First run:</b> go to Settings and enter your five e1RMs so load targets appear. The program starts at Cycle 1 · Block A · W1/D1.</div>';
+  }
+  if(bi.deload){
+    html+='<div class="banner"><b>Deload week.</b> Half sets, −20% load, keep all speed work crisp. Re-test your e1RMs on the last 2–3 days and update them in Settings — next block loads come from them.</div>';
+  }
+  if(bi.code==='C' && bi.wk===3 && !bi.deload){
+    html+='<div class="banner ok"><b>Speed ladder week 3:</b> first full-speed 40s this week (3 reps max, ≥3 min rests).</div>';
+  }
+  var bm = bi.deload? BLOCK_META.D : BLOCK_META[bi.code];
+  html+='<div class="blockbar '+(bi.deload?'bD':'b'+bi.code)+'">'+
+    '<div><div class="bname">Block '+bi.code+' — '+bm.title+'</div><div class="bdesc">'+bm.desc+'</div></div>'+
+    '<div class="bwk">'+(bi.deload?'<b>Deload</b><br>wk 5/5':'Week <b>'+bi.wk+'</b>/4<br>of block')+'</div></div>';
+  var _tot=0,_done=0;
+  tpl.forEach(function(it){ if(it.type==='sets'){ _tot++; var _di=ditem(it.id); if(_di.skipped || _di.sets.some(function(s){return s.r>0;})) _done++; } });
+  html+='<h2>'+esc(DAY_NAMES[p.day])+' <span class="muted small">· '+DAY_CNS[p.day]+'</span>'+(_tot?' <span class="chip" style="vertical-align:2px;">'+_done+'/'+_tot+' logged</span>':'')+'</h2>';
+
+  tpl.forEach(function(item){
+    if(item.type==='info'){
+      html+='<div class="banner ok small">'+esc(item.text)+'</div>';
+      return;
+    }
+    var di=ditem(item.id);
+    if(item.type==='check'){
+      html+='<div class="card'+(di.checked?' done':'')+'"><div class="checkitem">'+
+        '<input type="checkbox" '+(di.checked?'checked':'')+' onchange="toggleCheck(\''+item.id+'\',this.checked)">'+
+        '<div class="body"><div class="exname" style="font-weight:600; font-size:.9rem;">'+esc(item.label)+'</div>'+
+        (item.detail?'<div class="note">'+esc(item.detail)+'</div>':'')+
+        '<input class="notefield" placeholder="note (optional — times, feel…)" value="'+esc(di.note)+'" onchange="setNote(\''+item.id+'\',this.value)">'+
+        '</div></div></div>';
+      return;
+    }
+    /* sets item */
+    var ex = getChoice(item.id, item.menu, item.ex);
+    var last = lastPerf(ex);
+    var doneClass = di.skipped ? ' skipped' : (di.sets.length>0 ? ' done':'');
+    html+='<div class="card'+doneClass+'">';
+    html+='<div class="exhead"><div><div class="slotlabel">'+esc(item.slot)+'<span class="tag '+item.tag+'">'+item.tag+'</span></div>';
+    if(item.menu && item.menu.length>1){
+      html+='<select class="swap" onchange="swapEx(\''+item.id+'\',this.value)">';
+      item.menu.forEach(function(m){ html+='<option '+(m===ex?'selected':'')+'>'+esc(m)+'</option>'; });
+      html+='</select>';
+    } else {
+      html+='<div class="exname">'+esc(ex)+'</div>';
+    }
+    html+='</div></div>';
+    if(item.menu && item.menu.length>1){
+      html+='<div class="locknote">Locked for Block '+bi.code+' · auto-rotates next block · switch only at block boundaries</div>';
+    }
+    var _r=itemRest(item);
+    html+='<div class="target">Target: <b>'+esc(item.scheme.target)+'</b> <span class="muted small">· rest '+esc(_r.l)+'</span></div>';
+    if(item.scheme.note) html+='<div class="note">'+esc(item.scheme.note)+'</div>';
+    if(last) html+='<div class="lasttime">Last ('+fmtDate(last.date)+'): <b>'+esc(fmtSets(last.sets))+'</b></div>';
+    else html+='<div class="lasttime muted">No history yet for this exercise</div>';
+
+    if(!di.skipped){
+      html+='<div class="setrows">';
+      di.sets.forEach(function(s,idx){
+        html+='<div class="setrow"><span class="setnum">'+(idx+1)+'</span>'+
+          '<input type="number" inputmode="decimal" step="0.5" onfocus="this.select()" placeholder="kg" value="'+(s.w===null||s.w===undefined?'':s.w)+'" onchange="setW(\''+item.id+'\','+idx+',this.value)">'+
+          '<span class="x">×</span>'+
+          '<input type="number" inputmode="numeric" onfocus="this.select()" placeholder="reps" value="'+(s.r===null||s.r===undefined?'':s.r)+'" onchange="setR(\''+item.id+'\','+idx+',this.value)">'+
+          '<button class="del" onclick="delSet(\''+item.id+'\','+idx+')">✕</button></div>';
+      });
+      html+='</div><div class="rowbtns">'+
+        '<button class="mini" onclick="addSet(\''+item.id+'\')">+ Set</button>'+
+        (last?'<button class="mini ghost" onclick="copyLast(\''+item.id+'\')">Copy last time</button>':'')+
+        '<button class="mini ghost" onclick="skipEx(\''+item.id+'\')">Skip</button></div>';
+    } else {
+      html+='<div class="rowbtns"><span class="note">Skipped.</span> <button class="mini ghost" onclick="unskipEx(\''+item.id+'\')">Undo</button></div>';
+    }
+    html+='</div>';
+  });
+
+  var ready = isDayReady(tpl);
+  html+='<button class="bigbtn" '+(ready?'':'disabled')+' onclick="completeDay(\'completed\')">Complete Day ✓</button>';
+  if(!ready) html+='<div class="note" style="text-align:center; margin-top:6px;">Log at least one set (or skip) every exercise to complete.</div>';
+  html+='<a class="skiplink" onclick="if(confirm(\'Skip this whole day? It will be logged as skipped and the program moves on.\'))completeDay(\'skipped\')">Skip this day →</a>';
+
+  document.getElementById('page-today').innerHTML=html;
+  renderPointer();
+  save();
+}
+
+function isDayReady(tpl){
+  for(var i=0;i<tpl.length;i++){
+    var it=tpl[i];
+    if(it.type!=='sets') continue;
+    var di=ditem(it.id);
+    if(di.skipped) continue;
+    var ok = di.sets.some(function(s){ return s.r>0; });
+    if(!ok) return false;
+  }
+  return true;
+}
+
+/* ---- today interactions ---- */
+function swapEx(id,val){
+  var bi=blockInfo(state.pointer.week);
+  if(bi.wk>1 && !bi.deload){
+    if(!confirm('Mid-block switch?\n\nYou are '+bi.wk+' weeks into this block - switching now breaks the progressive-overload thread on the current exercise. Best practice (MM + science): hold each pick for a full block and rotate at block boundaries (the app does this automatically).\n\nSwitch anyway?')){ renderToday(); return; }
+  }
+  state.slotChoices[choiceKey(id)]=val; renderToday();
+}
+function addSet(id){ var di=ditem(id); var prev=di.sets[di.sets.length-1]; di.sets.push({w:prev?prev.w:null, r:prev?prev.r:null}); renderToday(); }
+function delSet(id,idx){ ditem(id).sets.splice(idx,1); renderToday(); }
+function setW(id,idx,v){ ditem(id).sets[idx].w = v===''?null:parseFloat(v); save(); }
+function setR(id,idx,v){ ditem(id).sets[idx].r = v===''?null:parseInt(v); save(); renderToday();
+  if(v!=='' && parseInt(v)>0 && state.autoTimer!==false){
+    var p=state.pointer, bi=blockInfo(p.week);
+    var it=dayTemplate(p.day,bi).find(function(x){return x.id===id;});
+    if(it){ var r=itemRest(it); startRest(r.s, getChoice(id,it.menu,it.ex)+' — '+r.l); }
+  }
+}
+function copyLast(id){
+  var p=state.pointer, bi=blockInfo(p.week);
+  var tpl=dayTemplate(p.day,bi);
+  var it=tpl.find(function(x){return x.id===id;});
+  var ex=getChoice(id, it.menu, it.ex);
+  var last=lastPerf(ex);
+  if(last){ ditem(id).sets = last.sets.map(function(s){ return {w:s.w, r:s.r}; }); renderToday(); }
+}
+function skipEx(id){ ditem(id).skipped=true; renderToday(); }
+function unskipEx(id){ ditem(id).skipped=false; renderToday(); }
+function toggleCheck(id,v){ ditem(id).checked=v; save(); renderToday(); }
+function setNote(id,v){ ditem(id).note=v; save(); }
+
+function completeDay(status){
+  var p=state.pointer, bi=blockInfo(p.week);
+  var tpl=dayTemplate(p.day,bi);
+  var d=draft();
+  var entries=[];
+  tpl.forEach(function(it){
+    if(it.type==='info') return;
+    var di=d.items[it.id]||{};
+    if(it.type==='check'){ entries.push({slot:it.label, ex:it.label, type:'check', checked:!!di.checked, note:di.note||''}); }
+    else {
+      var ex=getChoice(it.id, it.menu, it.ex);
+      entries.push({slot:it.slot, ex:ex, type:'sets', sets:(di.sets||[]).filter(function(s){return s.r>0;}), skipped:!!di.skipped, target:it.scheme.target});
+    }
+  });
+  state.logs.push({ id:Date.now(), date:todayISO(), cycle:p.cycle, week:p.week, day:p.day, dayName:DAY_NAMES[p.day], block:bi.code+(bi.deload?'-deload':''), entries:entries, status:status });
+  state.draft=null;
+  stopRest();
+  /* advance pointer */
+  p.day++;
+  var msg=null;
+  if(p.day>7){ p.day=1; p.week++;
+    if(p.week>15){ p.week=1; p.cycle++; msg='CYCLE '+ (p.cycle) +' BEGINS. New baseline — make sure your e1RMs reflect the deload re-tests.'; }
+    else { var nb=blockInfo(p.week); if(nb.deload) msg='Deload week starts — half sets, −20%, re-test e1RMs at the end of the week.';
+           else if(p.week===6) msg='Block B — LOAD begins. MM Strength waves + contrast supersets. 3-min rest floors.';
+           else if(p.week===11) msg='Block C — EXPRESS begins. Full MM Speed ladder on Day 2. Lifting volume drops ~35%.'; }
+  }
+  save();
+  renderToday();
+  window.scrollTo(0,0);
+  if(msg) setTimeout(function(){ alert(msg); },150);
+}
+
+/* ============ RENDER: HISTORY ============ */
+function renderHistory(){
+  var html='<h2>History</h2>';
+  /* exercise progression selector */
+  var exNames={};
+  state.logs.forEach(function(lg){ lg.entries.forEach(function(en){ if(en.type==='sets' && en.sets && en.sets.length) exNames[en.ex]=1; }); });
+  var names=Object.keys(exNames).sort();
+  if(names.length){
+    html+='<div class="card"><div class="slotlabel">Exercise progression</div><select class="swap" style="max-width:100%; width:100%; margin-top:6px;" onchange="renderExHistory(this.value)"><option value="">— pick an exercise —</option>';
+    names.forEach(function(n){ html+='<option>'+esc(n)+'</option>'; });
+    html+='</select><div id="exhist"></div></div>';
+  }
+  if(!state.logs.length) html+='<p class="muted small">No sessions logged yet. Your first completed day will appear here.</p>';
+  state.logs.slice().reverse().forEach(function(lg){
+    html+='<details><summary>'+fmtDate(lg.date)+' — '+esc(lg.dayName)+' <span class="muted">· C'+lg.cycle+' W'+lg.week+' · '+esc(lg.block)+(lg.status==='skipped'?' · SKIPPED':'')+'</span></summary>';
+    lg.entries.forEach(function(en){
+      if(en.type==='sets'){
+        html+='<div class="histset"><b>'+esc(en.ex)+'</b> — '+(en.skipped?'skipped':(en.sets.length?esc(fmtSets(en.sets)):'no sets'))+'</div>';
+      } else {
+        html+='<div class="histset">'+(en.checked?'✓':'○')+' '+esc(en.ex)+(en.note?' — <i>'+esc(en.note)+'</i>':'')+'</div>';
+      }
+    });
+    html+='<div class="rowbtns"><button class="mini ghost" onclick="deleteLog('+lg.id+')">Delete entry</button></div>';
+    html+='</details>';
+  });
+  document.getElementById('page-history').innerHTML=html;
+}
+function renderExHistory(name){
+  var el=document.getElementById('exhist');
+  if(!name){ el.innerHTML=''; return; }
+  var rows='';
+  state.logs.slice().reverse().forEach(function(lg){
+    lg.entries.forEach(function(en){
+      if(en.type==='sets' && en.ex===name && en.sets.length){
+        var best=0; en.sets.forEach(function(s){ var e=(s.w||0)*(1+(s.r||0)/30); if(e>best)best=e; });
+        rows+='<tr><td>'+fmtDate(lg.date)+'</td><td>'+esc(fmtSets(en.sets))+'</td><td>'+(best?Math.round(best)+' kg':'—')+'</td></tr>';
+      }
+    });
+  });
+  el.innerHTML = rows? '<table><tr><th>Date</th><th>Sets</th><th>Best e1RM</th></tr>'+rows+'</table>' : '<p class="muted small" style="margin-top:8px;">No logged sets for this exercise yet.</p>';
+}
+function deleteLog(id){
+  if(!confirm('Delete this session from history? (Does not move the program pointer.)')) return;
+  state.logs = state.logs.filter(function(l){ return l.id!==id; });
+  save(); renderHistory();
+}
+
+/* ============ RENDER: WEEK ============ */
+var DAY_BRIEF = {
+  1:'Plyo push-ups · dead-stop press · bench wave · incline DB · flys · delts · triceps',
+  2:'Accels · resisted/hill slot · sub-max 40s (ladder in Block C) · agility · hip-flexor core',
+  3:'Pogos · jump squats · dead-stop squat · squat wave · lunges · quad iso · calves ⇄ adductors',
+  4:'Rope · MB throws · weighted chins · dead-stop row · CS row · pulldown · face pulls ⇄ curls',
+  5:'Vertical press · incline DB · high pulls · lateral drop sets · 3 arm supersets · tempo finisher',
+  6:'KB swings · dead-stop deadlift · RDL · Nordics · hip extension · leg curls · calves',
+  7:'Zone 2 45–60 min conversational + 10–20 min mobility'
+};
+function renderWeek(){
+  var p=state.pointer, bi=blockInfo(p.week);
+  var bm = bi.deload? BLOCK_META.D : BLOCK_META[bi.code];
+  var html='<h2>Week overview</h2>';
+  html+='<div class="blockbar '+(bi.deload?'bD':'b'+bi.code)+'"><div><div class="bname">Block '+bi.code+' — '+bm.title+'</div><div class="bdesc">'+bm.desc+'</div></div><div class="bwk">'+(bi.deload?'<b>Deload</b>':'Week <b>'+bi.wk+'</b>/4')+'</div></div>';
+  html+='<p class="muted small" style="margin:8px 0 12px;">Session flow every day: prep → extensive plyos → power → strength (dead-stop first) → hypertrophy → isolation → finisher. Tap a day to preview its exact session for the current week.</p>';
+  for(var d=1; d<=7; d++){
+    var cur = d===p.day;
+    html+='<details'+(cur?' open':'')+' style="'+(cur?'border-color:var(--accent2);':'')+'">';
+    html+='<summary>D'+d+' — '+esc(DAY_NAMES[d])+(cur?' <span style="color:var(--accent);font-size:.75rem;">← you are here</span>':'')+'<br><span class="muted">'+DAY_CNS[d]+' · '+esc(DAY_BRIEF[d])+'</span></summary>';
+    var tpl=dayTemplate(d,bi);
+    tpl.forEach(function(it){
+      if(it.type==='info'){ html+='<div class="histset" style="margin-top:6px;"><i>'+esc(it.text)+'</i></div>'; }
+      else if(it.type==='check'){ html+='<div class="histset">○ '+esc(it.label)+'</div>'; }
+      else {
+        var ex = (d===p.day)? getChoice(it.id, it.menu, it.ex) : it.ex;
+        html+='<div class="histset"><b>'+esc(ex)+'</b> — '+esc(it.scheme.target)+(it.scheme.note?' <span class="muted">('+esc(it.scheme.note)+')</span>':'')+'</div>';
+      }
+    });
+    html+='</details>';
+  }
+  html+='<div class="banner small">Spacing is deliberate (UNL): sprints on D2 when the CNS is freshest, heavy quads the day after, hinge + Nordics on D6 — three days before the next sprint day. Don\'t reshuffle D2 next to leg days.</div>';
+  document.getElementById('page-week').innerHTML=html;
+}
+
+/* ============ RENDER: HOME ============ */
+function renderHome(){
+  var html='';
+  html+='<div class="card" style="text-align:center; padding:22px 16px;">'+
+    '<svg style="width:80px;height:80px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8e26a"/><stop offset="1" stop-color="#5a7d2a"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="#141a15" stroke="#2a332c" stroke-width="2"/><path d="M12 52 L22 52 L52 12 L42 12 Z" fill="#d9b45b" opacity="0.3"/><rect x="16.5" y="6.5" width="31" height="47" rx="15.5" fill="none" stroke="#d9b45b" stroke-width="2.4" opacity="0.9"/><line x1="25" y1="57.5" x2="39" y2="57.5" stroke="#d9b45b" stroke-width="2.4"/><text x="32.5" y="42" font-size="32" font-weight="900" font-style="italic" text-anchor="middle" fill="url(#rg2)" font-family="-apple-system,Helvetica,Arial,sans-serif">R</text></svg>'+
+    '<h2 style="margin:10px 0 2px; letter-spacing:.14em; font-style:italic;">RAMSES</h2>'+
+    '<div class="muted small" style="text-transform:uppercase; letter-spacing:.12em; font-size:.66rem;">Resistance · Athleticism · Muscle · Speed · Endurance · Strength</div><div class="muted small" style="margin-top:2px; font-size:.68rem;">Sherif\'s Hybrid Athlete Program</div>'+
+    '<div class="note" style="margin-top:10px;">Strength you can see. Speed you can use. Built to run for years.</div></div>';
+  html+='<h3>What this is</h3><p class="small">One permanent six-day training week, cycled through repeating 15-week blocks, that builds and keeps a muscular, lean physique while systematically training everything bodybuilding never touches: power, speed, agility and an engine. Built from Judd Lienhard\'s MASS Method — his programs, his published principles, his structure and sprint articles — fused with 16 years of your own training and your proven exercise pool.</p>';
+  html+='<h3>MASS: the foundation</h3><p class="small">MASS = Movement, Athleticism, Strength, Speed. The core claims: train movement patterns, not just muscles; small precise doses of true high-intensity work (heavy lifts, jumps, sprints) buy disproportionate returns; the dead-stop lift, the athletic pushup and the sprint are skills to be practiced, not punishments; and everything is periodized, because no body can chase every adaptation at once.</p>';
+  html+='<h3>The nervous system runs the week</h3><p class="small">Days are sequenced by Undulating Neural Loading (UNL): the micro-cycle is governed by CNS demand, not body parts. Nothing taxes the nervous system like sprinting, then near-max lifting, then intensive plyos — so the week opens moderate (Push), spikes to its most CNS-expensive day (Speed) while wiring is freshest, peaks with heavy legs, then deliberately descends — moderate pull, metabolic upper day, second leg peak — into a very-low recovery day that resets the cycle. Bad sleep or flat drive? Swap today for a lower-CNS day instead of grinding: a day\'s label is its CNS load, not its body part.</p>';
+  html+='<h3>The tolerance bucket → the blocks</h3><p class="small">You have a finite tolerance for training stress — a bucket that holds less than your ambition. Chase everything at once and nothing gets an effective dose. So RAMSES rotates emphasis: each block runs ONE quality at its optimal dose while the rest hold at minimal effective dose (far smaller than intuition says — built capabilities return fast). <b>Block A — BUILD</b> pushes hypertrophy with MM rep waves and strategic failure sets. <b>Block B — LOAD</b> runs Judd\'s strength waves (from his MASS powerbuilding strength phase) with dead-stops and contrast supersets. <b>Block C — EXPRESS</b> runs the full MM Speed ladder over crisp maintenance lifting. A deload closes each block, you re-test five e1RMs, and the next cycle restarts from a higher baseline — progressive overload on a horizon of years.</p>';
+  html+='<h3>Muscle kept, athlete built</h3><p class="small">The physique is protected by audit, not hope: every muscle stays in the 10–20 effective-set weekly band at ~2×/week frequency, with the hypertrophy rules baked into every card — full range of motion, the 6–8 rep compound sweet spot, long compound rests, failure reserved for isolation. Roughly 60% of the program serves athleticism, 40% serves the mirror — and each feeds the other.</p>';
+  html+='<h3>Power and speed, rationed like medicine</h3><p class="small">Rate of force development is trained daily but cheaply: one dead-stop set per pattern, a few ballistic sets, extensive plyos as primers. Sprinting — the most potent and most expensive stimulus here — is earned through tissue prep (Bulgarians, RDLs, Nordics, hip-flexor work, bounding) and rationed hard: never more than 5 all-out reps, ≥3 minutes between them, never within 48 hours of heavy hamstring work.</p>';
+  html+='<h3>How the app enforces it</h3><p class="small">Today always shows the correct session for exactly where you are in the cycle — waves, loads, deloads and the speed ladder adjust themselves. Exercises lock per block and auto-rotate at boundaries so overload is measured like-for-like. Completing a day advances the pointer; your history builds the evidence. Your jobs: show up, log honestly, re-test at deloads, export a backup when nudged.</p>';
+  html+='<div class="banner" style="border-color:var(--gold);"><b>Travel block Aug 18–31:</b> the <a href="madagascar.html" style="color:var(--gold);">Madagascar Pack</a> — speed sessions + Judd\'s bands/DB/KB workouts. RAMSES Cycle 1 starts Sept 1.</div>';
+  html+='<div class="banner ok small">Built on Judd Lienhard\'s MASS Method programs and published principles · UNL structure · tolerance-bucket periodization · MM Speed sprint ladder · personalized for Sherif, Aug 2026.</div>';
+  document.getElementById('page-home').innerHTML=html;
+}
+
+/* ============ RENDER: BLOCKS ============ */
+function renderBlocks(){
+  var p=state.pointer;
+  var html='<h2>Program</h2>';
+  html+='<details style="border-left:4px solid var(--accent);"><summary>The principles — why this program is built this way</summary>'+
+    '<div class="histset" style="margin-top:8px;"><b>1 · One skeleton, forever.</b> The week never changes shape, so the same lifts can be progressively overloaded for years. Variety comes from block dials and exercise rotation — never from restructuring.</div>'+
+    '<div class="histset"><b>2 · The nervous system runs the week (UNL).</b> Days are ordered by CNS demand, not body part: moderate start → sprint day when wiring is freshest → heavy-leg peak → deliberate descent back to full recovery. Sprinting taxes the CNS more than anything else you do; it gets the freshest slot.</div>'+
+    '<div class="histset"><b>3 · Every quality at its effective dose (the tolerance bucket).</b> You cannot fill every bucket at once. Each block runs ONE quality at its optimal dose while the rest hold at minimal effective dose — which is smaller than intuition says, and capabilities you have already built return fast.</div>'+
+    '<div class="histset"><b>4 · 60% athlete / 40% physique, protected by audit.</b> Every muscle stays in the 10–20 effective-set weekly band at ~2× frequency (~72 h spacing). Full ROM, 6–8 compound sweet spot, failure on isolation only, 1.5–3 min compound rests — Judd\'s 8 hypertrophy rules baked into every card.</div>'+
+    '<div class="histset"><b>5 · Power is cheap, buy it daily.</b> One dead-stop set per pattern (~85%), a handful of ballistic sets, and 2–3 extensive-plyo doses per week cost little recovery and keep rate-of-force development — the thing bodybuilding never trains — permanently on.</div>'+
+    '<div class="histset"><b>6 · Speed is earned through tissue, then rationed.</b> Feet/tendons → hamstrings (RDL, 45° hip ext, Nordics) → hip flexors → hills/resisted → full sprints, max 3–5 all-out reps, ≥3 min rests, never near hamstring work. The most potent stimulus in the program, treated with the most respect.</div>'+
+    '<div class="histset"><b>7 · Overload is measured, not felt.</b> Five e1RMs re-tested every deload drive all loading; accessories run double progression; exercises lock for a block so every comparison is like-for-like; each 15-week cycle restarts from a higher baseline.</div>'+
+    '<div class="histset"><b>8 · The engine is maintained, never abandoned.</b> One zone-2 dose, one tempo dose, one speed session, agility weekly — the four metabolic levers at maintenance year-round, expandable to a dedicated metabolic macro if the engine ever lags.</div>'+
+    '<div class="histset"><b>9 · You are not the prisoner of the plan.</b> A day\'s label is its CNS load, not its body part. Bad sleep, flat drive — swap for a lower-CNS day and slide the hard one later. Flexibility is a feature of the system, not a failure of discipline.</div>'+
+    '</details>';
+  html+='<h3 style="margin-top:16px;">The 15-week macrocycle</h3>';
+  html+='<p class="muted small">Same weekly skeleton all year; each block turns dials. A → B → C with a deload closing each block, then the cycle restarts from new e1RMs — that\'s the long-term progressive overload. Exercises auto-rotate at every block boundary.</p>';
+  html+='<table><tr><th>Wks</th><th>Block</th></tr>';
+  var rows=[['1–4','A — BUILD'],['5','Deload + e1RM re-test'],['6–9','B — LOAD'],['10','Deload + re-test'],['11–14','C — EXPRESS'],['15','Deload → next cycle']];
+  rows.forEach(function(r,i){
+    var cur=(i===0&&p.week<=4)||(i===1&&p.week===5)||(i===2&&p.week>=6&&p.week<=9)||(i===3&&p.week===10)||(i===4&&p.week>=11&&p.week<=14)||(i===5&&p.week===15);
+    html+='<tr><td'+(cur?' class="cur"':'')+'>'+r[0]+'</td><td>'+r[1]+(cur?' <span style="color:var(--accent);font-size:.72rem;">← now (cycle '+p.cycle+')</span>':'')+'</td></tr>';
+  });
+  html+='</table>';
+
+  html+='<div class="card" style="border-left:4px solid var(--blue);"><div class="bname">Block A — BUILD <span class="muted small">wks 1–4 (+ deload wk 5)</span></div>'+
+    '<div class="note" style="margin-top:6px;">Hypertrophy bias — your MM Hypertrophy analogue.</div>'+
+    '<div class="histset" style="margin-top:6px;">· Main lifts: MM intensification wave 12-10-10-8 → 8-8-6-6 → 8-6-6-4 → 8-6-6-12 (back-off AMRAP)<br>· Accessories +1 set; MM failure sets live here (chins, dips, leg extensions)<br>· Dead-stops on squat + hinge only; ballistic power at minimum dose<br>· D2 holds at accels + resisted + sub-max level, modest volume</div></div>';
+  html+='<div class="card" style="border-left:4px solid var(--accent);"><div class="bname">Block B — LOAD <span class="muted small">wks 6–9 (+ deload wk 10)</span></div>'+
+    '<div class="note" style="margin-top:6px;">Strength/power bias — Judd\'s strength waves from the MASS powerbuilding (H3) strength phase. Note: his actual MM Strength program keeps a linear-speed day and an agility day inside the strength week — exactly what this skeleton does.</div>'+
+    '<div class="histset" style="margin-top:6px;">· Waves: 5-4-4-3 → 6-6-4-4 → 6-4-4-2 → 4-3-3-2 @ ~83–90%<br>· Dead-stop tools every pattern: pin bench · block bench · box squat · dead-stop Zercher · Pendlay<br>· Contrast supersets ON: squat⇄broad jumps · trap-bar DL⇄jumps · bench⇄plyo pushups · Bulgarians⇄split jumps<br>· Accessories −1 set; 3-min rest floors on all main work</div></div>';
+  html+='<div class="card" style="border-left:4px solid var(--gold);"><div class="bname">Block C — EXPRESS <span class="muted small">wks 11–14 (+ deload wk 15)</span></div>'+
+    '<div class="note" style="margin-top:6px;">Athletic bias — your in-house MM Speed/Phase-3 analogue.</div>'+
+    '<div class="histset" style="margin-top:6px;">· D2 runs the full MM Speed ladder: resisted/stairs → accels + sub-max → 3×40 full → 4×40 → 5×40 (≥3 min rests)<br>· Second short speed dose opens D6 (bounding, box/stair jump-ups or sled, ~15 min); tempo moves to D5<br>· Intensive plyos + contrast pairs on lifting days; mains 3×4 crisp @ ~82% (−35% volume)<br>· D5 shortened ~45 min; optional agility/METCON finisher weekly</div></div>';
+  html+='<div class="card" style="border-left:4px solid var(--muted);"><div class="bname">Deload <span class="muted small">wks 5 · 10 · 15</span></div>'+
+    '<div class="histset" style="margin-top:6px;">· Half sets, −20% load, every rep crisp — speed work stays sharp at low volume<br>· Zone 2 and mobility in full<br>· Last 2–3 days: re-test the five e1RMs (top set ≤8 reps, ~1 in reserve) and update them in Settings — the next block\'s loads come from them</div></div>';
+  html+='<div class="banner small">Hard rules across all blocks: ≥3 min per all-out sprint rep (~20:1 rest:work — speed is never cardio) · never sprint within 48 h of heavy hams/adductors/Nordics · isolation may hit failure, barbell compounds stop 1–2 short · the day\'s label is its CNS load — swap days when sleep or drive is off rather than grinding.</div>';
+  html+='<div class="banner ok small"><b>Judd\'s loading rules</b> (from his own program guidance): first set of every exercise conservative — a couple of reps in the tank — then ramp across sets and across weeks; never chase PRs in week 1 of a block with unfamiliar movements; technique breakdown, not failure, is the signal to back off. Listed rests are minimums: rest until your heart rate is down and the next set can be done safely and as well as the last — 1–4 min on strength/power work; 30–45 s only for end-of-session accessories.</div>';
+  document.getElementById('page-blocks').innerHTML=html;
+}
+
+/* ============ RENDER: SETTINGS ============ */
+function renderSettings(){
+  var e=state.e1rms;
+  var html='<h2>Settings</h2>';
+  html+='<h3>e1RMs (kg) — drive all load targets</h3><div class="card"><div class="grid2">';
+  [['squat','Squat'],['bench','Bench'],['deadlift','Deadlift'],['chin','Weighted chin (added kg)'],['ohp','Overhead press']].forEach(function(l){
+    html+='<div class="settingrow"><label>'+l[1]+'</label><input type="number" step="0.5" inputmode="decimal" value="'+(e[l[0]]||'')+'" onchange="setE1(\''+l[0]+'\',this.value)"></div>';
+  });
+  html+='</div><div class="note">Epley from a hard top set (≤8 reps, ~1 left): e1RM = kg × (reps+1) × 0.0333 + kg. Percentages are ceilings, not commands — per Judd: open every exercise conservative and ramp up across sets and weeks. Quick calc:</div>';
+  html+='<div class="grid3" style="margin-top:8px;"><input id="calw" type="number" placeholder="kg" step="0.5" style="background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px;"><input id="calr" type="number" placeholder="reps" style="background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px;"><button class="mini" onclick="var w=parseFloat(document.getElementById(\'calw\').value),r=parseFloat(document.getElementById(\'calr\').value); if(w&&r)document.getElementById(\'calout\').textContent=\'e1RM ≈ \'+ (w*(r+1)*0.0333+w).toFixed(1)+\' kg\';">Calc</button></div><div id="calout" class="note" style="margin-top:6px;"></div></div>';
+
+  html+='<h3>Program pointer</h3><div class="card"><div class="grid3">';
+  html+='<div class="settingrow"><label>Cycle</label><input id="jc" type="number" min="1" value="'+state.pointer.cycle+'"></div>';
+  html+='<div class="settingrow"><label>Week (1–15)</label><input id="jw" type="number" min="1" max="15" value="'+state.pointer.week+'"></div>';
+  html+='<div class="settingrow"><label>Day (1–7)</label><input id="jd" type="number" min="1" max="7" value="'+state.pointer.day+'"></div>';
+  html+='</div><button class="mini" onclick="jumpPointer()">Move pointer</button> <span class="note">Use this to fix mistakes or restart a day. Draft for the current day is cleared.</span></div>';
+
+  html+='<h3>Data</h3><div class="card">';
+  html+='<button class="mini" onclick="exportData()">Export backup (JSON)</button> ';
+  html+='<label class="mini" style="display:inline-block; cursor:pointer;">Import backup<input type="file" accept=".json" style="display:none" onchange="importData(this)"></label> ';
+  html+='<button class="mini ghost" onclick="if(confirm(\'Erase EVERYTHING — logs, e1RMs, pointer?\')){state=defaultState();save();renderAll();}">Reset all</button>';
+  html+='<div class="note" style="margin-top:8px;">'+(PERSISTENT?'✓ Data saves automatically in this browser. Export a backup every few weeks anyway.':'⚠ PREVIEW MODE — this environment cannot save. Download the file and open it in your phone/computer browser; data will then persist.')+'</div>';
+  html+='<div class="note" style="margin-top:6px;">Phone setup: save this file → open in Safari/Chrome → Share → Add to Home Screen. It behaves like an app from then on.</div></div>';
+
+  html+='<div class="card"><label class="checkitem" style="align-items:center;"><input type="checkbox" '+(state.autoTimer!==false?'checked':'')+' onchange="state.autoTimer=this.checked;save();"><div class="body small">Auto-start rest timer when a set is logged</div></label>'+
+  '<label class="checkitem" style="align-items:center; margin-top:10px;"><input type="checkbox" '+(state.setupDone?'checked':'')+' onchange="state.setupDone=this.checked;save();renderToday();"><div class="body small">Setup done — hide the first-run banner</div></label></div>';
+  document.getElementById('page-settings').innerHTML=html;
+}
+function setE1(k,v){ state.e1rms[k]= v===''?null:parseFloat(v); state.setupDone=true; save(); }
+function jumpPointer(){
+  var c=parseInt(document.getElementById('jc').value)||1;
+  var w=Math.min(15,Math.max(1,parseInt(document.getElementById('jw').value)||1));
+  var d=Math.min(7,Math.max(1,parseInt(document.getElementById('jd').value)||1));
+  state.pointer={cycle:c,week:w,day:d}; state.draft=null; save(); showPage('today'); renderAll();
+}
+function exportData(){
+  var blob=new Blob([JSON.stringify(state,null,1)],{type:'application/json'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='hybrid-athlete-backup-'+todayISO()+'.json'; a.click();
+  state.lastExport=Date.now(); save();
+}
+function importData(inp){
+  var f=inp.files[0]; if(!f) return;
+  var rd=new FileReader();
+  rd.onload=function(){ try{ var s=JSON.parse(rd.result); if(s && s.pointer && s.logs){ state=s; save(); renderAll(); alert('Backup restored.'); } else alert('Not a valid backup file.'); }catch(e){ alert('Could not read backup.'); } };
+  rd.readAsText(f);
+}
+
+/* ============ REST TIMER ============ */
+var restT={end:0,total:0,label:'',iv:null};
+function startRest(sec,label){
+  restT.end=Date.now()+sec*1000; restT.total=sec; restT.label=label;
+  if(!restT.iv) restT.iv=setInterval(tickRest,250);
+  var el=document.getElementById('resttimer'); el.classList.add('on'); el.classList.remove('done');
+  tickRest();
+}
+function stopRest(){ if(restT.iv){clearInterval(restT.iv); restT.iv=null;} var el=document.getElementById('resttimer'); el.classList.remove('on'); el.classList.remove('done'); }
+function addRest(s){ if(restT.end<Date.now()) restT.end=Date.now(); restT.end+=s*1000; var el=document.getElementById('resttimer'); el.classList.remove('done'); tickRest(); }
+function tickRest(){
+  var el=document.getElementById('resttimer'); if(!el||!el.classList.contains('on')) return;
+  var rem=Math.ceil((restT.end-Date.now())/1000);
+  var t=el.querySelector('.t'), lbl=el.querySelector('.lbl');
+  if(rem<=0){
+    t.textContent='GO';
+    lbl.textContent=restT.label+' — rest complete, next set';
+    if(!el.classList.contains('done')){ el.classList.add('done'); buzz(); }
+    return;
+  }
+  var m=Math.floor(rem/60), s=rem%60;
+  t.textContent=m+':'+(s<10?'0':'')+s;
+  lbl.textContent='Resting — '+restT.label;
+}
+function buzz(){
+  try{ if(navigator.vibrate) navigator.vibrate([250,120,250]); }catch(e){}
+  try{
+    var ctx=window.__actx||(window.__actx=new (window.AudioContext||window.webkitAudioContext)());
+    if(ctx.state==='suspended') ctx.resume();
+    [0,0.25].forEach(function(d){
+      var o=ctx.createOscillator(), g=ctx.createGain();
+      o.connect(g); g.connect(ctx.destination); o.frequency.value=880;
+      g.gain.setValueAtTime(0.25,ctx.currentTime+d);
+      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+d+0.5);
+      o.start(ctx.currentTime+d); o.stop(ctx.currentTime+d+0.55);
+    });
+  }catch(e){}
+}
+
+/* ============ NAV & INIT ============ */
+function showPage(name){
+  document.querySelectorAll('section.page').forEach(function(s){ s.classList.remove('show'); });
+  document.getElementById('page-'+name).classList.add('show');
+  document.querySelectorAll('nav.bottom button').forEach(function(b){ b.classList.toggle('active', b.dataset.page===name); });
+  if(name==='today') renderToday();
+  if(name==='history') renderHistory();
+  if(name==='home') renderHome();
+  if(name==='week') renderWeek();
+  if(name==='blocks') renderBlocks();
+  if(name==='settings') renderSettings();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('nav.bottom button').forEach(function(b){ b.addEventListener('click', function(){ showPage(b.dataset.page); }); });
+
+function renderAll(){ renderPointer(); renderToday(); }
+document.getElementById('storagebanner').innerHTML = PERSISTENT? '' : '<div class="banner warn small"><b>Preview mode:</b> data cannot be saved here. Download this file and open it in your phone browser (then Add to Home Screen) for full app behaviour with saved history.</div>';
+renderAll();
+if(!state.setupDone){ showPage('home'); }
+if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serviceWorker.register('./sw.js').catch(function(){}); }
+
+</script>
+</body>
+</html>
