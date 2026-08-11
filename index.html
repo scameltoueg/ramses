@@ -16,6 +16,11 @@
     --text:#e8ece8; --muted:#9aa89e; --accent:#8fbf3f; --accent2:#5a7d2a;
     --gold:#d9b45b; --red:#d97b5b; --blue:#6ba3c9; --radius:14px;
   }
+  .wkctl{margin:0 0 12px;}
+  .segrow{display:flex; gap:6px; margin-top:6px;}
+  .seg{flex:1; padding:8px 4px; font-size:.78rem; border:1px solid var(--line); background:var(--card); color:var(--muted); border-radius:9px; cursor:pointer;}
+  .seg.active{border-color:var(--accent); color:var(--text); background:var(--card2); font-weight:600;}
+  .sechead{margin:20px 2px 8px; font-size:.68rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); border-bottom:1px solid var(--line); padding-bottom:4px;}
   *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
   body{background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.5; padding-top:calc(8px + env(safe-area-inset-top)); padding-bottom:calc(96px + env(safe-area-inset-bottom));}
   .wrap{max-width:640px; margin:0 auto; padding:14px 14px 20px;}
@@ -129,10 +134,10 @@
 </head>
 <body>
 <div id="pbar"><i></i></div>
-<div id="splash"><svg style="width:96px;height:96px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" rx="14" fill="#131512"/><rect x="15" y="5" width="34" height="49" rx="17" fill="#D9C89A"/><line x1="24" y1="59" x2="40" y2="59" stroke="#D9C89A" stroke-width="3.5"/><text x="32" y="41.5" font-size="33" font-weight="900" text-anchor="middle" fill="#131512" font-family="-apple-system,Helvetica,Arial,sans-serif">R</text></svg><div class="sname">RAMSES</div></div>
+<div id="splash"><svg style="width:96px;height:96px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" rx="14" fill="#131512"/><rect x="15" y="5" width="34" height="49" rx="17" fill="#D9C89A"/><line x1="24" y1="59" x2="40" y2="59" stroke="#D9C89A" stroke-width="3.5"/><path d="M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z" fill="#131512"/></svg><div class="sname">RAMSES</div></div>
 <div class="wrap">
   <header class="app">
-    <div class="brand" onclick="showPage('today')" style="cursor:pointer;" title="Back to Today"><svg class="logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" rx="14" fill="#131512"/><rect x="15" y="5" width="34" height="49" rx="17" fill="#D9C89A"/><line x1="24" y1="59" x2="40" y2="59" stroke="#D9C89A" stroke-width="3.5"/><text x="32" y="41.5" font-size="33" font-weight="900" text-anchor="middle" fill="#131512" font-family="-apple-system,Helvetica,Arial,sans-serif">R</text></svg><div><h1>RAMSES</h1><div class="sub">Resistance · Athleticism · Muscle · Speed · Endurance · Strength</div></div></div>
+    <div class="brand" onclick="showPage('today')" style="cursor:pointer;" title="Back to Today"><svg class="logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" rx="14" fill="#131512"/><rect x="15" y="5" width="34" height="49" rx="17" fill="#D9C89A"/><line x1="24" y1="59" x2="40" y2="59" stroke="#D9C89A" stroke-width="3.5"/><path d="M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z" fill="#131512"/></svg><div><h1>RAMSES</h1><div class="sub">Resistance · Athleticism · Muscle · Speed · Endurance · Strength</div></div></div>
     <div class="pointerbar" id="pointerbar"></div>
   </header>
   <div id="storagebanner"></div>
@@ -202,14 +207,17 @@ var BLOCK_META = {
 };
 function daysSince(ts){ return ts ? (Date.now()-ts)/86400000 : 99999; }
 function choiceKey(id){ var p=state.pointer, bi=blockInfo(p.week); return id+'#c'+p.cycle+bi.code; }
-function getChoice(id, menu, defEx){
-  var k=choiceKey(id);
+function getChoiceFor(id, menu, defEx, cycle, bi){
+  var k=id+'#c'+cycle+bi.code;
   if(state.slotChoices[k]) return state.slotChoices[k];
   if(!menu || menu.length<2) return defEx;
-  var p=state.pointer, bi=blockInfo(p.week);
-  var idx = ((p.cycle-1) + 'ABC'.indexOf(bi.code)) % menu.length;
+  var idx = ((cycle-1) + 'ABC'.indexOf(bi.code)) % menu.length;
   if(idx<0) idx=0;
   return menu[idx];
+}
+function getChoice(id, menu, defEx){
+  var p=state.pointer;
+  return getChoiceFor(id, menu, defEx, p.cycle, blockInfo(p.week));
 }
 
 var WAVE_A = [[12,10,10,8],[8,8,6,6],[8,6,6,4],[8,6,6,12]];
@@ -248,7 +256,38 @@ function fixed(sets,reps,bi,extra){
 }
 
 var REST_BY_TAG={ strength:{s:210,l:'3–6 min · full recovery'}, power:{s:105,l:'90 s–2 min · gated by speed'}, hyp:{s:105,l:'1.5–3 min'}, cond:{s:120,l:'as prescribed'} };
-function itemRest(it){ return it.rest || REST_BY_TAG[it.tag] || REST_BY_TAG.hyp; }
+
+/* Per-exercise overrides — Judd's actual doses where they differ from the slot default.
+   t = target text · sets = logged-set count · note replaces slot note · tag/rest override slot */
+var EX_META = {
+  'Plyo Push-up to Cross-Knee Jump': {t:'2–3 × 3–5 /side · max speed', sets:3, note:'Explode up, drive knee across — reset each rep'},
+  'Bear-Crawl Slam-Ball Pushups': {t:'3 × 8', sets:3, note:'Strength-skill, not ballistic — crawl over the ball between reps, stay tight'},
+  'Adjusted Planche Pushups': {t:'3 × 6–8', sets:3, note:'Hands at hips, lean hard forward — slow and strict'},
+  'DB Archer Pushups': {t:'3 × 6–8 /side', sets:3, note:'Deep stretch on the straight arm'},
+  'Landmine Fly Pushups': {t:'3 × 8', sets:3, note:'Fly arc on the landmine as you press'},
+  'DB Floor Flys': {note:'Dead-stop at the stretch — backs of the arms touch the floor every rep'},
+  'Slam-Ball Split Jumps': {t:'2–3 × 6 /side · max intent', sets:3, note:'Land soft, switch stance mid-air'},
+  'Successive Broad Jumps': {t:'3–4 × 4 · stick each landing', sets:4, note:'Full reset between jumps. Also lives in the Block C W3 ladder — that week pick a different ballistic here'},
+  'MM Chin Scheme (2×8 + failure)': {t:'2 × 8 + 1 × max reps', sets:3, note:'Judd\'s scheme: two crisp 8s, then an all-out set · log ADDED kg (0 = bodyweight)'},
+  'KB Gorilla Rows': {t:'1 × 3 heavy + 2 × 8 /side', sets:3, note:'Both KBs dead-stop on the floor every rep — pull max speed'},
+  'SA DB Clean to Overhead': {t:'3 × 6 /side', sets:3, note:'Hips drive, press finishes — the power pick on press day', tag:'power', rest:{s:105,l:'90 s–2 min'}},
+  'SA DB Snatch': {t:'3 × 4 /side · max hip snap', sets:3, note:'Crisp singles-feel — no grinding'},
+  'Barbell Hip Thrusts': {t:'3 × 12 · 1-s squeeze at top', sets:3},
+  'Incline DB Svend Press to Flys': {t:'2–3 × 6 + 6', sets:3, note:'Judd combo: 6 Svend presses then 6 flys = one set'}
+};
+/* Effective scheme for a slot given the chosen exercise (swap-aware) */
+function effFor(it, ex, bi){
+  var m = EX_META[ex] || {};
+  var sc = it.scheme;
+  var sets = (m.sets!=null) ? ((bi&&bi.deload)? Math.ceil(m.sets/2): m.sets) : sc.sets;
+  var target = m.t ? ((bi&&bi.deload)? m.t+' — deload: half sets, easy' : m.t) : sc.target;
+  var note = (m.note!=null) ? m.note : sc.note;
+  return { target:target, sets:sets, note:note, tag:(m.tag||it.tag) };
+}
+function itemRest(it, ex){
+  var m = ex && EX_META[ex];
+  return (m&&m.rest) || it.rest || REST_BY_TAG[(m&&m.tag)||it.tag] || REST_BY_TAG.hyp;
+}
 
 /* Day templates. Item types: 'info' (text), 'check' (checkbox+note), 'sets' (loggable) */
 function dayTemplate(day, bi){
@@ -256,26 +295,35 @@ function dayTemplate(day, bi){
   function info(txt){ t.push({type:'info', text:txt}); }
   function check(id,label,detail){ t.push({type:'check', id:id, label:label, detail:detail||''}); }
   function sets(id,slot,ex,menu,scheme,tag,rest){ t.push({type:'sets', id:id, slot:slot, ex:ex, menu:menu, scheme:scheme, tag:tag||'strength', rest:rest||null}); }
+  function sec(txt){ t.push({type:'sec', text:txt}); }
 
   if(day===1){
+    sec('Prep');
     info('Prep: alternating band rear-delt pulls · one-minute pushup · Grappler/Crusher (~6 min). Shoulder CARs only if cranky.');
-    sets('d1power','Power — athletic pushup','Plyo Push-ups',['Plyo Push-ups','Bear-Crawl Slam-Ball Pushups','DB Archer Pushups','Adjusted Planche Pushups','Landmine Fly Pushups'], fixed(2,'3–5 · max speed',bi, bi.code==='B'?'Contrast: superset with bench':''),'power');
+    sec('Power');
+    sets('d1power','Power — athletic pushup','Plyo Push-ups',['Plyo Push-ups','Clap Push-ups','Plyo Push-up to Cross-Knee Jump'], fixed(2,'3–5 · max speed',bi, bi.code==='B'?'Contrast: superset with bench':''),'power');
+    sec('Strength');
     sets('d1ds','Dead-stop press','Pin Press',['Pin Press','Floor Press','CG Block Bench Press'], {target:'1 × 3 @ ~85%'+loadHint('bench',0.85,bi.deload), sets:1, note:'Settle fully, drive max speed'},'strength');
     sets('d1main','Main press','Flat Bench Press',['Flat Bench Press','CG Incline Bench Press'], mainScheme('bench',bi),'strength');
-    sets('d1hyp1','Hypertrophy press','SA Incline DB Press',['SA Incline DB Press','DB Incline Bench Press','Heavy-Deficit Bench SA KB Press'], accScheme(3,'8–10',bi),'hyp');
+    sec('Hypertrophy');
+    sets('d1hyp1','Hypertrophy press','SA Incline DB Press',['SA Incline DB Press','DB Incline Bench Press','Heavy-Deficit Bench SA KB Press','Bear-Crawl Slam-Ball Pushups','Adjusted Planche Pushups','DB Archer Pushups','Landmine Fly Pushups'], accScheme(3,'8–10',bi),'hyp');
     sets('d1fly','Fly slot','DB Floor Flys',['DB Floor Flys','Cable Chest Fly','Seated Cable Flies'], accScheme(2,'10–12',bi),'hyp',{s:75,l:'60–90 s'});
+    sec('Isolation');
     sets('d1delt','Delts SS','DB Lateral Raises ⇄ Rear-Delt Flies',['DB Lateral Raises ⇄ Rear-Delt Flies','Band Archer Laterals ⇄ Rear-Delt Pulls'], accScheme(3,'10–15 (failure OK)',bi),'hyp',{s:75,l:'60–90 s · rest after the pair'});
     sets('d1tri','Triceps','Cable Triceps Extension',['Cable Triceps Extension','Weighted Dips','Eccentric Tricep Pushups','TRX Skull Crushers'], accScheme(2,'8–12',bi),'hyp',{s:75,l:'60–90 s'});
   }
   if(day===2){
+    sec('Warm-up');
     info('Warm-up 10–15 min: jog → A-skips, scissor skips, banded high-knee switch, leg-cycling drills. Same drills every week — deliberately: speed is a skill (Judd: \"same drills for 15 years\"). Rests: ~20:1 rest-to-work, ≥3 min per all-out rep, accels 1–2 min. This is NOT cardio — fully fresh or don\'t sprint. Never within 48 h of heavy hams/adductors/Nordics. 40 yd is the template cap; 60–200 m at the same volume is fine if you have the space.');
     info('Stairs done right: 20 continuous steps, cone every 2nd–3rd step. No hill or 20+ stairs? Sub the resisted/incline slot with (in order of preference): sled/prowler push · band-resisted sprint · max-incline treadmill sprint · weight-vest accelerations · repeat a short stair flight (even 10–12 steps).');
+    sec(bi.code==='C' && !bi.deload ? 'Speed — MM ladder wk '+bi.wk : 'Speed');
     if(bi.code==='C' && !bi.deload){
       var lad = {1:['Resisted accelerations 6 × 15–20 yd (sled push / band-resisted / max-incline treadmill — the stair-sprint substitute)','Stair jumps → or low-box jump-ups 4–6 × 4','High-knee runs 6 × 20–30 yd','Bulgarian split jumps 3 × 8–10/side'],
                  2:['10-yd accelerations 4–6 ×','Incline/resisted sprints 4 × 15–20 yd','Sub-max high-knee 40s 2–4 ×','Drop jump to vertical 5–6 × 1'],
                  3:['10-yd accelerations 4 ×','Sub-max 40s 2 ×','FULL 40-yd sprints 3 × (first full-speed week!)','Successive broad jumps 4 × 4'],
                  4:['10-yd accelerations 4–6 ×','Sub-max 40s 2 ×','FULL 40-yd sprints 4–5 ×','Drop jump lunges / rear-foot banded split jumps 2–3 sets']}[bi.wk];
       for(var i=0;i<lad.length;i++) check('d2c'+i, lad[i], '');
+      sec('Agility');
       check('d2agil','Agility 10–15 min: pro-agility · W runs · crossover & square-up · two-in-two-out','');
     } else if(bi.deload){
       check('d2dl1','Deload: skips + drills crisp, 10-yd accelerations 4 ×','');
@@ -284,51 +332,73 @@ function dayTemplate(day, bi){
       check('d2a','10-yd accelerations 5–6 × (walk-back rest)','');
       check('d2b','Resisted acceleration slot 4–6 × 15–20 yd — sled/prowler push, band-resisted sprint, or max-incline treadmill sprint','');
       check('d2c','Sub-max high-knee 40s 2–4 × (mechanics focus)','');
+      sec('Agility');
       check('d2d','Agility 15–20 min: pick 2–3 — pro-agility · L-drill · box drill · dot drill · W runs','');
     }
+    sec('Core');
     check('d2core','Finisher: reverse plank hip flexion / swing-leg tuck-ups / banded plank knee tucks — 2–3 sets','');
   }
   if(day===3){
+    sec('Prep');
     info('Prep: MM leg circuit — slow walking lunges · moving side lunges · med-ball toss to RDL. ADD McGill Big 3 before the bar in Block B. Then pogo hops 4×20.');
+    sec('Power');
     sets('d3power','Ballistic','Trap-Bar Jump Squats',['Trap-Bar Jump Squats','DB Jump Squats','Slam-Ball Split Jumps','Successive Broad Jumps'], fixed(2,'5 · max intent',bi, bi.code==='B'?'Contrast: superset with squat':''),'power');
+    sec('Strength');
     sets('d3ds','Dead-stop squat','Pin Squat',['Pin Squat','Box Squat','Banded Dead-Stop Zercher Squat'], {target:'1 × 3 @ ~85%'+loadHint('squat',0.85,bi.deload), sets:1, note:'Sit fully, explode up'},'strength');
     sets('d3main','Main squat','Back Squat',['Back Squat','Zercher Wave Squats','Heels-Elevated Hack Squat'], mainScheme('squat',bi),'strength');
+    sec('Hypertrophy');
     sets('d3lunge','Lunge slot','Walking Lunges',['Walking Lunges','FFE Rear Lunges','Bulgarian Split Squat','DB/Zercher Cossack Squats','Deficit Step-Ups'], accScheme(3,'6–8 /leg',bi),'hyp',{s:150,l:'2–3 min'});
     sets('d3quad','Quad isolation','Leg Extensions',['Leg Extensions','Hack Sissy Squat','Banded Sissy Squat','Cannonball Squat'], accScheme(2,'10–12',bi, 'Block A: last set to failure OK'),'hyp',{s:75,l:'60–90 s'});
+    sec('Isolation & Core');
     sets('d3calf','Calves (SS adductors)','Standing Calf Raises',['Standing Calf Raises','SL DB Calf Raises'], accScheme(3,'10–15',bi),'hyp',{s:75,l:'60–90 s · SS adductors'});
     check('d3add','Adductors: Copenhagen planks 2 × 30 s/side (superset with calves)','');
     sets('d3core','Core','Hanging Leg Raises',['Hanging Leg Raises','Hip Flexor Sit-Ups'], fixed(2,'8–12',bi),'hyp',{s:75,l:'60–90 s'});
   }
   if(day===4){
+    sec('Prep');
     info('Prep: SA band rows · straight-arm pulldowns · rear-delt floor sweepers. ADD McGill Big 3 before dead-stop rows in Block B. Then fast jump rope 3–4 × 30 s.');
+    sec('Power');
     check('d4throw','OH med-ball throws 3 × 5 — throw as high as possible (posterior power)','');
+    sec('Strength');
     sets('d4chin','Weighted chin-ups','Weighted Chin-Ups',['Weighted Chin-Ups','MM Chin Scheme (2×8 + failure)','Typewriter Pullups (assisted)'], (function(){ var s=mainScheme('chin',bi); s.note=(s.note?s.note+' · ':'')+'Dead hang every rep; log ADDED kg — hint reflects added-load e1RM, go much lighter on 10–12-rep weeks'; return s; })(),'strength');
     sets('d4row','Dead-stop row','Pendlay Row',['Pendlay Row','SA DB Row (floor dead-stop)','Barbell Cheat Rows','KB Gorilla Rows'], {target:'1 × 3 heavy + 2 × 6–8'+loadHint('deadlift',0.35,false), sets:3, note:'Set 1 from dead stop, max pull speed'},'strength');
+    sec('Hypertrophy');
     sets('d4csrow','Hypertrophy row','Chest-Supported Incline DB Row',['Chest-Supported Incline DB Row','CS Incline Upright Row','Seated Rows','Underhand Seated Rows'], accScheme(3,'8–12',bi),'hyp');
     sets('d4pull','Pulldown','Strict Lat Pulldown',['Strict Lat Pulldown','Reverse-Grip Pulldowns','Neutral-Grip Pulldown'], accScheme(2,'10–12',bi,'Straight-arm pulldowns live on D5'),'hyp');
+    sec('Isolation');
     sets('d4iso','Face pulls ⇄ curls','Face Pulls ⇄ Cable Curls',['Face Pulls ⇄ Cable Curls','Band Rear-Delt Pulls ⇄ Banded KB Curls','Face Pulls ⇄ Seated DB Curls'], accScheme(2,'10–15',bi,'Hammers live on D5 — keep these supinated/cable'),'hyp',{s:75,l:'60–90 s · rest after the pair'});
   }
   if(day===5){
+    sec('Prep');
     info('Prep: alternating band rear-delt pulls · banded rotational front raises · shoulder-tap pushups. External-rotation holds before overhead. This is the metabolic day — short rests, isolation to failure.');
+    sec('Strength');
     sets('d5press','Vertical press','Standing Military Press',['Standing Military Press','KB SA Z Press','Kneeling Banded Landmine Press','SA DB Clean to Overhead'], (function(){ var wv=bi.deload?2:3; return {target:wv+' × 5'+loadHint('ohp',0.80,bi.deload), sets:wv, note:bi.code==='C'?'Express: keep crisp':''}; })(),'strength');
+    sec('Hypertrophy');
     sets('d5inc','Incline DB press','Incline DB Press',['Incline DB Press','Incline DB Svend Press to Flys'], accScheme(3,'8–12',bi),'hyp');
     sets('d5lat','Light lat dose','Cable Straight-Arm Pulldowns',['Cable Straight-Arm Pulldowns','Light Pulldown'], fixed(2,'10–12 · easy',bi,'Back was heavy yesterday — skip if D4 was brutal'),'hyp',{s:75,l:'60–90 s'});
     sets('d5hp','High pulls','DB High Pulls',['DB High Pulls','Walking DB Alternate High Pulls','Hang High Pulls'], accScheme(2,'8–10',bi),'hyp');
     sets('d5side','Laterals drop set','Seated Lateral Raise Drop Set',['Seated Lateral Raise Drop Set','Leaning SA DB Lateral','Seated Plate V Raises'], fixed(2,'12–15 + drop',bi),'hyp',{s:75,l:'60–90 s'});
+    sec('Arms');
     sets('d5arm1','Arms SS 1','EZ Curls ⇄ CG Floor Press',['EZ Curls ⇄ CG Floor Press'], accScheme(3,'8–12',bi,'Failure on last set OK'),'hyp',{s:75,l:'60–90 s · rest after the pair'});
     sets('d5arm2','Arms SS 2','Incline Curls ⇄ DB Skull Crushers',['Incline Curls ⇄ DB Skull Crushers'], accScheme(3,'8–12',bi),'hyp',{s:75,l:'60–90 s · rest after the pair'});
     sets('d5arm3','Arms SS 3','Hammer Curls ⇄ Cable Pushdown',['Hammer Curls ⇄ Cable Pushdown','Seated DB Curls-to-Hammer ⇄ Banded Extensions'], accScheme(2,'10–12',bi),'hyp',{s:75,l:'60–90 s · rest after the pair'});
+    sec('Finishers');
     check('d5fore','Forearms (towel holds/pinches) + heavy cable crunches 2–3 sets','');
     check('d5tempo','Tempo finisher 15–20 min: ~10 s effort / ~60 s easy · HR 120–140 · spin bike or slam-ball shoulder throws'+(bi.code==='C'?' (Block C: tempo lives here)':''),'');
   }
   if(day===6){
-    if(bi.code==='C' && !bi.deload) check('d6speed','Block C opener: 15 min MM-Speed-D2 dose — straight-leg bounding 4×20 yd · stair/box jump-ups or sled pushes — BEFORE lifting','');
+    if(bi.code==='C' && !bi.deload){ sec('Speed primer'); check('d6speed','Block C opener: 15 min MM-Speed-D2 dose — straight-leg bounding 4×20 yd · stair/box jump-ups or sled pushes — BEFORE lifting',''); }
+    sec('Prep');
     info('Prep: banded RDL bird dogs · band lateral walks · Copenhagen planks · med-ball toss to RDL. Hip openers only if hips unready. McGill covered by bird dogs.');
+    sec('Power');
     sets('d6swing','Ballistic hinge','Banded KB Front Swings',['Banded KB Front Swings','KB Front Swings','SA DB Snatch'], fixed(2,'5–8 · max hip snap',bi, bi.code==='B'?'Contrast: superset with deadlift':''),'power');
+    sec('Strength');
     sets('d6main','Deadlift (dead-stop)','Conventional Deadlift',['Conventional Deadlift','Frog-Stance Deadlift','Trap-Bar Deadlift'], (function(){ var s=mainScheme('deadlift',bi); s.note=(s.note?s.note+' · ':'')+'Every rep from true dead stop; set 1 heaviest'; return s; })(),'strength');
+    sec('Posterior Chain');
     sets('d6rdl','RDL','Barbell RDL',['Barbell RDL','SL KB RDL','Assisted SL Barbell RDL'], accScheme(3,'6–8',bi),'hyp',{s:150,l:'2–3 min'});
     sets('d6nord','Nordics','Bent-Hip Nordics',['Bent-Hip Nordics','Nordic Curls','Stability-Ball Assisted Nordics'], fixed(2,'4–7 slow ecc (log reps, w=0)',bi,'Judd: keep ≥2 days from sprinting (D6→D2 = 3 ✓); day-after-sprints (D3) also sanctioned. Block C: cap at 2 easy sets while sprint volume is high'),'hyp',{s:120,l:'~2 min'});
     sets('d6hip','Hip extension','Banded 45° Hip Extension',['Banded 45° Hip Extension','Bent-Knee Hip Extensions','Barbell Hip Thrusts','Banded Roman Chair Extension'], accScheme(2,'8–12 · fast eccentric',bi),'hyp');
+    sec('Isolation & Core');
     sets('d6curl','Leg curls','Lying Leg Curls',['Lying Leg Curls','DB Leg Curl','Any Leg Curls'], accScheme(2,'8–12',bi),'hyp',{s:75,l:'60–90 s'});
     sets('d6calf','Leg-press calves','Leg-Press Calf Raises',['Leg-Press Calf Raises','Alternate Leg-Press Calves'], accScheme(3,'10–15 · pause at stretch',bi),'hyp',{s:75,l:'60–90 s'});
     sets('d6core','Hip flexor sit-ups','Hip Flexor Sit-Ups',['Hip Flexor Sit-Ups'], fixed(2,'6–10 /side (log reps)',bi),'hyp',{s:75,l:'60–90 s'});
@@ -387,7 +457,7 @@ function renderPointer(){
 }
 
 function itemDone(di){ return di.skipped || di.sets.some(function(s){return s.r>0;}); }
-function itemFull(di,it){ return !di.skipped && di.sets.length>=it.scheme.sets && di.sets.length>0 && di.sets.every(function(s){return s.r>0;}); }
+function itemFull(di,it,bi){ var n=it.scheme.sets; if(bi){ var ex=getChoice(it.id,it.menu,it.ex); n=effFor(it,ex,bi).sets; } return !di.skipped && di.sets.length>=n && di.sets.length>0 && di.sets.every(function(s){return s.r>0;}); }
 
 var _scrollPending=true;
 
@@ -417,6 +487,7 @@ function renderToday(){
   html+='<h2>'+esc(DAY_NAMES[p.day])+' <span class="muted small">· '+DAY_CNS[p.day]+'</span> <span class="chip" id="dchip" style="vertical-align:2px;"></span></h2>';
 
   tpl.forEach(function(item){
+    if(item.type==='sec'){ html+='<div class="sechead">'+esc(item.text)+'</div>'; return; }
     if(item.type==='info'){ html+='<div class="banner ok small">'+esc(item.text)+'</div>'; return; }
     var di=ditem(item.id);
     if(item.type==='check'){
@@ -429,11 +500,12 @@ function renderToday(){
       return;
     }
     var ex = getChoice(item.id, item.menu, item.ex);
+    var eff = effFor(item, ex, bi);
     var last = lastPerf(ex);
     var done = itemDone(di) && !di.skipped;
     var cls = (di.skipped?' skipped':(done?' done':'')) + ((di.collapsed&&done)?' collapsed':'');
     html+='<div class="card'+cls+'" id="card-'+item.id+'" onclick="cardTap(\''+item.id+'\',event)">';
-    html+='<div class="exhead"><div><div class="slotlabel">'+esc(item.slot)+'<span class="tag '+item.tag+'">'+item.tag+'</span></div>';
+    html+='<div class="exhead"><div><div class="slotlabel">'+esc(item.slot)+'<span class="tag '+eff.tag+'">'+eff.tag+'</span></div>';
     if(item.menu && item.menu.length>1){
       html+='<select class="swap" onclick="event.stopPropagation()" onchange="swapEx(\''+item.id+'\',this.value)">';
       item.menu.forEach(function(m){ html+='<option '+(m===ex?'selected':'')+'>'+esc(m)+'</option>'; });
@@ -446,9 +518,9 @@ function renderToday(){
       html+='<div class="locknote">Locked for Block '+bi.code+' · auto-rotates next block · switch only at block boundaries</div>';
     }
     html+='<div class="donesum" id="dsum-'+item.id+'">✓ <b>'+esc(fmtSets(di.sets))+'</b> — tap to edit</div>';
-    var _r=itemRest(item);
-    html+='<div class="target">Target: <b>'+esc(item.scheme.target)+'</b> <span class="muted small">· rest '+esc(_r.l)+'</span></div>';
-    if(item.scheme.note) html+='<div class="note">'+esc(item.scheme.note)+'</div>';
+    var _r=itemRest(item, ex);
+    html+='<div class="target">Target: <b>'+esc(eff.target)+'</b> <span class="muted small">· rest '+esc(_r.l)+'</span></div>';
+    if(eff.note) html+='<div class="note">'+esc(eff.note)+'</div>';
     if(last) html+='<div class="lasttime">Last ('+fmtDate(last.date)+'): <b>'+esc(fmtSets(last.sets))+'</b></div>';
     else html+='<div class="lasttime muted">No history yet for this exercise</div>';
 
@@ -506,7 +578,7 @@ function refreshTodayState(){
     var isDone=itemDone(di);
     if(isDone) done++;
     if(!di.skipped && !di.sets.some(function(s){return s.r>0;})) ready=false;
-    if(itemFull(di,it) && !di.everAuto){ di.collapsed=true; di.everAuto=true; }
+    if(itemFull(di,it,bi) && !di.everAuto){ di.collapsed=true; di.everAuto=true; }
     if(el){
       el.classList.toggle('done', isDone && !di.skipped);
       el.classList.toggle('skipped', !!di.skipped);
@@ -564,7 +636,7 @@ function setR(id,idx,v){
   if(v!=='' && parseInt(v)>0 && state.autoTimer!==false){
     var p=state.pointer, bi=blockInfo(p.week);
     var it=dayTemplate(p.day,bi).find(function(x){return x.id===id;});
-    if(it){ var r=itemRest(it); startRest(r.s, getChoice(id,it.menu,it.ex)+' — '+r.l); }
+    if(it){ var ex=getChoice(id,it.menu,it.ex); var r=itemRest(it,ex); startRest(r.s, ex+' — '+r.l); }
   }
 }
 function copyLast(id){
@@ -602,12 +674,12 @@ function completeDay(status){
   var d=draft();
   var entries=[];
   tpl.forEach(function(it){
-    if(it.type==='info') return;
+    if(it.type==='info'||it.type==='sec') return;
     var di=d.items[it.id]||{};
     if(it.type==='check'){ entries.push({slot:it.label, ex:it.label, type:'check', checked:!!di.checked, note:di.note||''}); }
     else {
       var ex=getChoice(it.id, it.menu, it.ex);
-      entries.push({slot:it.slot, ex:ex, type:'sets', sets:(di.sets||[]).filter(function(s){return s.r>0;}), skipped:!!di.skipped, target:it.scheme.target});
+      entries.push({slot:it.slot, ex:ex, type:'sets', sets:(di.sets||[]).filter(function(s){return s.r>0;}), skipped:!!di.skipped, target:effFor(it,ex,bi).target});
     }
   });
   state.logs.push({ id:Date.now(), date:todayISO(), cycle:p.cycle, week:p.week, day:p.day, dayName:DAY_NAMES[p.day], block:bi.code+(bi.deload?'-deload':''), entries:entries, status:status });
@@ -686,22 +758,43 @@ var DAY_BRIEF = {
   7:'Zone 2 45–60 min conversational + 10–20 min mobility'
 };
 function renderWeek(){
-  var p=state.pointer, bi=blockInfo(p.week);
+  var p=state.pointer, curBi=blockInfo(p.week);
+  if(!window._wkView) window._wkView = null;
+  var v = window._wkView || {code:curBi.code, wk:(curBi.deload?'DL':curBi.wk)};
+  /* map selection -> absolute week */
+  var base = {A:0, B:5, C:10}[v.code];
+  var absWeek = (v.wk==='DL') ? base+5 : base+v.wk;
+  var bi = blockInfo(absWeek);
+  var isCur = (absWeek===p.week);
   var bm = bi.deload? BLOCK_META.D : BLOCK_META[bi.code];
+
   var html='<h2>Week overview</h2>';
-  html+='<div class="blockbar '+(bi.deload?'bD':'b'+bi.code)+'"><div><div class="bname">Block '+bi.code+' — '+bm.title+'</div><div class="bdesc">'+bm.desc+'</div></div><div class="bwk">'+(bi.deload?'<b>Deload</b>':'Week <b>'+bi.wk+'</b>/4')+'</div></div>';
-  html+='<p class="muted small" style="margin:8px 0 12px;">Session flow every day: prep → extensive plyos → power → strength (dead-stop first) → hypertrophy → isolation → finisher. Tap a day to preview its exact session for the current week.</p>';
+  /* browser controls */
+  html+='<div class="wkctl"><div class="segrow">';
+  ['A','B','C'].forEach(function(c){
+    html+='<button class="seg'+(v.code===c?' active':'')+'" onclick="wkSel(\''+c+'\',null)">Block '+c+'</button>';
+  });
+  html+='</div><div class="segrow">';
+  [1,2,3,4,'DL'].forEach(function(w){
+    html+='<button class="seg'+(String(v.wk)===String(w)?' active':'')+'" onclick="wkSel(null,\''+w+'\')">'+(w==='DL'?'Deload':'Wk '+w)+'</button>';
+  });
+  html+='</div>'+(isCur?'':'<div class="rowbtns" style="margin-top:6px;"><button class="mini ghost" onclick="wkReset()">↩ Back to current week</button><span class="note" style="align-self:center;">Preview only — logging happens in Today</span></div>')+'</div>';
+
+  html+='<div class="blockbar '+(bi.deload?'bD':'b'+bi.code)+'"><div><div class="bname">Block '+bi.code+' — '+bm.title+(isCur?'':' · preview')+'</div><div class="bdesc">'+bm.desc+'</div></div><div class="bwk">'+(bi.deload?'<b>Deload</b>':'Week <b>'+bi.wk+'</b>/4')+'</div></div>';
+  html+='<p class="muted small" style="margin:8px 0 12px;">Session flow every day: prep → extensive plyos → power → strength (dead-stop first) → hypertrophy → isolation → finisher. Tap a day to see its exact session for the selected week.</p>';
   for(var d=1; d<=7; d++){
-    var cur = d===p.day;
+    var cur = isCur && d===p.day;
     html+='<details'+(cur?' open':'')+' style="'+(cur?'border-color:var(--accent2);':'')+'">';
     html+='<summary>D'+d+' — '+esc(DAY_NAMES[d])+(cur?' <span style="color:var(--accent);font-size:.75rem;">← you are here</span>':'')+'<br><span class="muted">'+DAY_CNS[d]+' · '+esc(DAY_BRIEF[d])+'</span></summary>';
     var tpl=dayTemplate(d,bi);
     tpl.forEach(function(it){
-      if(it.type==='info'){ html+='<div class="histset" style="margin-top:6px;"><i>'+esc(it.text)+'</i></div>'; }
+      if(it.type==='sec'){ html+='<div class="sechead" style="margin-top:12px;">'+esc(it.text)+'</div>'; }
+      else if(it.type==='info'){ html+='<div class="histset" style="margin-top:6px;"><i>'+esc(it.text)+'</i></div>'; }
       else if(it.type==='check'){ html+='<div class="histset">○ '+esc(it.label)+'</div>'; }
       else {
-        var ex = (d===p.day)? getChoice(it.id, it.menu, it.ex) : it.ex;
-        html+='<div class="histset"><b>'+esc(ex)+'</b> — '+esc(it.scheme.target)+(it.scheme.note?' <span class="muted">('+esc(it.scheme.note)+')</span>':'')+'</div>';
+        var ex = getChoiceFor(it.id, it.menu, it.ex, p.cycle, bi);
+        var eff = effFor(it, ex, bi);
+        html+='<div class="histset"><b>'+esc(ex)+'</b> — '+esc(eff.target)+(eff.note?' <span class="muted">('+esc(eff.note)+')</span>':'')+'</div>';
       }
     });
     html+='</details>';
@@ -709,12 +802,21 @@ function renderWeek(){
   html+='<div class="banner small">Spacing is deliberate (UNL): sprints on D2 when the CNS is freshest, heavy quads the day after, hinge + Nordics on D6 — three days before the next sprint day. Don\'t reshuffle D2 next to leg days.</div>';
   document.getElementById('page-week').innerHTML=html;
 }
+function wkSel(code, wk){
+  var p=state.pointer, curBi=blockInfo(p.week);
+  var v = window._wkView || {code:curBi.code, wk:(curBi.deload?'DL':curBi.wk)};
+  if(code) v.code=code;
+  if(wk) v.wk = (wk==='DL')?'DL':parseInt(wk);
+  window._wkView=v;
+  renderWeek();
+}
+function wkReset(){ window._wkView=null; renderWeek(); }
 
 /* ============ RENDER: HOME ============ */
 function renderHome(){
   var html='';
   html+='<div class="card" style="text-align:center; padding:22px 16px;">'+
-    '<svg style="width:84px;height:84px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" rx="14" fill="#131512"/><rect x="15" y="5" width="34" height="49" rx="17" fill="#D9C89A"/><line x1="24" y1="59" x2="40" y2="59" stroke="#D9C89A" stroke-width="3.5"/><text x="32" y="41.5" font-size="33" font-weight="900" text-anchor="middle" fill="#131512" font-family="-apple-system,Helvetica,Arial,sans-serif">R</text></svg>'+
+    '<svg style="width:84px;height:84px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" rx="14" fill="#131512"/><rect x="15" y="5" width="34" height="49" rx="17" fill="#D9C89A"/><line x1="24" y1="59" x2="40" y2="59" stroke="#D9C89A" stroke-width="3.5"/><path d="M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z" fill="#131512"/></svg>'+
     '<h2 style="margin:10px 0 2px; letter-spacing:.14em; font-style:italic;">RAMSES</h2>'+
     '<div class="muted small" style="text-transform:uppercase; letter-spacing:.12em; font-size:.66rem;">Resistance · Athleticism · Muscle · Speed · Endurance · Strength</div><div class="muted small" style="margin-top:2px; font-size:.68rem;">Sherif\'s Hybrid Athlete Program</div>'+
     '<div class="note" style="margin-top:10px;">Strength you can see. Speed you can use. Built to run for years.</div></div>';
