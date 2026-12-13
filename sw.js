@@ -1,4 +1,4 @@
-var CACHE='ramses-v8';
+var CACHE='ramses-v9';
 var ASSETS=['./','./index.html','./apple-touch-icon.png','./icon-512.png','./manifest.webmanifest','./madagascar.html'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(ASSETS); }).then(function(){ return self.skipWaiting(); }));
