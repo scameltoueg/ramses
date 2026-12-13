@@ -4,160 +4,210 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0f1210">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f5f4f0">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>RAMSES — Sherif's Hybrid Athlete Program</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='64' height='64' rx='14' fill='%23131512'/%3E%3Crect x='15' y='5' width='34' height='49' rx='17' fill='%23D9C89A'/%3E%3Cline x1='24' y1='59' x2='40' y2='59' stroke='%23D9C89A' stroke-width='3.5'/%3E%3Ctext x='32' y='41.5' font-size='33' font-weight='900' text-anchor='middle' fill='%23131512' font-family='Arial'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg  viewBox=%220 0 64 64%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient id=%22gf%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23EFE2BC%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%23D9C89A%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B7A26D%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22lf%22 x1=%22.15%22 y1=%220%22 x2=%22.85%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%235B7BF0%22/%3E%3Cstop offset=%22.45%22 stop-color=%22%232B4BD0%22/%3E%3Cstop offset=%221%22 stop-color=%22%23172C92%22/%3E%3C/linearGradient%3E%3CclipPath id=%22cf%22%3E%3Cpath d=%22M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z%22/%3E%3C/clipPath%3E%3C/defs%3E%3Crect x=%220%22 y=%220%22 width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23131512%22/%3E%3Crect x=%2215%22 y=%225%22 width=%2234%22 height=%2249%22 rx=%2217%22 fill=%22url(%23gf)%22/%3E%3Crect x=%2217.3%22 y=%227.3%22 width=%2229.4%22 height=%2244.4%22 rx=%2214.7%22 fill=%22none%22 stroke=%22%238F7B49%22 stroke-width=%22.7%22 opacity=%22.55%22/%3E%3Crect x=%2217.9%22 y=%227.9%22 width=%2228.2%22 height=%2243.2%22 rx=%2214.1%22 fill=%22none%22 stroke=%22%23F7EED2%22 stroke-width=%22.5%22 opacity=%22.6%22/%3E%3Crect x=%2224%22 y=%2257.25%22 width=%2216%22 height=%223.5%22 fill=%22url(%23gf)%22/%3E%3Cpath d=%22M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z%22 transform=%22translate(1.1 1.4)%22 fill=%22%235E4E24%22 opacity=%22.5%22/%3E%3Cpath d=%22M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z%22 transform=%22translate(.45 .6)%22 fill=%22%230E1C66%22/%3E%3Cpath d=%22M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z%22 transform=%22translate(-.45 -.5)%22 fill=%22%23A9BBFF%22/%3E%3Cpath d=%22M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z%22 fill=%22url(%23lf)%22/%3E%3Cg clip-path=%22url(%23cf)%22%3E%3Cellipse cx=%2227%22 cy=%2218%22 rx=%2215%22 ry=%226.5%22 fill=%22%23FFFFFF%22 opacity=%22.2%22/%3E%3C/g%3E%3C/svg%3E">
 <style>
+  /* ---- Alabaster: white cards, ink type, lapis as the one signature colour (actions, today's goal, done) ---- */
   :root{
-    --bg:#0f1210; --card:#171c18; --card2:#1d2420; --line:#2a332c;
-    --text:#e8ece8; --muted:#9aa89e; --accent:#8fbf3f; --accent2:#5a7d2a;
-    --gold:#d9b45b; --red:#d97b5b; --blue:#6ba3c9; --radius:14px;
+    --bg:#f5f4f0; --card:#ffffff; --card2:#ecebe6; --line:#dcdad3;
+    --text:#141414; --muted:#67665f; --accent:#2444c4; --accent2:#9aa9e6; --on-accent:#ffffff;
+    --hi:#2444c4; --warn:#b3541e; --ok:#2444c4; --brand:#141414; --radius:14px;
   }
-  .wkctl{margin:0 0 12px;}
-  .segrow{display:flex; gap:6px; margin-top:6px;}
-  .seg{flex:1; padding:8px 4px; font-size:.78rem; border:1px solid var(--line); background:var(--card); color:var(--muted); border-radius:9px; cursor:pointer;}
-  .seg.active{border-color:var(--accent); color:var(--text); background:var(--card2); font-weight:600;}
-  .goal{font-size:.8rem; color:var(--gold); margin-top:4px;}
-  .sechead{margin:20px 2px 8px; font-size:.68rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); border-bottom:1px solid var(--line); padding-bottom:4px;}
   *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
-  body{background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.5; padding-top:calc(8px + env(safe-area-inset-top)); padding-bottom:calc(96px + env(safe-area-inset-bottom));}
-  .wrap{max-width:640px; margin:0 auto; padding:14px 14px 20px;}
-  header.app{padding:8px 0 10px;}
-  .brand{display:flex; gap:10px; align-items:center;}
-  .brand .logo{width:42px; height:42px; flex-shrink:0;}
-  header.app h1{font-size:1.3rem; letter-spacing:.14em; color:#D9C89A;}
-  header.app .sub{font-size:.66rem; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); margin-top:-1px;}
-  .pointerbar{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;}
-  .chip{white-space:nowrap; font-size:.72rem; padding:3px 10px; border:1px solid var(--line); border-radius:999px; color:var(--muted);}
-  .chip b{color:var(--accent); font-weight:700;}
-  .chip.deload{border-color:var(--gold); color:var(--gold);}
-  .banner{border-left:3px solid var(--gold); background:var(--card2); padding:10px 14px; border-radius:0 10px 10px 0; margin:12px 0; font-size:.85rem;}
-  .banner.ok{border-color:var(--accent);}
-  .banner.warn{border-color:var(--red);}
-  h2{font-size:1.15rem; margin:16px 0 10px;}
-  h3{font-size:.95rem; margin:16px 0 8px; color:var(--accent);}
+  body{background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.5; padding-top:calc(6px + env(safe-area-inset-top)); padding-bottom:calc(92px + env(safe-area-inset-bottom));}
+  .wrap{max-width:640px; margin:0 auto; padding:10px 14px 20px;}
+  button{font-family:inherit;}
+  /* header */
+  header.app{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:4px 0 10px;}
+  .brand{display:flex; gap:9px; align-items:center; cursor:pointer;}
+  .brand .logo{width:32px; height:32px; flex-shrink:0; border-radius:8px;}
+  .brand h1{font-size:1.02rem; letter-spacing:.2em; color:var(--brand); font-weight:800;}
+  .ptr{font-size:.76rem; color:var(--muted); text-align:right; white-space:nowrap;}
+  .ptr b{color:var(--text); font-weight:700;}
+  /* type */
+  h2{font-size:1.2rem; margin:14px 0 4px; line-height:1.25;}
+  h3{font-size:.95rem; margin:18px 0 8px; color:var(--accent);}
+  .muted{color:var(--muted);} .small{font-size:.84rem;}
+  .meta{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0 4px;}
+  .chip{white-space:nowrap; font-size:.75rem; padding:3px 10px; border:1px solid var(--line); border-radius:999px; color:var(--muted); background:none;}
+  .chip b{color:var(--text); font-weight:700;}
+  button.chip{cursor:pointer; color:var(--accent); border-color:var(--accent2);}
+  .banner{border-left:3px solid var(--hi); background:var(--card2); padding:10px 14px; border-radius:0 10px 10px 0; margin:12px 0; font-size:.86rem;}
+  .banner.ok{border-color:var(--ok);} .banner.warn{border-color:var(--warn);}
+  .sechead{margin:24px 2px 8px; font-size:.75rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:9px;}
+  .sechead::before{content:''; width:7px; height:12px; border-radius:4px; border:1.5px solid var(--hi); flex-shrink:0;}   /* the cartouche from the Seal */
+  .sechead::after{content:''; flex:1; height:1px; background:var(--line);}
+  /* block bar */
+  .blockbar{border:1px solid var(--line); border-left:4px solid var(--hi); border-radius:12px; padding:9px 14px; margin:4px 0; background:var(--card); display:flex; justify-content:space-between; align-items:center; gap:10px;}
+  .blockbar{border-left-color:var(--hi);} .blockbar.bD{border-left-color:var(--muted);}
+  .blockbar .bname{font-weight:800; font-size:.92rem;}
+  .blockbar .bdesc{font-size:.77rem; color:var(--muted); margin-top:1px;}
+  .blockbar .bwk{font-size:.76rem; color:var(--muted); white-space:nowrap; text-align:right;}
+  .blockbar .bwk b{color:var(--text);}
+  /* cards */
   .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px; margin-bottom:12px;}
-  .card.done{border-color:var(--accent2);}
+  .card.done{border-color:var(--ok);}
   .card.skipped{opacity:.55;}
-  .exhead{display:flex; justify-content:space-between; align-items:flex-start; gap:8px;}
-  .exname{font-weight:700; font-size:.98rem;}
-  .slotlabel{font-size:.68rem; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin-bottom:2px;}
-  .tag{display:inline-block; font-size:.64rem; text-transform:uppercase; letter-spacing:.06em; padding:2px 7px; border-radius:6px; font-weight:700; margin-left:6px; vertical-align:middle;}
-  .tag.power{background:#3a2f1a; color:var(--gold);}
-  .tag.strength{background:#25301c; color:var(--accent);}
-  .tag.hyp{background:#1c2a33; color:var(--blue);}
-  .tag.cond{background:#332119; color:var(--red);}
-  .target{font-size:.92rem; color:var(--text); margin-top:6px;}
-  .card.done{animation:doneflash .6s ease;}
-  @keyframes doneflash{0%{background:var(--card);}40%{background:#22301c;}100%{background:var(--card);}}
-  .donesum{display:none; font-size:.82rem; color:var(--accent); margin-top:6px;}
-  .donesum b{color:var(--gold);}
-  .card.collapsed .target,.card.collapsed .lasttime,.card.collapsed .note,.card.collapsed .locknote,.card.collapsed .setrows,.card.collapsed .rowbtns{display:none;}
+  .exhead{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
+  .slotlabel{font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted);}
+  .exname{font-weight:750; font-size:1.06rem; line-height:1.25; margin-top:1px;}
+  .tag{display:inline-block; font-size:.66rem; text-transform:uppercase; letter-spacing:.06em; padding:1px 7px; border-radius:6px; font-weight:700; margin-left:6px; vertical-align:1px;}
+  .tag{color:var(--muted); border:1px solid var(--line);}
+  button.swapbtn{flex-shrink:0; background:var(--card2); border:1px solid var(--line); color:var(--muted); border-radius:9px; padding:7px 10px; font-size:.75rem; cursor:pointer; min-height:36px; display:flex; align-items:center; gap:5px;}
+  button.swapbtn.sub{color:var(--hi); border-color:var(--hi);}
+  button.howto{background:none; border:none; padding:3px 0 0; color:var(--hi); font-size:.82rem; cursor:pointer; display:block;}
+  .card.collapsed button.howto{display:none;}
+  .target{font-size:.95rem; margin-top:8px;}
+  .target b{color:var(--text); font-weight:750;}
+  .goal{font-size:.84rem; color:var(--hi); margin-top:4px;}
+  .note{font-size:.8rem; color:var(--muted); margin-top:4px;}
+  .lasttime{font-size:.82rem; color:var(--muted); margin-top:4px;}
+  .lasttime b{color:var(--text); font-weight:600;}
+  .donesum{display:none; font-size:.84rem; color:var(--ok); margin-top:4px;}
+  .donesum b{color:var(--text);}
+  .card.collapsed .target,.card.collapsed .goal,.card.collapsed .lasttime,.card.collapsed .note,.card.collapsed .setrows,.card.collapsed .rowbtns,.card.collapsed .swapbtn,.card.collapsed .legend{display:none;}
   .card.collapsed{padding:10px 14px; cursor:pointer;}
   .card.collapsed .donesum{display:block;}
-  #pbar{position:fixed; top:0; left:0; right:0; height:3px; background:var(--card2); z-index:2147483001;}
-  #pbar i{display:block; height:100%; width:0%; background:linear-gradient(90deg,#8fbf3f,#5a7d2a); transition:width .35s;}
-  #splash{position:fixed; inset:0; background:#131512; z-index:2147483100; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; animation:splashout .5s ease .7s forwards;}
-  #splash .sname{color:#D9C89A; letter-spacing:.2em; font-weight:800; font-size:1rem;}
-  @keyframes splashout{to{opacity:0; visibility:hidden;}}
-  .target b{color:var(--accent);}
-  .lasttime{font-size:.8rem; color:var(--muted); margin-top:4px;}
-  .lasttime b{color:var(--gold); font-weight:600;}
-  .note{font-size:.78rem; color:var(--muted); margin-top:4px;}
-  select.swap{background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 8px; font-size:16px; max-width:100%; width:100%;}
-  .setrows{margin-top:10px; display:flex; flex-direction:column; gap:6px;}
-  .setrow{display:flex; gap:6px; align-items:center;}
-  .setrow .setnum{width:26px; font-size:.75rem; color:var(--muted); text-align:center;}
-  .setrow input{background:var(--bg); border:1px solid var(--line); border-radius:8px; color:var(--text); padding:11px 6px; width:72px; font-size:16px; text-align:center;}
-  .setrow input:focus{border-color:var(--accent2); outline:none;}
-  .setrow .x{color:var(--muted); font-size:.8rem;}
-  .setrow button.del{background:none; border:none; color:var(--muted); font-size:1.05rem; padding:10px 10px; cursor:pointer; min-width:40px; min-height:40px;}
-  .setrow button.step{background:var(--card2); border:1px solid var(--line); color:var(--accent); border-radius:8px; padding:9px 6px; font-size:.72rem; font-weight:700; cursor:pointer; min-height:40px;}
-  .rowbtns{display:flex; gap:8px; margin-top:10px;}
-  button.mini{background:var(--card2); border:1px solid var(--line); color:var(--text); border-radius:9px; padding:10px 14px; font-size:.82rem; cursor:pointer; min-height:40px;}
+  /* set rows */
+  .setrows{margin-top:12px; display:flex; flex-direction:column; gap:7px;}
+  .setrow{display:flex; gap:5px; align-items:center;}
+  .setrow .setnum, .pairset>.setnum{width:20px; font-size:.78rem; color:var(--muted); text-align:center; flex-shrink:0; font-variant-numeric:tabular-nums;}
+  .setrow input{background:var(--bg); border:1px solid var(--line); border-radius:9px; color:var(--text); padding:10px 4px; width:62px; min-width:0; flex:1; font-size:16px; text-align:center;}
+  .setrow input:focus{border-color:var(--accent); outline:none;}
+  .setrow input::placeholder{color:var(--muted); opacity:.75;}
+  .setrow .x{color:var(--muted); font-size:.8rem; flex-shrink:0;}
+  .setrow button.step{background:var(--card2); border:1px solid var(--line); color:var(--text); border-radius:9px; width:36px; height:42px; font-size:1.05rem; cursor:pointer; flex-shrink:0;}
+  .setrow button.tick{background:none; border:1.5px solid var(--line); color:var(--muted); border-radius:50%; width:40px; height:40px; font-size:1rem; cursor:pointer; flex-shrink:0; margin-left:2px;}
+  .setrow.ok button.tick{background:var(--ok); border-color:var(--ok); color:var(--bg);}
+  .setrow.ok input{border-color:color-mix(in srgb, var(--ok) 55%, var(--line));}
+  .pairset{border:1px solid var(--line); border-radius:11px; padding:7px 6px; display:flex; gap:4px; align-items:center;}
+  .pairset.ok{border-color:color-mix(in srgb, var(--ok) 55%, var(--line));}
+  .pairset .rows{flex:1; display:flex; flex-direction:column; gap:6px; min-width:0;}
+  .pairset .ab{width:16px; font-size:.75rem; font-weight:700; color:var(--hi); text-align:center; flex-shrink:0;}
+  .pairset button.tick{background:none; border:1.5px solid var(--line); color:var(--muted); border-radius:50%; width:40px; height:40px; font-size:1rem; cursor:pointer; flex-shrink:0;}
+  .pairset.ok button.tick{background:var(--ok); border-color:var(--ok); color:var(--bg);}
+  .legend{font-size:.8rem; color:var(--muted); margin-top:8px;}
+  .legend b{color:var(--hi);}
+  .rowbtns{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;}
+  button.mini{background:var(--card2); border:1px solid var(--line); color:var(--text); border-radius:9px; padding:9px 14px; font-size:.84rem; cursor:pointer; min-height:40px;}
   button.mini:active{background:var(--accent2);}
   button.mini.ghost{color:var(--muted);}
+  /* checks + prep */
   .checkitem{display:flex; align-items:flex-start; gap:10px;}
-  .checkitem input[type=checkbox]{width:22px; height:22px; accent-color:var(--accent); margin-top:2px; flex-shrink:0;}
-  .checkitem .body{flex:1;}
-  .checkitem input.notefield{background:var(--bg); border:1px solid var(--line); border-radius:8px; color:var(--text); padding:9px 10px; width:100%; font-size:16px; margin-top:6px;}
-  .bigbtn{display:block; width:100%; background:var(--accent); color:#10160c; border:none; border-radius:12px; padding:15px; font-size:1.05rem; font-weight:800; cursor:pointer; margin-top:14px;}
+  .checkitem input[type=checkbox]{width:22px; height:22px; accent-color:var(--ok); margin-top:2px; flex-shrink:0;}
+  .checkitem .body{flex:1; min-width:0;}
+  .checkitem .lbl{font-weight:600; font-size:.92rem;}
+  .fieldrow{display:flex; gap:6px; margin-top:6px;}
+  .fieldrow input{background:var(--bg); border:1px solid var(--line); border-radius:8px; color:var(--text); padding:9px 10px; font-size:16px; min-width:0;}
+  .fieldrow input.val{width:118px; flex-shrink:0; text-align:center;}
+  .fieldrow input.notefield{flex:1;}
+  details.prep{background:var(--card2); border:none; border-left:3px solid var(--ok); border-radius:0 10px 10px 0; padding:9px 14px; margin:8px 0;}
+  details.prep summary{font-size:.86rem; font-weight:600; cursor:pointer;}
+  details.prep p{font-size:.85rem; color:var(--muted); margin-top:6px;}
+  /* buttons */
+  .bigbtn{display:block; width:100%; background:var(--accent); color:var(--on-accent); border:none; border-radius:12px; padding:15px; font-size:1.02rem; font-weight:800; cursor:pointer; margin-top:14px;}
   .bigbtn:disabled{background:var(--card2); color:var(--muted); border:1px solid var(--line);}
   .bigbtn.secondary{background:var(--card2); color:var(--text); border:1px solid var(--line); font-weight:600;}
-  a.skiplink{display:block; text-align:center; color:var(--muted); font-size:.82rem; margin-top:10px; text-decoration:underline; cursor:pointer;}
-  nav.bottom{position:fixed; bottom:0; left:0; right:0; background:rgba(15,18,16,.97); border-top:1px solid var(--line); display:flex; z-index:2147483000; backdrop-filter:blur(8px); padding-bottom:env(safe-area-inset-bottom);}
-  nav.bottom button{flex:1; background:none; border:none; color:var(--muted); padding:9px 2px 10px; font-size:.68rem; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px;}
-  nav.bottom button .ico{font-size:1.15rem; line-height:1;}
+  a.skiplink{display:block; text-align:center; color:var(--muted); font-size:.84rem; margin-top:12px; text-decoration:underline; cursor:pointer;}
+  /* nav */
+  nav.bottom{position:fixed; bottom:0; left:0; right:0; background:color-mix(in srgb, var(--bg) 96%, transparent); border-top:1px solid var(--line); display:flex; z-index:900; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding-bottom:env(safe-area-inset-bottom);}
+  nav.bottom button{flex:1; background:none; border:none; color:var(--muted); padding:8px 2px 9px; font-size:.75rem; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:3px;}
+  nav.bottom button svg{width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
   nav.bottom button.active{color:var(--accent);}
-  section.page{display:none;}
-  section.page.show{display:block;}
-  table{width:100%; border-collapse:collapse; font-size:.82rem; margin:8px 0;}
-  th{color:var(--muted); text-align:left; font-weight:600; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; padding:6px 8px; border-bottom:1px solid var(--line);}
+  section.page{display:none;} section.page.show{display:block;}
+  /* segmented */
+  .segrow{display:flex; gap:6px; margin-top:6px;}
+  .seg{flex:1; padding:9px 4px; font-size:.8rem; border:1px solid var(--line); background:var(--card); color:var(--muted); border-radius:9px; cursor:pointer;}
+  .seg.active{border-color:var(--accent); color:var(--text); background:var(--card2); font-weight:600;}
+  /* tables, details, forms */
+  table{width:100%; border-collapse:collapse; font-size:.84rem; margin:8px 0;}
+  th{color:var(--muted); text-align:left; font-weight:600; font-size:.75rem; text-transform:uppercase; letter-spacing:.05em; padding:6px 8px; border-bottom:1px solid var(--line);}
   td{padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top;}
   tr:last-child td{border-bottom:none;}
   td.cur{background:var(--card2); color:var(--accent); font-weight:700; border-radius:6px;}
   details{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin-bottom:10px;}
-  details summary{cursor:pointer; font-size:.9rem; font-weight:600;}
-  details summary .muted{color:var(--muted); font-weight:400; font-size:.8rem;}
-  .muted{color:var(--muted);}
-  .small{font-size:.83rem;}
+  details summary{cursor:pointer; font-size:.92rem; font-weight:600;}
+  details summary .muted{font-weight:400; font-size:.8rem;}
   .settingrow{margin-bottom:14px;}
-  .settingrow label{display:block; font-size:.78rem; color:var(--muted); margin-bottom:4px;}
-  .settingrow input, .settingrow select{background:var(--bg); border:1px solid var(--line); border-radius:8px; color:var(--text); padding:11px 10px; font-size:16px; width:100%;}
+  .settingrow label{display:block; font-size:.8rem; color:var(--muted); margin-bottom:4px;}
+  .settingrow input, .settingrow select, select.field{background:var(--bg); border:1px solid var(--line); border-radius:8px; color:var(--text); padding:11px 10px; font-size:16px; width:100%;}
   .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
   .grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;}
-  .divider{border-top:1px solid var(--line); margin:20px 0;}
-  .histset{font-size:.8rem; color:var(--muted); padding:2px 0;}
+  .histset{font-size:.82rem; color:var(--muted); padding:2px 0;}
   .histset b{color:var(--text); font-weight:600;}
-  .prevweek{color:var(--gold);}
-  .blockbar{border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:12px; padding:10px 14px; margin:6px 0 4px; background:var(--card); display:flex; justify-content:space-between; align-items:center; gap:10px;}
-  .blockbar.bA{border-left-color:var(--blue);}
-  .blockbar.bB{border-left-color:var(--accent);}
-  .blockbar.bC{border-left-color:var(--gold);}
-  .blockbar.bD{border-left-color:var(--muted);}
-  .blockbar .bname{font-weight:800; font-size:.92rem;}
-  .blockbar .bdesc{font-size:.75rem; color:var(--muted); margin-top:1px;}
-  .blockbar .bwk{font-size:.72rem; color:var(--muted); white-space:nowrap; text-align:right;}
-  .blockbar .bwk b{color:var(--text);}
-  .locknote{font-size:.72rem; color:var(--gold); margin-top:4px;}
-  .resttimer{position:fixed; left:10px; right:10px; bottom:calc(env(safe-area-inset-bottom) + 66px); background:var(--card2); border:1px solid var(--accent2); border-radius:12px; padding:8px 12px; z-index:2147482999; display:none; align-items:center; gap:10px; box-shadow:0 6px 24px rgba(0,0,0,.55);}
+  /* progress bar, splash, timer */
+  #pbar{position:fixed; top:0; left:0; right:0; height:3px; background:var(--card2); z-index:901;}
+  #pbar i{display:block; height:100%; width:0%; background:var(--ok); transition:width .35s;}
+  #splash{position:fixed; inset:0; background:#f5f4f0; z-index:1100; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; animation:splashout .5s ease .7s forwards;}
+  #splash .sname{color:#141414; letter-spacing:.2em; font-weight:800; font-size:1rem;}
+  @keyframes splashout{to{opacity:0; visibility:hidden;}}
+  .resttimer{position:fixed; left:10px; right:10px; bottom:calc(env(safe-area-inset-bottom) + 68px); background:var(--card2); border:1px solid var(--accent2); border-radius:12px; padding:8px 12px; z-index:899; display:none; align-items:center; gap:10px; box-shadow:0 6px 24px rgba(0,0,0,.4);}
   .resttimer.on{display:flex;}
-  .resttimer.done{border-color:var(--gold); animation:rtpulse 1s infinite;}
-  @keyframes rtpulse{50%{background:#3a2f1a;}}
+  .resttimer.done{border-color:var(--hi); animation:rtpulse 1s infinite;}
+  @keyframes rtpulse{50%{background:color-mix(in srgb, var(--hi) 25%, var(--card2));}}
   .resttimer .t{font-size:1.35rem; font-weight:800; font-variant-numeric:tabular-nums; color:var(--accent); min-width:64px;}
-  .resttimer.done .t{color:var(--gold);}
-  .resttimer .lbl{flex:1; font-size:.72rem; color:var(--muted); line-height:1.25;}
+  .resttimer.done .t{color:var(--hi);}
+  .resttimer .lbl{flex:1; font-size:.76rem; color:var(--muted); line-height:1.25;}
   .resttimer button.mini{padding:7px 10px; min-height:34px;}
+  /* sheet */
+  #sheet{position:fixed; inset:0; z-index:1000; display:none; align-items:flex-end; background:rgba(0,0,0,.55);}
+  #sheet.on{display:flex;}
+  #sheet .panel{background:var(--card); border-top:1px solid var(--line); border-radius:18px 18px 0 0; width:100%; max-width:640px; margin:0 auto; padding:10px 16px calc(18px + env(safe-area-inset-bottom)); max-height:86vh; overflow-y:auto; animation:sheetup .18s ease;}
+  @keyframes sheetup{from{transform:translateY(30px); opacity:.4;}}
+  #sheet .grab{width:38px; height:4px; border-radius:2px; background:var(--line); margin:0 auto 10px;}
+  #sheet h3{margin:4px 0 6px; color:var(--text); font-size:1.05rem;}
+  #sheet p{font-size:.9rem; color:var(--muted); margin-bottom:6px; white-space:pre-line;}
+  .gname{font-weight:750; font-size:1rem; margin:12px 0 6px;}
+  .stage{background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:6px;}
+  .gcap{font-size:.86rem; color:var(--hi); min-height:1.4em; margin:6px 2px 0; font-weight:600;}
+  ol.gcues{list-style:none; margin:8px 0 0;}
+  ol.gcues li{font-size:.9rem; padding:5px 0 5px 58px; position:relative; border-top:1px solid var(--line);}
+  ol.gcues li:first-child{border-top:none;}
+  ol.gcues li b{position:absolute; left:0; top:7px; font-size:.72rem; text-transform:uppercase; letter-spacing:.07em; color:var(--muted);}
+  .gjudd{font-size:.86rem; margin-top:8px; padding:8px 12px; border-left:3px solid var(--hi); background:var(--card2); border-radius:0 8px 8px 0;}
+  .gjudd b{display:block; font-size:.72rem; text-transform:uppercase; letter-spacing:.07em; color:var(--hi);}
+  .gneed{font-size:.84rem; margin-top:8px; padding:8px 12px; border:1px dashed var(--warn); border-radius:8px; color:var(--text);}
+  .gneed b{color:var(--warn);}
+  .gsrc{font-size:.78rem; color:var(--muted); margin-top:8px;}
+  svg.rig{display:block; width:100%; height:auto; max-height:46vh;}
+  .rig .limb,.rig .body{stroke:var(--text); stroke-linecap:round; fill:none;}
+  .rig .headc{fill:var(--text);} .rig .floor{stroke:var(--line); stroke-width:1.5;}
+  .rig .plate{fill:color-mix(in srgb, var(--hi) 14%, transparent); stroke:var(--hi); stroke-width:2;} .rig .barc{fill:var(--hi);}
+  .rig .kit{stroke:var(--muted); stroke-linecap:round;} .rig .kit-fill{fill:var(--muted); opacity:.7;}
+  .rig .band{stroke:var(--hi); stroke-dasharray:3 3;} .rig .guide{stroke:var(--muted); stroke-width:1; stroke-dasharray:2 4; opacity:.8;}
+  .opt{display:block; width:100%; text-align:left; background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-top:8px; color:var(--text); font-size:.95rem; cursor:pointer;}
+  .opt.active{border-color:var(--accent);}
+  .opt .o1{font-weight:700;}
+  .opt .o2{font-size:.82rem; color:var(--muted); margin-top:2px;}
+  .opt .ow{font-size:.82rem; color:var(--warn); margin-top:4px;}
 </style>
 </head>
 <body>
 <div id="pbar"><i></i></div>
-<div id="splash"><svg style="width:96px;height:96px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" rx="14" fill="#131512"/><rect x="15" y="5" width="34" height="49" rx="17" fill="#D9C89A"/><line x1="24" y1="59" x2="40" y2="59" stroke="#D9C89A" stroke-width="3.5"/><path d="M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z" fill="#131512"/></svg><div class="sname">RAMSES</div></div>
+<div id="splash"><svg style="width:96px;height:96px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gsp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE2BC"/><stop offset=".5" stop-color="#D9C89A"/><stop offset="1" stop-color="#B7A26D"/></linearGradient><linearGradient id="lsp" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#5B7BF0"/><stop offset=".45" stop-color="#2B4BD0"/><stop offset="1" stop-color="#172C92"/></linearGradient><clipPath id="csp"><path d="M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z"/></clipPath></defs><rect x="0" y="0" width="64" height="64" rx="14" fill="#131512"/><rect x="15" y="5" width="34" height="49" rx="17" fill="url(#gsp)"/><rect x="17.3" y="7.3" width="29.4" height="44.4" rx="14.7" fill="none" stroke="#8F7B49" stroke-width=".7" opacity=".55"/><rect x="17.9" y="7.9" width="28.2" height="43.2" rx="14.1" fill="none" stroke="#F7EED2" stroke-width=".5" opacity=".6"/><rect x="24" y="57.25" width="16" height="3.5" fill="url(#gsp)"/><path d="M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z" transform="translate(1.1 1.4)" fill="#5E4E24" opacity=".5"/><path d="M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z" transform="translate(.45 .6)" fill="#0E1C66"/><path d="M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z" transform="translate(-.45 -.5)" fill="#A9BBFF"/><path d="M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z" fill="url(#lsp)"/><g clip-path="url(#csp)"><ellipse cx="27" cy="18" rx="15" ry="6.5" fill="#FFFFFF" opacity=".2"/></g></svg><div class="sname">RAMSES</div></div>
 <div class="wrap">
   <header class="app">
-    <div class="brand" onclick="showPage('today')" style="cursor:pointer;" title="Back to Today"><svg class="logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" rx="14" fill="#131512"/><rect x="15" y="5" width="34" height="49" rx="17" fill="#D9C89A"/><line x1="24" y1="59" x2="40" y2="59" stroke="#D9C89A" stroke-width="3.5"/><path d="M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z" fill="#131512"/></svg><div><h1>RAMSES</h1><div class="sub">Resistance · Athleticism · Muscle · Speed · Endurance · Strength</div></div></div>
-    <div class="pointerbar" id="pointerbar"></div>
+    <div class="brand" onclick="showPage('today')"><svg class="logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="glg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE2BC"/><stop offset=".5" stop-color="#D9C89A"/><stop offset="1" stop-color="#B7A26D"/></linearGradient><linearGradient id="llg" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#5B7BF0"/><stop offset=".45" stop-color="#2B4BD0"/><stop offset="1" stop-color="#172C92"/></linearGradient><clipPath id="clg"><path d="M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z"/></clipPath></defs><rect x="0" y="0" width="64" height="64" rx="14" fill="#131512"/><rect x="15" y="5" width="34" height="49" rx="17" fill="url(#glg)"/><rect x="17.3" y="7.3" width="29.4" height="44.4" rx="14.7" fill="none" stroke="#8F7B49" stroke-width=".7" opacity=".55"/><rect x="17.9" y="7.9" width="28.2" height="43.2" rx="14.1" fill="none" stroke="#F7EED2" stroke-width=".5" opacity=".6"/><rect x="24" y="57.25" width="16" height="3.5" fill="url(#glg)"/><path d="M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z" transform="translate(1.1 1.4)" fill="#5E4E24" opacity=".5"/><path d="M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z" transform="translate(.45 .6)" fill="#0E1C66"/><path d="M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z" transform="translate(-.45 -.5)" fill="#A9BBFF"/><path d="M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z" fill="url(#llg)"/><g clip-path="url(#clg)"><ellipse cx="27" cy="18" rx="15" ry="6.5" fill="#FFFFFF" opacity=".2"/></g></svg><h1>RAMSES</h1></div>
+    <div class="ptr" id="pointerbar"></div>
   </header>
   <div id="storagebanner"></div>
-  <section class="page" id="page-home"></section>
   <section class="page show" id="page-today"></section>
-  <section class="page" id="page-history"></section>
-  <section class="page" id="page-week"></section>
-  <section class="page" id="page-blocks"></section>
-  <section class="page" id="page-settings"></section>
+  <section class="page" id="page-plan"></section>
+  <section class="page" id="page-progress"></section>
+  <section class="page" id="page-more"></section>
 </div>
 <nav class="bottom">
-  <button data-page="home"><span class="ico">⌂</span>Home</button>
-  <button class="active" data-page="today"><span class="ico">▶</span>Today</button>
-  <button data-page="week"><span class="ico">▦</span>Week</button>
-  <button data-page="blocks"><span class="ico">◫</span>Blocks</button>
-  <button data-page="history"><span class="ico">≡</span>History</button>
-  <button data-page="settings"><span class="ico">⚙</span>Settings</button>
+  <button class="active" data-page="today"><svg viewBox="0 0 24 24"><path d="M3 9v6M6.5 6.5v11M17.5 6.5v11M21 9v6M6.5 12h11"/></svg>Today</button>
+  <button data-page="plan"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Plan</button>
+  <button data-page="progress"><svg viewBox="0 0 24 24"><path d="M4 19.5h16M6 15.5l4-4.5 3.5 3L19 7"/><path d="M15 7h4v4"/></svg>Progress</button>
+  <button data-page="more"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/></svg>More</button>
 </nav>
 <div class="resttimer" id="resttimer"><div class="t">0:00</div><div class="lbl"></div><button class="mini" onclick="addRest(30)">+30s</button><button class="mini ghost" onclick="stopRest()">✕</button></div>
+<div id="sheet" onclick="if(event.target===this)closeSheet()"><div class="panel"><div class="grab"></div><div id="sheetbody"></div></div></div>
 <script>
 /* ============ STORAGE (safe: falls back to memory in previews) ============ */
 var mem = {};
@@ -170,21 +220,27 @@ var PERSISTENT = (function(){ try { localStorage.setItem('__t','1'); localStorag
 var KEY = 'hab_tracker_v1';
 function defaultState(){
   return {
-    version:1,
+    version:2,
     pointer:{cycle:1, week:1, day:1},
     e1rms:{squat:null, bench:null, deadlift:null, chin:null, ohp:null},
-    slotChoices:{},        // slotId -> chosen exercise name
+    slotChoices:{},        // slotId#cycleBlock -> chosen exercise (kit pick or its substitute)
     logs:[],               // completed sessions
-    draft:null,            // {key, items:{slotId:{ex, sets:[{w,r}], skipped, checked, note}}}
-    setupDone:false,
-    lastExport:0,
-    lastBackupNudge:0
+    draft:null,            // today's unsaved sets
+    weekDone:{},           // days finished this week (allows swapping the order)
+    setupDone:false, lastExport:0, lastBackupNudge:0,
+    step:2.5
   };
 }
 var state = (function(){
   try { var raw = store.getItem(KEY); if(raw) return JSON.parse(raw); } catch(e){}
   return defaultState();
 })();
+function migrate(){
+  var d=defaultState();
+  Object.keys(d).forEach(function(k){ if(state[k]===undefined) state[k]=d[k]; });
+  if(!(state.version>=2)){ state.draft=null; state.version=2; }   /* older drafts used a different row format */
+}
+migrate();
 function save(){ try{ store.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 
 /* ============ PROGRAM ENGINE ============ */
@@ -368,7 +424,7 @@ function effFor(it, ex, bi){
   var sc = (ex!==it.ex && it.subScheme) ? it.subScheme : it.scheme;
   var L = EXLIB[ex] || {};
   var note = [sc.note, L.cue].filter(Boolean).join(' · ');
-  return { target:sc.target, sets:sc.sets, note:note, tag:(L.tag||it.tag), lo:sc.lo, hi:sc.hi, kind:sc.kind };
+  return { target:sc.target, sets:sc.sets, note:note, tag:(L.tag||it.tag), lo:sc.lo, hi:sc.hi, kind:sc.kind, plan:sc.plan };
 }
 function itemRest(it, ex){
   var L = ex && EXLIB[ex];
@@ -382,7 +438,7 @@ function dayTemplate(day, bi){
   var kitIdx = 'ABC'.indexOf(bi.code);
   function sec(txt){ t.push({type:'sec', text:txt}); }
   function info(txt, min){ t.push({type:'info', text:txt, min:min||0}); }
-  function check(id,label,min,pats){ t.push({type:'check', id:id, label:label, detail:'', min:min||0, pats:pats||[]}); }
+  function check(id,label,min,pats,metric){ t.push({type:'check', id:id, label:label, detail:'', min:min||0, pats:pats||[], metric:metric||''}); }
   function hint(ex, pct){
     var e=exE1RM(ex); if(!e) return '';
     var kg=Math.round(e.v*(bi.deload? pct*0.8: pct)/2.5)*2.5;
@@ -395,10 +451,10 @@ function dayTemplate(day, bi){
     else if(bi.code==='B'){ wv=WAVE_B[bi.wk-1]; pct=PCT_B[bi.wk-1]; note='MM Strength wave — 3+ min rests'; }
     else { wv=[4,4,4]; pct=0.82; note='Express: crisp bar speed, stop 2 short'; }
     if(bi.deload){ wv=wv.slice(0, Math.ceil(wv.length/2)); note='DELOAD: −20% load, keep speed'; }
-    return { target: wv.join('-')+' reps'+hint(ex,pct), sets:wv.length, note:note, kind:'wave' };
+    return { target: wv.join('-')+' reps'+hint(ex,pct), sets:wv.length, note:note, kind:'wave', plan:wv };
   }
   function waveNote(extra){ return function(ex){ var s=wave(ex); s.note=(s.note?s.note+' · ':'')+extra; return s; }; }
-  function ds(refEx, pct){ pct=pct||0.85; return function(){ return { target:'1 × 3 @ ~'+Math.round(pct*100)+'%'+(pct<0.85?' bar + band':'')+hint(refEx,pct), sets:1, note:'Settle fully, then drive at max speed', kind:'ds' }; }; }
+  function ds(refEx, pct){ pct=pct||0.85; return function(){ return { target:'1 × 3 @ ~'+Math.round(pct*100)+'%'+(pct<0.85?' bar + band':'')+hint(refEx,pct), sets:1, note:'Settle fully, then drive at max speed', kind:'ds', plan:[3] }; }; }
   function acc(sets, lo, hi, suf, note){
     var s = bi.deload? Math.ceil(sets/2): sets;
     return { target: s+' × '+lo+'–'+hi+(suf?' '+suf:''), sets:s, lo:lo, hi:hi, note:(bi.deload?'Deload: easy effort':(note||'')), kind:'acc' };
@@ -408,7 +464,7 @@ function dayTemplate(day, bi){
     return { target: s+' × '+txt, sets:s, note:(note||''), kind:(kind||'fix') };
   }
   function pwr(sets, txt, note){ return fix(sets, txt, note, 'power'); }
-  function raw(target, sets, note, kind){ return { target:target, sets:sets, note:(note||''), kind:(kind||'fix') }; }
+  function raw(target, sets, note, kind, plan){ return { target:target, sets:sets, note:(note||''), kind:(kind||'fix'), plan:plan }; }
   /* slot: A/B/C are kit entries, or null when that block has no such slot */
   function slot(id, label, role, tag, rest, A, B, C, opts){
     var k=[A,B,C][kitIdx]; if(!k) return;
@@ -466,21 +522,21 @@ function dayTemplate(day, bi){
     sec(C_ && !bi.deload ? 'Speed — MM ladder wk '+bi.wk : 'Speed');
     if(C_ && !bi.deload){
       var lad = {1:[['Resisted accelerations 6 × 15–20 yd (sled push / band-resisted / max-incline treadmill — the stair-sprint substitute)',10,[]],['Stair jumps → or low-box jump-ups 4–6 × 4',7,['jump-box']],['High-knee runs 6 × 20–30 yd',8,[]],['Bulgarian split jumps 3 × 8–10/side',7,['jump-split']]],
-                 2:[['10-yd accelerations 4–6 ×',7,[]],['Incline/resisted sprints 4 × 15–20 yd',8,[]],['Sub-max high-knee 40s 2–4 ×',9,[]],['Drop jump to vertical 5–6 × 1',7,['jump-drop']]],
-                 3:[['10-yd accelerations 4 ×',6,[]],['Sub-max 40s 2 ×',6,[]],['FULL 40-yd sprints 3 × (first full-speed week!)',10,[]],['Successive broad jumps 4 × 4',8,['jump-broad']]],
-                 4:[['10-yd accelerations 4–6 ×',7,[]],['Sub-max 40s 2 ×',6,[]],['FULL 40-yd sprints 4–5 ×',15,[]],['Drop jump lunges / rear-foot banded split jumps 2–3 sets',6,['jump-split']]]}[bi.wk];
-      for(var i=0;i<lad.length;i++) check('d2c'+i, lad[i][0], lad[i][1], lad[i][2]);
+                 2:[['10-yd accelerations 4–6 ×',7,[],'best 10 yd (s)'],['Incline/resisted sprints 4 × 15–20 yd',8,[]],['Sub-max high-knee 40s 2–4 ×',9,[]],['Drop jump to vertical 5–6 × 1',7,['jump-drop']]],
+                 3:[['10-yd accelerations 4 ×',6,[],'best 10 yd (s)'],['Sub-max 40s 2 ×',6,[]],['FULL 40-yd sprints 3 × (first full-speed week!)',10,[],'best 40 yd (s)'],['Successive broad jumps 4 × 4',8,['jump-broad'],'best jump (m)']],
+                 4:[['10-yd accelerations 4–6 ×',7,[],'best 10 yd (s)'],['Sub-max 40s 2 ×',6,[]],['FULL 40-yd sprints 4–5 ×',15,[],'best 40 yd (s)'],['Drop jump lunges / rear-foot banded split jumps 2–3 sets',6,['jump-split']]]}[bi.wk];
+      for(var i=0;i<lad.length;i++) check('d2c'+i, lad[i][0], lad[i][1], lad[i][2], lad[i][3]);
       sec('Agility');
-      check('d2agil','Agility 10–15 min: pro-agility · W runs · crossover & square-up · two-in-two-out', 12);
+      check('d2agil','Agility 10–15 min: pro-agility · W runs · crossover & square-up · two-in-two-out', 12, [], 'best 5-10-5 (s)');
     } else if(bi.deload){
       check('d2dl1','Deload: skips + drills crisp, 10-yd accelerations 4 ×', 8);
       check('d2dl2','2 × sub-max 40s, nothing all-out', 7);
     } else {
-      check('d2a','10-yd accelerations 5–6 × (walk-back rest)', 8);
+      check('d2a','10-yd accelerations 5–6 × (walk-back rest)', 8, [], 'best 10 yd (s)');
       check('d2b','Resisted acceleration slot 4–6 × 15–20 yd — sled/prowler push, band-resisted sprint, or max-incline treadmill sprint', 10);
       check('d2c','Sub-max high-knee 40s 2–4 × (mechanics focus)', 9);
       sec('Agility');
-      check('d2d','Agility 15–20 min: pick 2–3 — pro-agility · L-drill · box drill · dot drill · W runs', 17);
+      check('d2d','Agility 15–20 min: pick 2–3 — pro-agility · L-drill · box drill · dot drill · W runs', 17, [], 'best 5-10-5 (s)');
     }
     sec('Core');
     check('d2core','Finisher: reverse plank hip flexion / swing-leg tuck-ups / banded plank knee tucks — 2–3 sets', 5);
@@ -533,7 +589,7 @@ function dayTemplate(day, bi){
     sec('Prep');
     info('Prep: SA band rows · straight-arm pulldowns · rear-delt floor sweepers. ADD McGill Big 3 before dead-stop rows in Block B. Then fast jump rope 3–4 × 30 s.', 9);
     sec('Power');
-    check('d4throw','OH med-ball throws 3 × 5 — throw as high as possible (posterior power)', 4);
+    check('d4throw','Overhead med-ball throws 3 × 5 — throw as high as possible (posterior power)', 4);
     sec('Strength');
     var chinNote='Stop 1–2 short of failure';
     slot('d4chin','Chin-ups','main','strength',null,
@@ -548,7 +604,7 @@ function dayTemplate(day, bi){
       ['KB Gorilla Rows','SA DB Row (floor dead-stop)', acc(3,6,8,'/side'), acc(3,6,8,'/side')]);
     sec('Hypertrophy');
     slot('d4csrow','Hypertrophy row','hyp','hyp',null,
-      ['Seated Rows','Chest-Supported Incline DB Row', bi.deload? acc(4,10,12): raw('12-10-10-8 reps',4,'Judd\'s seated-row wave — add load each set','acc'), acc(4,8,12)],
+      ['Seated Rows','Chest-Supported Incline DB Row', bi.deload? acc(4,10,12): raw('12-10-10-8 reps',4,'Judd\'s seated-row wave — add load each set','fix',[12,10,10,8]), acc(4,8,12)],
       ['Chest-Supported Incline DB Row','Seated Rows', acc(2,8,10,'','Chest supported on purpose — spares the low back after Pendlays'), acc(2,8,10)],
       ['Underhand Seated Rows','Chest-Supported Incline DB Row', acc(3,8,12)]);
     slot('d4pull','Pulldown','hyp','hyp',null,
@@ -565,8 +621,8 @@ function dayTemplate(day, bi){
     sec('Prep');
     info('Prep: alternating band rear-delt pulls · banded rotational front raises · shoulder-tap pushups. External-rotation holds before overhead. This is the metabolic day — short rests, isolation to failure.', 6);
     sec('Strength');
-    function ohp(ex){ var n=bi.deload?2:3; return { target:n+' × 5'+hint(ex,0.80), sets:n, note:(bi.deload?'DELOAD: −20% load, keep speed':'Add 2.5 kg once all sets are crisp'), kind:'wave' }; }
-    function zp(){ var n=bi.deload?2:3; return { target:n+' × 5 /side', sets:n, note:'', kind:'wave' }; }
+    function ohp(ex){ var n=bi.deload?2:3; return { target:n+' × 5'+hint(ex,0.80), sets:n, note:(bi.deload?'DELOAD: −20% load, keep speed':'Add 2.5 kg once all sets are crisp'), kind:'wave', plan:(n===2?[5,5]:[5,5,5]) }; }
+    function zp(){ var n=bi.deload?2:3; return { target:n+' × 5 /side', sets:n, note:'', kind:'wave', plan:(n===2?[5,5]:[5,5,5]) }; }
     slot('d5press','Vertical press','main','strength',null,
       ['Standing Military Press','KB SA Z Press', ohp, zp],
       ['Standing Military Press','KB SA Z Press', ohp, zp],
@@ -620,8 +676,8 @@ function dayTemplate(day, bi){
     if(!B_ && !C_){ sec('Power'); d6power(); }
     sec(B_?'Strength + contrast':'Strength');
     function dlA(ex){
-      if(bi.deload) return raw('2 × 3'+hint(ex,0.85),2,'DELOAD: −20% load, keep speed · every rep from a true dead stop','wave');
-      return raw('1 × 3 @ ~85%'+hint(ex,0.85)+' → 2 × 5 @ ~80%',3,'Every rep from a true dead stop; set 1 is the heaviest','wave');
+      if(bi.deload) return raw('2 × 3'+hint(ex,0.85),2,'DELOAD: −20% load, keep speed · every rep from a true dead stop','wave',[3,3]);
+      return raw('1 × 3 @ ~85%'+hint(ex,0.85)+' → 2 × 5 @ ~80%',3,'Every rep from a true dead stop; set 1 is the heaviest','wave',[3,5,5]);
     }
     var deadNote='Every rep from a true dead stop';
     slot('d6main','Deadlift (dead-stop)','main','strength',null,
@@ -660,7 +716,7 @@ function dayTemplate(day, bi){
   }
   if(day===7){
     info('Zone 2: 45–60 min conversational pace — weighted hike, easy jog, bike. Plus 10–20 min mobility/CARs flow. Once or twice a month: swap for 20-min LT + 2 × 4-min VO₂ pushes.', 0);
-    check('d7z2','Zone 2 done (log duration/mode in the note)', 50);
+    check('d7z2','Zone 2 done (mode in the note)', 50, [], 'minutes');
     check('d7mob','Mobility 10–20 min', 15);
   }
   return t;
@@ -706,11 +762,308 @@ function goalFor(it, ex, eff, bi, last){
   return 'Match or beat last time';
 }
 
+/* ============ EXERCISE FIGURE RIG ============
+   Side-view jointed figure. Limb positions are SOLVED from constraints (feet planted, bar over
+   mid-foot, hands on the bar), not drawn by eye, so the movement path stays true at every frame.
+   Units ≈ cm for a 188 cm lifter. y is up; the floor is y = 0. */
+var RIG = (function(){
+  var SEG={shank:43, thigh:43, torso:50, upper:34.5, fore:32.5, neck:8, head:10};   /* fore = elbow to the centre of the grip */
+  var ARM=SEG.upper+SEG.fore;
+  function rad(d){ return d*Math.PI/180; }
+  function lerp(a,b,t){ return a+(b-a)*t; }
+  function ease(t){ return t<0.5? 2*t*t : 1-Math.pow(-2*t+2,2)/2; }
+  /* two-bone solve: joint between a and b; side = +1 / -1 picks which way it bends */
+  function ik(a,b,l1,l2,side){
+    var dx=b.x-a.x, dy=b.y-a.y, d=Math.sqrt(dx*dx+dy*dy);
+    d=Math.max(Math.abs(l1-l2)+0.01, Math.min(l1+l2-0.01, d));
+    var a1=Math.acos((l1*l1+d*d-l2*l2)/(2*l1*d)), ang=Math.atan2(dy,dx)+side*a1;
+    return {x:a.x+l1*Math.cos(ang), y:a.y+l1*Math.sin(ang)};
+  }
+  function solve(f, lo, hi){ for(var i=0;i<40;i++){ var m=(lo+hi)/2; if(f(lo)*f(m)<=0) hi=m; else lo=m; } return (lo+hi)/2; }
+  function along(p, deg, len){ return {x:p.x+len*Math.sin(rad(deg)), y:p.y+len*Math.cos(rad(deg))}; }   /* deg from vertical, + = forward */
+  function headOf(sh, deg){ return along(sh, deg, SEG.neck+SEG.head); }
+  /* 3-D arm (pressing): the elbow can sit anywhere on the circle allowed by the two arm lengths.
+     We pick the point out to the side that keeps the elbow stacked with the wrist when seen from the side
+     (forearm vertical), then draw its side-view projection. Z = hand's sideways offset from the shoulder;
+     dirY = -1 elbow drops below the hand-shoulder line (bench), +1 it rises above it (push-up). */
+  function arm3d(sh, hand, Z, dirY){
+    var U=SEG.upper, F=SEG.fore, h=[hand.x-sh.x, hand.y-sh.y, Z], d=Math.sqrt(h[0]*h[0]+h[1]*h[1]+h[2]*h[2]);
+    if(d>=U+F-0.3) return {x:lerp(sh.x,hand.x,U/(U+F)), y:lerp(sh.y,hand.y,U/(U+F))};
+    var n=[h[0]/d,h[1]/d,h[2]/d], a=(U*U-F*F+d*d)/(2*d), rr=Math.sqrt(Math.max(0,U*U-a*a));
+    var e1=[n[1],-n[0],0], l1=Math.sqrt(e1[0]*e1[0]+e1[1]*e1[1])||1; e1=[e1[0]/l1,e1[1]/l1,0];
+    var e2=[n[1]*e1[2]-n[2]*e1[1], n[2]*e1[0]-n[0]*e1[2], n[0]*e1[1]-n[1]*e1[0]];
+    var best=null, bs=1e9;
+    for(var k=0;k<180;k++){ var q=k*2*Math.PI/180, c=Math.cos(q), s=Math.sin(q);
+      var ex=n[0]*a+rr*(c*e1[0]+s*e2[0]), ey=n[1]*a+rr*(c*e1[1]+s*e2[1]), ez=n[2]*a+rr*(c*e1[2]+s*e2[2]);
+      if(ez<Z*0.5) continue;                                  /* elbows go out, never in towards the body */
+      if((ey-n[1]*a)*dirY<0) continue;
+      var sc=Math.abs(ex-h[0]); if(sc<bs){ bs=sc; best={x:sh.x+ex, y:sh.y+ey}; } }
+    return best || {x:sh.x+n[0]*a, y:sh.y+n[1]*a};
+  }
+  var ANK={x:0,y:7}, MID=6;                                   /* ankle joint; mid-foot line */
+  function foot(a){ return [{x:a.x-7,y:0.8},{x:a.x+17,y:0.8}]; }
+
+  /* ---- the six prototype movements: t = 0 (start/top) → 1 (bottom/end) ---- */
+  function squat(t, zercher){
+    var hip = zercher? {x:lerp(2,-18,t), y:lerp(92,39,t)} : {x:lerp(9,-21,t), y:lerp(92,40,t)};
+    var knee=ik(ANK, hip, SEG.shank, SEG.thigh, -1);
+    var th, sh, bar, elbow, hand;
+    if(!zercher){                                             /* bar on the upper back, held over mid-foot */
+      var barAt=function(a){ var s=along(hip,a,SEG.torso); return {x:s.x-5*Math.cos(rad(a))+2*Math.sin(rad(a)), y:s.y+5*Math.sin(rad(a))+2*Math.cos(rad(a))}; };
+      th=solve(function(a){ return barAt(a).x-MID; }, -10, 70);
+      sh=along(hip,th,SEG.torso); bar=barAt(th); hand={x:bar.x, y:bar.y};
+      /* hands grip wider than the shoulders, so from the side the arm is foreshortened: elbow sits under the bar, tucked along the ribs */
+      var c20=Math.cos(rad(20)), s20=Math.sin(rad(20)), sn=Math.sin(rad(th)), cs=Math.cos(rad(th));
+      elbow={x:sh.x+22*(-sn*c20 - cs*s20), y:sh.y+22*(-cs*c20 + sn*s20)};
+    } else {                                                  /* bar in the elbow crease, held over mid-foot */
+      var elAt=function(a){ var s=along(hip,a,SEG.torso); return {x:s.x+SEG.upper*Math.sin(rad(15)), y:s.y-SEG.upper*Math.cos(rad(15))}; };
+      th=solve(function(a){ return elAt(a).x-MID; }, -20, 70);
+      sh=along(hip,th,SEG.torso); elbow=elAt(th); bar={x:elbow.x+1.5, y:elbow.y+1.5};
+      hand={x:elbow.x+SEG.fore*Math.cos(rad(108)), y:elbow.y+SEG.fore*Math.sin(rad(108))};
+    }
+    return {legs:[{ankle:ANK,knee:knee,foot:foot(ANK)}], hip:hip, sh:sh, arms:[{elbow:elbow,hand:hand}], head:headOf(sh, th*0.55), bar:bar, plate:21};
+  }
+  function deadlift(t){
+    /* Two distinct phases, as the lift is actually performed (t = 0 floor → 1 lockout):
+       1 · LEG DRIVE  — the knees extend and push the floor away while the back angle holds; the bar rises to the knees.
+       2 · HIPS THROUGH — with the bar past the knees, the hips drive forward to lockout.
+       Bar height, back angle and shoulder position are set; hip and knee are then solved. */
+    var K=0.5, u=Math.min(1,t/K), v=Math.max(0,(t-K)/(1-K)), bar, sh, hip, lean, dx;
+    function drive(q){                                        /* phase 1: bar height leads, back angle held */
+      var l=lerp(55,50,q), d=lerp(5,5.5,q), by=lerp(21,50,q);
+      var s={x:MID+d, y:by+Math.sqrt(ARM*ARM-d*d)};           /* arms stay straight: they are hooks, not movers */
+      return {lean:l, by:by, sh:s, hip:{x:s.x-SEG.torso*Math.sin(rad(l)), y:s.y-SEG.torso*Math.cos(rad(l))}};
+    }
+    if(t<K){ var p1=drive(u); lean=p1.lean; sh=p1.sh; hip=p1.hip; bar={x:MID,y:p1.by}; }
+    else {                                                    /* phase 2: the hips come through while the knees finish straightening (never re-bend) */
+      var e=drive(1), d0=Math.sqrt(Math.pow(e.hip.x-ANK.x,2)+Math.pow(e.hip.y-ANK.y,2));
+      lean=lerp(50,2,v); dx=lerp(5.5,-1.5,v);
+      var legLen=lerp(d0,85.5,v), hx=MID+dx-SEG.torso*Math.sin(rad(lean));
+      hip={x:hx, y:ANK.y+Math.sqrt(legLen*legLen-(hx-ANK.x)*(hx-ANK.x))};
+      sh={x:MID+dx, y:hip.y+SEG.torso*Math.cos(rad(lean))};
+      bar={x:MID, y:sh.y-Math.sqrt(ARM*ARM-dx*dx)};
+    }
+    var knee=ik(ANK, hip, SEG.shank, SEG.thigh, -1);
+    var hand={x:bar.x,y:bar.y}, elbow={x:lerp(sh.x,hand.x,SEG.upper/ARM), y:lerp(sh.y,hand.y,SEG.upper/ARM)};
+    return {legs:[{ankle:ANK,knee:knee,foot:foot(ANK)}], hip:hip, sh:sh, arms:[{elbow:elbow,hand:hand}], head:headOf(sh, lean*0.8), bar:bar, plate:21, armsFront:true};
+  }
+  function bench(t){
+    var top=39, sh={x:0,y:top+10}, hip={x:50,y:top+8}, knee={x:92.6,y:top+11.5}, ank={x:88,y:8};
+    var hand={x:lerp(1,9,t), y:lerp(sh.y+64.5,sh.y+13.5,t)}, Z=14;   /* bar: over the shoulders → lower chest */
+    var elbow=arm3d(sh, hand, Z, -1);
+    return {legs:[{ankle:ank,knee:knee,foot:[{x:81,y:0.8},{x:105,y:0.8}]}], hip:hip, sh:sh, arms:[{elbow:elbow,hand:hand}], head:{x:-15.5,y:top+11}, bar:hand, plate:21,
+            props:[{k:'rect',x:-27,y:top-6,w:92,h:6},{k:'line',x1:-12,y1:top-6,x2:-12,y2:0},{k:'line',x1:52,y1:top-6,x2:52,y2:0}], lying:true};
+  }
+  function pushup(hs){                                        /* hs = shoulder height; hands leave the floor above 66 */
+    var A={x:0,y:8}, L=SEG.shank+SEG.thigh+SEG.torso;
+    var ang=Math.asin((hs-A.y)/L), dir={x:Math.cos(ang), y:Math.sin(ang)};
+    var knee={x:A.x+dir.x*43, y:A.y+dir.y*43}, hip={x:A.x+dir.x*86, y:A.y+dir.y*86}, sh={x:A.x+dir.x*L, y:A.y+dir.y*L};
+    var hx0=L*Math.cos(Math.asin((66-A.y)/L));
+    var air=Math.max(0, hs-66);
+    var hand={x:hx0+air*0.15, y:2+air};
+    var elbow=arm3d(sh, hand, 8, 1);
+    var head={x:sh.x+dir.x*17-dir.y*3, y:sh.y+dir.y*17+dir.x*3};
+    return {legs:[{ankle:A,knee:knee,foot:[{x:-2,y:0.8},{x:3,y:13}]}], hip:hip, sh:sh, arms:[{elbow:elbow,hand:hand}], head:head, air:air};
+  }
+  function hipext(t){                                         /* t = 0 top (body in one line) → 1 bottom (hips folded ~80°) */
+    var ank={x:0,y:22}, d45={x:Math.cos(rad(45)), y:Math.sin(rad(45))};
+    var knee={x:ank.x+43*d45.x, y:ank.y+43*d45.y}, hip={x:ank.x+86*d45.x, y:ank.y+86*d45.y};
+    var a=rad(45-80*t), sh={x:hip.x+50*Math.cos(a), y:hip.y+50*Math.sin(a)};
+    var elbow={x:sh.x-26*Math.cos(a)+9*Math.sin(a), y:sh.y-26*Math.sin(a)-9*Math.cos(a)};
+    var hand={x:sh.x-4*Math.cos(a)+7*Math.sin(a), y:sh.y-4*Math.sin(a)-7*Math.cos(a)};
+    var head={x:sh.x+18*Math.cos(a), y:sh.y+18*Math.sin(a)};
+    var neck={x:sh.x+5*Math.cos(a), y:sh.y+5*Math.sin(a)};
+    return {legs:[{ankle:ank,knee:knee,foot:[{x:-6,y:27},{x:9,y:12}]}], hip:hip, sh:sh, arms:[{elbow:elbow,hand:hand}], head:head,
+            props:[{k:'line',x1:-10,y1:0,x2:112,y2:0,w:3},{k:'line',x1:2,y1:13,x2:20,y2:0},{k:'line',x1:54,y1:62,x2:70,y2:0},
+                   {k:'pad',x:hip.x-13*d45.x+7*d45.y, y:hip.y-13*d45.y-7*d45.x, ang:45},{k:'pad',x:-1,y:16,ang:135,s:0.55},
+                   {k:'band',x1:104,y1:1,x2:neck.x,y2:neck.y}]};
+  }
+
+  /* timelines: [seconds, from, to] — holds where the movement really pauses */
+  /* timelines: [seconds, from, to, easing, caption] — holds where the movement really pauses */
+  var SQ=[[1.5,0,1,null,'Down — hips and knees break together'],[0.3,1,1,null,'Bottom — hip crease just below the knee'],[1.1,1,0,null,'Up — chest and hips rise together'],[0.5,0,0,null,'Stand tall, re-brace']];
+  var MOVES={
+    'Back Squat': {fn:function(t){return squat(t,false);}, tl:SQ, box:[-62,-6,150,184], tag:'Standard lift',
+      check:'bar tracks straight over mid-foot · depth just below parallel · torso about 35–40° forward at the bottom'},
+    'Zercher Wave Squats': {fn:function(t){return squat(t,true);}, tl:SQ, box:[-62,-6,150,184], tag:'Judd strength phase',
+      check:'bar carried in the elbow crease, over mid-foot · torso clearly more upright than the back squat'},
+    'Conventional Deadlift': {fn:deadlift, box:[-62,-6,150,184], tag:'Standard lift · dead stop',
+      tl:[[1.0,0,0,null,'Dead stop — brace and pull the slack out of the bar'],[0.85,0,0.5,'in','1 · Leg drive — push the floor away, back angle holds'],[0.75,0.5,1,'out','2 · Hips through — drive the hips to the bar'],[0.55,1,1,null,'Lockout — stand tall, no lean-back'],[0.6,1,0.5,null,'Lower — hips back first'],[0.6,0.5,0,null,'Then bend the knees to the floor']],
+      check:'bottom half is a leg drive with the back angle held · top half is the hips driving through · vertical bar path · full stop on the floor'},
+    'Flat Bench Press': {fn:bench, box:[-52,-6,175,146], tag:'Standard lift',
+      tl:[[1.4,0,1,null,'Lower to the lower chest'],[0.3,1,1,null,'Light touch — no bounce'],[1.0,1,0,null,'Press up and slightly back'],[0.5,0,0,null,'Lockout over the shoulders']],
+      check:'bar touches the lower chest, finishes over the shoulders · forearm vertical at the bottom · elbow dips just below the bench line'},
+    'Plyo Push-ups': {fn:function(t){return pushup(t);}, box:[-12,-6,190,112], tag:'Judd power slot',
+      tl:[[0.5,66,66,null,'Set — one straight line'],[0.75,66,18,null,'Lower under control'],[0.22,18,66,'lin','Explode'],[0.16,66,80,'out','Hands leave the floor'],[0.16,80,66,'in','Hands leave the floor'],[0.3,66,52,null,'Land soft and absorb'],[0.45,52,66,null,'Reset']],
+      check:'body stays one rigid line · hands clearly leave the floor · elbows bend to absorb the landing'},
+    'Banded 45° Hip Extension': {fn:hipext, box:[-22,-6,170,150], tag:'Judd sprint builder',
+      tl:[[0.45,0,1,'lin','Fast drop'],[0.4,1,1,null,'Short pause'],[0.65,1,0,null,'Drive — glutes and hamstrings'],[0.6,0,0,null,'Finish in one straight line']],
+      check:'movement comes from the hip, back stays flat · fast drop, short pause, drive · stops in a straight line'}
+  };
+
+  function segAt(m, time){
+    var tot=0; m.tl.forEach(function(s){ tot+=s[0]; });
+    var x=((time%tot)+tot)%tot;
+    for(var i=0;i<m.tl.length;i++){ if(x<=m.tl[i][0]) return {s:m.tl[i], x:x}; x-=m.tl[i][0]; }
+    return {s:m.tl[0], x:0};
+  }
+  function phaseOf(m, time){
+    var g=segAt(m,time), s=g.s, k=s[0]? g.x/s[0] : 1;
+    k = s[3]==='lin'? k : (s[3]==='out'? 1-(1-k)*(1-k) : (s[3]==='in'? k*k : ease(k)));
+    return lerp(s[1],s[2],k);
+  }
+  function total(m){ var t=0; m.tl.forEach(function(s){ t+=s[0]; }); return t; }
+
+  /* ---- drawing ---- */
+  function svgFor(name, time){
+    var m=MOVES[name], p=m.fn(phaseOf(m,time)), b=m.box, H=b[3];
+    function X(x){ return (x-b[0]).toFixed(1); } function Y(y){ return (H+b[1]-y).toFixed(1); }
+    function seg(a,c,w,cls){ return '<line x1="'+X(a.x)+'" y1="'+Y(a.y)+'" x2="'+X(c.x)+'" y2="'+Y(c.y)+'" stroke-width="'+w+'" class="'+cls+'"/>'; }
+    var o='<svg viewBox="0 0 '+b[2]+' '+H+'" xmlns="http://www.w3.org/2000/svg" class="rig" role="img" aria-label="'+name+' demonstration">';
+    o+='<line x1="0" y1="'+Y(0)+'" x2="'+b[2]+'" y2="'+Y(0)+'" class="floor"/>';
+    (p.props||[]).forEach(function(q){
+      if(q.k==='rect') o+='<rect x="'+X(q.x)+'" y="'+Y(q.y+q.h)+'" width="'+q.w+'" height="'+q.h+'" rx="2.5" class="kit-fill"/>';
+      if(q.k==='line') o+='<line x1="'+X(q.x1)+'" y1="'+Y(q.y1)+'" x2="'+X(q.x2)+'" y2="'+Y(q.y2)+'" stroke-width="'+(q.w||3)+'" class="kit"/>';
+      if(q.k==='pad') o+='<rect x="'+(X(q.x)-11*(q.s||1))+'" y="'+(Y(q.y)-4)+'" width="'+22*(q.s||1)+'" height="8" rx="4" class="kit-fill" transform="rotate('+(-q.ang)+' '+X(q.x)+' '+Y(q.y)+')"/>';
+      if(q.k==='band') o+='<line x1="'+X(q.x1)+'" y1="'+Y(q.y1)+'" x2="'+X(q.x2)+'" y2="'+Y(q.y2)+'" stroke-width="2" class="band"/>';
+    });
+    if(p.bar && p.plate) o+='<circle cx="'+X(p.bar.x)+'" cy="'+Y(p.bar.y)+'" r="'+p.plate+'" class="plate"/>';
+    var arms='';
+    p.arms.forEach(function(a){ arms+=seg(p.sh,a.elbow,6.5,'limb')+seg(a.elbow,a.hand,6,'limb'); });
+    if(!p.armsFront && !p.lying) o+=arms;
+    p.legs.forEach(function(l){ o+=seg(l.ankle,l.knee,8,'limb')+seg(l.knee,p.hip,9.5,'limb')+seg(l.foot[0],l.foot[1],5.5,'limb'); });
+    o+=seg(p.hip,p.sh,13,'body');
+    o+='<circle cx="'+X(p.head.x)+'" cy="'+Y(p.head.y)+'" r="'+SEG.head+'" class="headc"/>';
+    if(p.armsFront || p.lying) o+=arms;
+    if(p.bar) o+='<circle cx="'+X(p.bar.x)+'" cy="'+Y(p.bar.y)+'" r="2.6" class="barc"/>';
+    if(name!=='Plyo Push-ups' && name!=='Banded 45° Hip Extension' && name!=='Flat Bench Press') o+='<line x1="'+X(MID)+'" y1="'+Y(0)+'" x2="'+X(MID)+'" y2="'+Y(150)+'" class="guide"/>';
+    return o+'</svg>';
+  }
+  return {MOVES:MOVES, svgFor:svgFor, total:total, caption:function(n,time){ return segAt(MOVES[n],time).s[4]||''; }, pose:function(n,time){ var m=MOVES[n]; return m.fn(phaseOf(m,time)); }, SEG:SEG};
+})();
+/* ============ HOW-TO GUIDE ============
+   One entry per movement: [setup, move, watch for]. Supersets are looked up by each half.
+   Entries here are standard, well-established technique. Movements that are specific to Judd's
+   programming and whose exact execution is not on file are listed in GUIDE_NEEDS instead —
+   they show whatever note exists and are flagged until his description is added. */
+var GUIDE = {
+  /* ---- push ---- */
+  'Plyo Push-ups': ['Straight line from heels to head, hands under the shoulders.','Lower under control, then push the floor away hard enough for the hands to leave it.','Land with soft elbows and absorb. Stop the set when the push slows down.'],
+  'Clap Push-ups': ['Straight line from heels to head, hands under the shoulders.','Lower under control, explode up, clap once and return the hands to the same spot.','Hips stay level on landing. Height of the push matters, not speed of the reps.'],
+  'Pin Press': ['Safety pins set so the bar rests 3–5 cm above the chest. Shoulder blades back and down, feet planted.','Every rep starts from the pins: get tight first, then drive the bar up as fast as possible.','Let the bar settle completely between reps. No bounce off the pins.'],
+  'Floor Press': ['Lie on the floor with knees bent, bar over the shoulders, shoulder blades pinched.','Lower until the upper arms rest on the floor, pause, then press.','Elbows about 45° from the ribs. Do not slam the elbows into the floor.'],
+  'CG Block Bench Press': ['Block on the chest, hands about shoulder width on the bar.','Lower to the block, pause until the bar is dead still, then press.','Elbows stay tucked with wrists stacked over them.'],
+  'Flat Bench Press': ['Eyes under the bar, shoulder blades pulled back and down, feet flat on the floor.','Lower to the lower chest with the forearms vertical, then press back up and slightly towards the face.','Wrists stay stacked over the elbows. No bounce off the chest.'],
+  'Flat DB Bench Press': ['Dumbbells over the shoulders, shoulder blades back and down, feet flat.','Lower until the dumbbells are level with the chest and the forearms are vertical, then press up and slightly in.','Control the stretch at the bottom. Do not clang the dumbbells together at the top.'],
+  'SA Incline DB Press': ['Bench at a slight incline (15–30°), one dumbbell, free hand on the hip.','Lower to the outside of the chest, then press up over the shoulder.','The torso must not twist towards the loaded side. Brace the trunk and keep both glutes on the bench.'],
+  'Incline DB Press': ['Bench at 30–45°, dumbbells over the shoulders, shoulder blades pinned.','Lower to the upper chest with the forearms vertical, then press up.','Elbows about 45–60° from the ribs, not flared straight out.'],
+  'Incline DB Svend Press to Flys': ['Incline bench, light dumbbells pressed hard together over the chest.','Six presses squeezing the dumbbells together all the way, then straight into six flys with a soft elbow.','Stay light: the squeeze does the work. Do not drop into the fly stretch.'],
+  'DB Floor Flys': ['On the floor with knees bent, dumbbells over the chest, slight bend in the elbows.','Open the arms until the backs of the arms rest on the floor, pause, then squeeze back up.','Keep the elbow angle fixed. It is a fly, not a press.'],
+  'Cable Chest Fly': ['Cables at about shoulder height, staggered stance, slight forward lean.','Bring the hands together in a wide arc, squeeze, then return to a full stretch.','Elbows softly bent and fixed. Shoulders stay down.'],
+  'DB Lateral Raises': ['Stand tall with a slight forward lean, dumbbells at the sides.','Raise out to the sides to shoulder height, leading with the elbows. Lower slowly.','No shrugging and no swing from the hips.'],
+  'Rear-Delt Flies': ['Hinge forward to about 45°, or lie chest-down on an incline bench, dumbbells hanging.','Sweep the arms out wide to shoulder level, pause, then lower slowly.','Lead with the elbows. Do not turn it into a row.'],
+  'Dips': ['Support on straight arms, slight forward lean, shoulders pushed down.','Lower until the upper arms are about parallel to the floor, then press back up.','Stop at the depth where the shoulders stay comfortable. No bounce at the bottom.'],
+  'Cable Triceps Extension': ['Rope or bar on a high pulley, elbows pinned to the sides.','Extend to straight arms, squeeze, then return until the forearms pass parallel.','The upper arms do not move.'],
+  'TRX Skull Crushers': ['Face away from the anchor with the straps overhead, body in a plank leaning forward.','Bend only at the elbows so the hands travel to the forehead, then extend.','Body stays rigid. Walk the feet back to make it harder.'],
+  /* ---- legs A ---- */
+  'Trap-Bar Jump Squats': ['Inside a lightly loaded trap bar (under 30% of your max), feet hip width.','Dip to a quarter squat and jump as high as possible.','Land softly through the whole foot and reset before every rep.'],
+  'DB Jump Squats': ['Light dumbbells at the sides, feet hip width.','Dip to a quarter squat and jump as high as possible.','Land softly and reset before every rep.'],
+  'Successive Broad Jumps': ['Feet hip width, arms swung back.','Jump forward for distance, land, reset, and repeat for the set.','Stick every landing with the knees over the toes. No collapsing inwards.'],
+  'Pin Squat': ['Safety pins set at your bottom position.','Lower until the bar rests fully on the pins, stay tight, then explode up.','Do not relax onto the pins. Tension stays in the legs and trunk.'],
+  'Box Squat': ['Box at about parallel, stance slightly wider than your usual squat.','Sit back until fully seated, pause, then drive up.','Stay braced on the box. No rocking back to gain momentum.'],
+  'Back Squat': ['Bar on the upper back, feet about shoulder width, brace before you move.','Hips and knees break together. Sit between the heels until the hip crease is just below the knee.','The bar stays over mid-foot the whole way. Chest and hips rise at the same speed.'],
+  'Zercher Wave Squats': ['Bar in the crease of the elbows, hands together and high, elbows tight to the ribs.','Sit straight down. The front load keeps you taller than a back squat.','Do not let the bar drift forward or the upper back round. Brace hard before every rep.'],
+  'Heels-Elevated Hack Squat': ['Feet low on the platform with the heels raised, back flat on the pad.','Lower as deep as the knees allow, then drive up without snapping into lockout.','Knees track over the toes. Hips stay on the pad.'],
+  'Walking Lunges': ['Dumbbells at the sides, stand tall.','Step forward, lower the back knee to just above the floor, then push through the front foot into the next step.','Torso upright. The front knee tracks over the toes.'],
+  'FFE Rear Lunges': ['Front foot on a low plate or step (5–10 cm).','Step back into a deep lunge, then drive through the front foot to stand.','The front heel stays down. The extra depth is the point.'],
+  'Bulgarian Split Squat': ['Rear foot on a bench, front foot far enough forward that the shin stays close to vertical.','Lower straight down until the rear knee nearly touches the floor, then drive up through the front foot.','Hips stay square. Do not push off the back leg.'],
+  'DB/Zercher Cossack Squats': ['Wide stance with toes slightly out, weight held at the chest or in the elbow crease.','Sit deep to one side with that heel down and the other leg straight, then push back to the centre.','Chest up. The bent knee tracks over the toes.'],
+  'Leg Extensions': ['Knee in line with the machine pivot, pad on the lower shin.','Extend to straight, squeeze for a beat, then lower slowly.','Hips stay on the seat.'],
+  'Leg Press (light)': ['Feet low and hip width on the platform, lower back flat on the pad.','Lower until the knees are near the chest without the hips rolling up, then press.','Do not lock the knees hard at the top.'],
+  'Lying Leg Curls': ['Pad just above the heels, hips pressed into the bench.','Curl as far as you can, then lower slowly to nearly straight.','The hips do not lift.'],
+  'Seated Leg Curls': ['Thigh pad snug, knee in line with the pivot.','Curl under the seat, pause, then return slowly to nearly straight.','Sit tall, or lean slightly forward for more hamstring stretch.'],
+  'Standing Calf Raises': ['Balls of the feet on the edge, knees straight.','Lower to a full stretch, pause, then rise as high as possible.','No bouncing out of the bottom.'],
+  'SL DB Calf Raises': ['One foot on a step edge, dumbbell in the same-side hand, other hand on a support.','Lower to a full stretch, pause, then rise as high as possible.','No bouncing. Keep the knee straight.'],
+  'Hanging Leg Raises': ['Dead hang with the shoulders active.','Raise the legs to hip height or higher by curling the pelvis up, then lower slowly.','No swinging.'],
+  'Lying Leg Raises': ['On your back, hands under the hips or gripping a support behind the head.','Raise straight legs to vertical, then lower slowly to just above the floor.','The lower back stays pressed into the floor.'],
+  /* ---- pull ---- */
+  'Chin-Ups (weighted)': ['Underhand grip about shoulder width, full dead hang.','Pull until the chin clears the bar, then lower all the way to a dead hang.','No kipping. Shoulders stay down, away from the ears.'],
+  'Neutral-Grip Chin-Ups': ['Palms facing each other, full dead hang.','Pull until the chin clears the handles, then lower all the way to a dead hang.','No kipping. Shoulders stay down, away from the ears.'],
+  'SA DB Row (floor dead-stop)': ['Hinge with one hand on a bench or support, dumbbell on the floor.','Row to the hip, lower until the dumbbell rests on the floor, pause, repeat.','The torso stays square. No twisting to finish the rep.'],
+  'Pendlay Row': ['Bar on the floor, hinge until the torso is about parallel to the floor, back flat.','Row explosively to the lower chest and return the bar to the floor every rep.','The torso angle does not change during the pull.'],
+  'KB Gorilla Rows': ['Two kettlebells on the floor between the feet, wide stance, flat-back hinge, a hand on each handle.','Row one kettlebell to the hip while pressing the other into the floor. Set it down fully, then switch.','Hips stay level. No rotation.'],
+  'Seated Rows': ['Sit tall with knees soft and arms long.','Pull the handle to the lower ribs, squeeze the shoulder blades, then return to a full stretch.','Do not lean back to finish the rep.'],
+  'Underhand Seated Rows': ['Sit tall, palms up, arms long.','Pull to the lower ribs with the elbows close to the body, squeeze, then return to a full stretch.','Do not lean back to finish the rep.'],
+  'Chest-Supported Incline DB Row': ['Chest on a high-incline bench, dumbbells hanging.','Row to the hips, squeeze, then lower to a full stretch.','The chest stays on the pad.'],
+  'Strict Lat Pulldown': ['Grip just outside the shoulders, thighs locked under the pad, slight lean back.','Pull to the upper chest by driving the elbows down, then return to a full stretch.','No swinging.'],
+  'Neutral-Grip Pulldown': ['Palms facing each other, thighs locked under the pad, slight lean back.','Pull to the upper chest by driving the elbows down, then return to a full stretch.','No swinging.'],
+  'Face Pulls': ['Rope at face height, step back until the arms are long.','Pull towards the face with the elbows high, finishing with the hands beside the ears.','Do not lean back.'],
+  'Cable Curls': ['Low pulley, straight or EZ bar, elbows at the sides.','Curl to the shoulders, then lower fully.','The elbows stay still.'],
+  /* ---- upper B ---- */
+  'Standing Military Press': ['Bar on the upper chest, grip just outside the shoulders, glutes and abs tight.','Press straight up, moving the head through once the bar passes it, to lockout over mid-foot.','No lean-back. Ribs stay down.'],
+  'KB SA Z Press': ['Sit on the floor with legs straight, one kettlebell racked at the shoulder.','Press overhead to lockout, then lower under control.','Stay tall. No leaning back or to the side.'],
+  'SA DB Clean to Overhead': ['Dumbbell between the feet, hinge with a flat back.','Drive the hips to pull the dumbbell to the shoulder, then press or push-press it overhead.','The hips do the work on the clean. It is not a curl.'],
+  'Cable Straight-Arm Pulldowns': ['High pulley, slight forward hinge, arms nearly straight.','Sweep the bar down to the thighs, then return to a full stretch overhead.','The elbow angle stays fixed.'],
+  'Band Straight-Arm Pulldowns': ['Band anchored high, slight forward hinge, arms nearly straight.','Sweep the hands down to the thighs, then return to a full stretch overhead.','The elbow angle stays fixed.'],
+  'DB High Pulls': ['Staggered stance, dumbbells hanging in front of the thighs.','Extend the hips sharply and pull the elbows high and wide to chest height.','Elbows stay above the wrists. Explosive, never a grind.'],
+  'Hang High Pulls': ['Bar at mid-thigh, slight hinge, grip just outside the legs.','Extend the hips and shrug, pulling the bar to chest height with high elbows.','The bar stays close to the body.'],
+  'Seated Lateral Raise Drop Set': ['Seated upright, dumbbells at the sides.','Raise to shoulder height for the set, then drop straight to lighter dumbbells and continue close to failure.','No swing.'],
+  'Leaning SA DB Lateral': ['Hold a support and lean away from it, dumbbell in the free hand.','Raise out to shoulder height, then lower slowly across the body.','No shrugging.'],
+  'EZ Curls': ['Back against a wall, elbows at the sides.','Curl to the shoulders, then lower fully.','Back and elbows stay on the wall.'],
+  'CG Floor Press': ['On the floor, hands shoulder width on the bar.','Lower until the upper arms touch the floor, pause, then press.','Elbows tucked close to the ribs.'],
+  'DB Curls': ['Stand tall, palms forward, elbows at the sides.','Curl to the shoulders, then lower fully.','No swing from the hips.'],
+  'CG Push-ups': ['Hands under the chest, closer than shoulder width, body in one line.','Lower with the elbows brushing the ribs, then press.','Hips do not sag.'],
+  'Incline Curls': ['Bench at about 60°, arms hanging straight down behind the body.','Curl without letting the elbows drift forward, then lower to a full stretch.','Shoulders stay back on the bench.'],
+  'DB Skull Crushers': ['On a bench, dumbbells over the shoulders, palms facing each other.','Bend only at the elbows to lower the dumbbells beside the head, then extend.','The upper arms stay vertical.'],
+  'Preacher Curls': ['Upper arms flat on the pad, armpits at the top edge.','Curl to the shoulders, then lower to nearly straight.','Do not bounce out of the bottom.'],
+  'Hammer Curls': ['Stand tall, palms facing each other.','Curl to the shoulders, then lower fully.','No swing from the hips.'],
+  'Cable Pushdown': ['High pulley, elbows pinned to the sides.','Push down to straight arms, squeeze, then return until the forearms pass parallel.','The upper arms do not move.'],
+  'Kneeling Banded Pushdowns': ['Band anchored high, kneel facing it, elbows pinned to the sides.','Push down to straight arms, squeeze, then return under control.','The upper arms do not move.'],
+  /* ---- legs B ---- */
+  'Banded KB Front Swings': ['Band looped through the kettlebell handle and held down under both feet.','Hike the kettlebell back, snap the hips, and let it float to chest height.','It is a hinge, not a squat. The arms stay relaxed.'],
+  'KB Front Swings': ['Kettlebell a step in front, hinge and grip with a flat back.','Hike the kettlebell back, snap the hips, and let it float to chest height.','It is a hinge, not a squat. The arms stay relaxed.'],
+  'Conventional Deadlift': ['Bar over mid-foot against the shins, hips above the knees, shoulders just in front of the bar, back flat.','First push the floor away with the legs while the back angle holds. Once the bar passes the knees, drive the hips through and stand tall.','The bar travels in a straight line close to the legs. Every rep starts from a dead stop on the floor.'],
+  'Trap-Bar Deadlift': ['Stand in the middle of the bar, hips back, shins close to vertical, chest up.','Push the floor away and stand tall, then lower under control to a dead stop.','Hips and shoulders rise together.'],
+  'SL KB RDL': ['Kettlebell in the hand opposite the standing leg, soft knee.','Hinge at the hip, sending the free leg back, until the kettlebell reaches mid-shin. Stand by driving the hip forward.','Hips stay square to the floor.'],
+  'Assisted SL Barbell RDL': ['Bar in one hand, the other hand on a support for balance, soft knee on the standing leg.','Hinge at the hip, sending the free leg back, until the bar reaches mid-shin. Stand by driving the hip forward.','Hips stay square to the floor.'],
+  'Barbell RDL': ['Bar at the hips, feet hip width, knees soft.','Push the hips back with the bar sliding down the thighs to mid-shin, or to the end of your hamstring stretch, then drive the hips forward.','The back stays flat and the knees barely bend.'],
+  'Nordic Curls': ['Kneel with the ankles anchored, body straight from knees to head.','Lower as slowly as you can, catch with the hands, push off lightly and pull back up with the hamstrings.','Hips stay extended. Do not fold at the waist.'],
+  'Barbell Hip Thrusts': ['Upper back on a bench, bar over the hip crease, feet flat so the shins are vertical at the top.','Drive the hips up until the body is flat from knees to shoulders, squeeze for a second, then lower.','Chin tucked and ribs down. No arching the lower back.'],
+  'SL Hip Thrusts': ['Upper back on a bench, one foot planted, the other knee held up.','Drive the hips up until the body is flat from knee to shoulders, squeeze, then lower.','Hips stay level. Do not let one side drop.'],
+  'Banded 45° Hip Extension': ['Pad just below the hip crease so the hips can fold freely, band from the base to the back of the neck.','Drop quickly, pause for a beat at the bottom, then drive up by squeezing the glutes and hamstrings.','Finish with the body in one straight line. Do not lean back past it.'],
+  'Banded Roman Chair Extension': ['Pad just below the hip crease so the hips can fold freely, band from the base to the back of the neck.','Drop quickly, pause for a beat at the bottom, then drive up by squeezing the glutes and hamstrings.','Finish with the body in one straight line. Do not lean back past it.'],
+  'Leg-Press Calf Raises': ['Balls of the feet on the bottom edge of the platform, knees straight but not locked.','Let the platform push the toes back to a full stretch, pause, then press through the toes.','Small, controlled range. No bouncing.'],
+  'Alternate Leg-Press Calves': ['Balls of the feet on the bottom edge of the platform, knees straight but not locked.','Press one foot at a time, alternating, with a full stretch on each rep.','Small, controlled range. No bouncing.']
+};
+/* Judd-specific (or your own) movements whose exact execution is not on file. Value = what is needed. */
+var GUIDE_NEEDS = {
+  'Plyo Push-up to Cross-Knee Jump': 'how the cross-knee jump follows the push-up',
+  'Heavy-Deficit Bench SA KB Press': 'your own staple — bench and deficit setup in a line or two',
+  'Landmine Fly Pushups': 'hand position on the landmine and the path of the fly',
+  'Bear-Crawl Slam-Ball Pushups': 'how the crawl and the ball fit together between reps',
+  'Band Archer Laterals': 'band anchor point and arm path',
+  'Band Rear-Delt Pulls': 'band setup and whether the arms alternate',
+  'Banded Dead-Stop Zercher Squat': 'how the band is attached (the squat itself is the Zercher from pins)',
+  'Deficit Step-Ups': 'box height and which foot works through the deficit',
+  'Hack Sissy Squat': 'how you face and brace on the hack machine',
+  'Banded Sissy Squat': 'where the band anchors and sits on the legs',
+  'Banded KB Curls': 'how the band is combined with the kettlebell',
+  'Bent-Hip Nordics': 'how far the hips stay bent and for how much of the lowering',
+  'Stability-Ball Assisted Nordics': 'where the ball sits and how it assists',
+  'Bent-Knee Hip Extensions': 'the apparatus and the knee angle',
+  'Banded Plank Hip Flexion': 'band placement and which leg moves',
+  'Hip Flexor Sit-Ups': 'starting position (seated, kneeling or lying) — only the short cue is on file'
+};
 /* ============ HELPERS ============ */
+function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function pkey(){ var p=state.pointer; return 'c'+p.cycle+'w'+p.week+'d'+p.day; }
-function todayISO(){ return new Date().toISOString().slice(0,10); }
+function pad2(n){ return (n<10?'0':'')+n; }
+function todayISO(){ var d=new Date(); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
 function fmtDate(iso){ var d=new Date(iso+'T00:00:00'); return d.toLocaleDateString(undefined,{day:'numeric',month:'short'}); }
+function isPair(ex){ return ex.indexOf(' ⇄ ')>=0; }
+function parts(ex){ return ex.split(' ⇄ '); }
+function ltOf(ex){ return (EXLIB[ex]||{}).lt||''; }
 
 function draft(){
   if(!state.draft || state.draft.key!==pkey()){ state.draft={key:pkey(), items:{}}; }
@@ -718,144 +1071,204 @@ function draft(){
 }
 function ditem(id){
   var d=draft();
-  if(!d.items[id]) d.items[id]={sets:[], skipped:false, checked:false, note:'', ex:null};
+  if(!d.items[id]) d.items[id]={sets:[], skipped:false, checked:false, note:'', val:'', init:false};
   return d.items[id];
 }
+function draftHasData(){
+  var d=state.draft; if(!d || d.key!==pkey()) return false;
+  return Object.keys(d.items).some(function(k){ var x=d.items[k]; return x.checked || x.skipped || (x.sets||[]).some(function(s){ return s.r>0 || s.r2>0; }); });
+}
 
-/* last performance of an exercise, scanning logs newest-first */
+/* last performance of one movement, newest first */
 function lastPerf(exName){
+  var inDeload=blockInfo(state.pointer.week).deload;
   for(var i=state.logs.length-1;i>=0;i--){
     var lg=state.logs[i];
     if(lg.status!=='completed') continue;
+    if(!inDeload && /deload/.test(lg.block||'')) continue;   /* easy deload sets are not the bar to beat */
     for(var j=0;j<lg.entries.length;j++){
       var en=lg.entries[j];
-      if(en.ex===exName && !en.skipped && en.sets && en.sets.length){
-        return {date:lg.date, sets:en.sets};
-      }
+      if(en.ex===exName && !en.skipped && en.sets && en.sets.length) return {date:lg.date, sets:en.sets};
     }
   }
   return null;
 }
-function fmtSets(sets){
-  return sets.map(function(s){ return (s.w||s.w===0? s.w : '–')+'×'+s.r; }).join(', ');
+function fmtW(w, lt){
+  if(w===null || w===undefined || w==='') return (lt==='bw'||lt==='added')? 'BW' : '–';
+  return ((lt==='added' && w>0)? '+' : '') + w;
+}
+function fmtSets(sets, lt){ return sets.map(function(s){ return fmtW(s.w,lt)+'×'+s.r; }).join(', '); }
+
+/* ---- week bookkeeping: days can be done out of order (swap today) ---- */
+function wkKey(){ var p=state.pointer; return 'c'+p.cycle+'w'+p.week; }
+function doneDays(){
+  var k=wkKey();
+  if(!state.weekDone || !state.weekDone[k]){
+    var a=[]; for(var d=1; d<state.pointer.day; d++) a.push(d);
+    state.weekDone={}; state.weekDone[k]=a;
+  }
+  return state.weekDone[k];
+}
+function openDays(){ var dn=doneDays(), o=[]; for(var d=1;d<=7;d++) if(dn.indexOf(d)<0) o.push(d); return o; }
+
+/* ============ SHEETS (replace system pop-ups) ============ */
+var _sheetOk=null;
+function sheet(html){ $('sheetbody').innerHTML=html; $('sheet').classList.add('on'); }
+function closeSheet(){ $('sheet').classList.remove('on'); _sheetOk=null; stopGuideLoop(); }
+function sheetOk(){ var f=_sheetOk; closeSheet(); if(f) f(); }
+function ask(title, text, okLabel, onOk){
+  sheet('<h3>'+esc(title)+'</h3><p>'+esc(text)+'</p><button class="bigbtn" onclick="sheetOk()">'+esc(okLabel)+'</button><button class="bigbtn secondary" onclick="closeSheet()">Cancel</button>');
+  _sheetOk=onOk;
+}
+function tell(title, text){
+  sheet('<h3>'+esc(title)+'</h3><p>'+esc(text)+'</p><button class="bigbtn" onclick="closeSheet()">OK</button>');
 }
 
-/* ============ RENDER: TODAY ============ */
+/* ============ TODAY ============ */
 function renderPointer(){
+  var p=state.pointer;
+  $('pointerbar').innerHTML='Cycle <b>'+p.cycle+'</b> · Week <b>'+p.week+'</b>/15 · Day <b>'+p.day+'</b>';
+}
+function ctx(id){
   var p=state.pointer, bi=blockInfo(p.week);
-  var el=document.getElementById('pointerbar');
-  el.innerHTML =
-    '<span class="chip">Cycle <b>'+p.cycle+'</b></span>'+
-    '<span class="chip">Week <b>'+p.week+'</b>/15</span>'+
-    '<span class="chip">Day <b>'+p.day+'</b></span>'+
-    '<span class="chip'+(bi.deload?' deload':'')+'">'+(bi.deload?'DELOAD':'Block '+bi.code+' · wk '+bi.wk)+'</span>';
+  var it=dayTemplate(p.day,bi).filter(function(x){ return x.id===id; })[0];
+  var ex=getChoice(id,it.menu,it.ex), pair=isPair(ex), pp=pair? parts(ex): [ex];
+  return {p:p, bi:bi, it:it, ex:ex, eff:effFor(it,ex,bi), pair:pair, pp:pp, lt:ltOf(ex),
+          lastA:lastPerf(pp[0]), lastB:(pair? lastPerf(pp[1]): null), di:ditem(id)};
+}
+function blankSet(pair, prev){
+  var s={w:(prev? prev.w: null), r:null};
+  if(pair){ s.w2=(prev? prev.w2: null); s.r2=null; }
+  return s;
+}
+function setDone(s, pair){ return pair? (s.r>0 && s.r2>0) : s.r>0; }
+function setTouched(s){ return s.r>0 || s.r2>0; }
+function itemDone(di){ return di.skipped || di.sets.some(setTouched); }
+function itemFull(di, n, pair){ return !di.skipped && di.sets.length>=n && di.sets.length>0 && di.sets.every(function(s){ return setDone(s,pair); }); }
+function srcSet(last, idx){ return last? (last.sets[idx] || last.sets[last.sets.length-1]) : null; }
+function sumText(c){
+  var di=c.di, done=di.sets.filter(setTouched);
+  if(!c.pair) return fmtSets(done.filter(function(s){return s.r>0;}), c.lt);
+  var a=done.filter(function(s){return s.r>0;}), b=done.filter(function(s){return s.r2>0;}).map(function(s){ return {w:s.w2, r:s.r2}; });
+  return 'A '+fmtSets(a,c.lt)+' · B '+fmtSets(b,c.lt);
 }
 
-function itemDone(di){ return di.skipped || di.sets.some(function(s){return s.r>0;}); }
-function itemFull(di,it,bi){ var n=it.scheme.sets; if(bi){ var ex=getChoice(it.id,it.menu,it.ex); n=effFor(it,ex,bi).sets; } return !di.skipped && di.sets.length>=n && di.sets.length>0 && di.sets.every(function(s){return s.r>0;}); }
+function inputHtml(id, idx, k, kind, value, ph){
+  var isW = kind==='w';
+  return '<input type="number" inputmode="'+(isW?'decimal':'numeric')+'"'+(isW?' step="0.5"':'')+' id="'+kind+k+'-'+id+'-'+idx+'" onfocus="this.select()" placeholder="'+esc(ph)+'" value="'+(value===null||value===undefined?'':value)+'" onchange="'+(isW?'setW':'setR')+'(\''+id+'\','+idx+',this.value,\''+k+'\')">';
+}
+function lineHtml(id, idx, s, k, last, c){
+  var src=srcSet(last, idx);
+  var wPh = (src && src.w!==null && src.w!==undefined)? String(src.w) : (c.lt==='bw'? 'BW' : (c.lt==='added'? '+kg' : 'kg'));
+  var plan = c.eff.plan && c.eff.plan[idx];
+  var rPh = plan? String(plan) : ((src && src.r>0)? String(src.r) : 'reps');
+  return '<button class="step" onclick="stepW(\''+id+'\','+idx+',-1,\''+k+'\')">−</button>'+
+    inputHtml(id, idx, k, 'w', s['w'+k], wPh)+
+    '<button class="step" onclick="stepW(\''+id+'\','+idx+',1,\''+k+'\')">+</button>'+
+    '<span class="x">×</span>'+
+    inputHtml(id, idx, k, 'r', s['r'+k], rPh);
+}
+function rowHtml(id, idx, s, c){
+  var ok=setDone(s,c.pair), tick='<button class="tick" aria-label="Confirm set" onclick="tickSet(\''+id+'\','+idx+')">✓</button>';
+  if(!c.pair) return '<div class="setrow'+(ok?' ok':'')+'" id="row-'+id+'-'+idx+'"><span class="setnum">'+(idx+1)+'</span>'+lineHtml(id,idx,s,'',c.lastA,c)+tick+'</div>';
+  return '<div class="pairset'+(ok?' ok':'')+'" id="row-'+id+'-'+idx+'"><span class="setnum">'+(idx+1)+'</span><div class="rows">'+
+    '<div class="setrow"><span class="ab">A</span>'+lineHtml(id,idx,s,'',c.lastA,c)+'</div>'+
+    '<div class="setrow"><span class="ab">B</span>'+lineHtml(id,idx,s,'2',c.lastB,c)+'</div></div>'+tick+'</div>';
+}
 
 var _scrollPending=true;
-
 function renderToday(){
   var p=state.pointer, bi=blockInfo(p.week);
   var tpl=dayTemplate(p.day,bi);
-  var d=draft();
+  var started=draftHasData();
   var html='';
   if(PERSISTENT && state.logs.length>=6 && daysSince(state.lastExport)>21 && daysSince(state.lastBackupNudge)>7){
-    html+='<div class="banner warn"><b>Backup reminder.</b> Your training history lives only in this browser — if the phone or browser data is lost, so are the logs. Tap Export: a file called ramses-backup-DATE.json downloads to Files/Downloads — move it to iCloud/Drive. Restore anytime via Settings → Import.'+
+    html+='<div class="banner warn"><b>Backup reminder.</b> Your training history lives only on this phone. Export a copy and keep it in iCloud or Drive.'+
     '<div class="rowbtns"><button class="mini" onclick="exportData(); state.lastBackupNudge=Date.now(); save(); renderToday();">Export now</button>'+
     '<button class="mini ghost" onclick="state.lastBackupNudge=Date.now(); save(); renderToday();">Remind me next week</button></div></div>';
   }
   if(!state.setupDone){
-    html+='<div class="banner warn"><b>First run:</b> go to Settings and enter your five e1RMs so load targets appear. The program starts at Cycle 1 · Block A · W1/D1.</div>';
-  }
-  if(bi.deload){
-    html+='<div class="banner"><b>Deload week.</b> Half sets, −20% load, keep all speed work crisp. Re-test your e1RMs on the last 2–3 days and update them in Settings — next block loads come from them.</div>';
-  }
-  if(bi.code==='C' && bi.wk===3 && !bi.deload){
-    html+='<div class="banner ok"><b>Speed ladder week 3:</b> first full-speed 40s this week (3 reps max, ≥3 min rests).</div>';
+    html+='<div class="banner warn"><b>First run:</b> enter your five maxes so load targets appear. <button class="chip" style="margin-left:4px;" onclick="showPage(\'more\')">Open settings</button></div>';
   }
   var bm = bi.deload? BLOCK_META.D : BLOCK_META[bi.code];
   html+='<div class="blockbar '+(bi.deload?'bD':'b'+bi.code)+'">'+
     '<div><div class="bname">Block '+bi.code+' — '+bm.title+'</div><div class="bdesc">'+bm.desc+'</div></div>'+
-    '<div class="bwk">'+(bi.deload?'<b>Deload</b><br>wk 5/5':'Week <b>'+bi.wk+'</b>/4<br>of block')+'</div></div>';
-  html+='<h2>'+esc(DAY_NAMES[p.day])+' <span class="muted small">· '+DAY_CNS[p.day]+'</span> <span class="chip" style="vertical-align:2px;">≈ '+estMinutes(p.day,bi,p.cycle)+' min</span> <span class="chip" id="dchip" style="vertical-align:2px;"></span></h2>';
+    '<div class="bwk">'+(bi.deload?'<b>Deload</b>':'Week <b>'+bi.wk+'</b> of 4')+'</div></div>';
+  if(bi.deload){
+    html+='<div class="banner"><b>Deload week.</b> Half sets, −20% load, speed work crisp. Re-test your maxes on the last 2–3 days.</div>';
+  }
+  if(bi.code==='C' && bi.wk===3 && !bi.deload && p.day===2){
+    html+='<div class="banner ok"><b>Speed ladder week 3:</b> first full-speed 40s today (3 reps max, at least 3 min between them).</div>';
+  }
+  html+='<h2>'+esc(DAY_NAMES[p.day])+'</h2>';
+  html+='<div class="meta"><span class="chip">'+DAY_CNS[p.day]+'</span><span class="chip">≈ '+estMinutes(p.day,bi,p.cycle)+' min</span><span class="chip" id="dchip"></span>'+
+        (openDays().length>1? '<button class="chip" onclick="swapTodaySheet()">Swap day</button>' : '')+'</div>';
 
+  var firstInfo=true;
   tpl.forEach(function(item){
     if(item.type==='sec'){ html+='<div class="sechead">'+esc(item.text)+'</div>'; return; }
-    if(item.type==='info'){ html+='<div class="banner ok small">'+esc(item.text)+'</div>'; return; }
+    if(item.type==='info'){
+      var ci=item.text.indexOf(':'), title=(ci>0 && ci<28)? item.text.slice(0,ci) : 'Notes', body=(ci>0 && ci<28)? item.text.slice(ci+1).trim() : item.text;
+      html+='<details class="prep"'+((firstInfo && !started)?' open':'')+'><summary>'+esc(title)+(item.min?' ≈ '+item.min+' min':'')+'</summary><p>'+esc(body)+'</p></details>';
+      firstInfo=false; return;
+    }
     var di=ditem(item.id);
     if(item.type==='check'){
       html+='<div class="card'+(di.checked?' done':'')+'"><div class="checkitem">'+
         '<input type="checkbox" '+(di.checked?'checked':'')+' onchange="toggleCheck(\''+item.id+'\',this.checked)">'+
-        '<div class="body"><div class="exname" style="font-weight:600; font-size:.9rem;">'+esc(item.label)+'</div>'+
-        (item.detail?'<div class="note">'+esc(item.detail)+'</div>':'')+
-        '<input class="notefield" placeholder="note (optional — times, feel…)" value="'+esc(di.note)+'" onchange="setNote(\''+item.id+'\',this.value)">'+
-        '</div></div></div>';
+        '<div class="body"><div class="lbl">'+esc(item.label)+'</div><div class="fieldrow">'+
+        (item.metric? '<input class="val" type="number" inputmode="decimal" step="0.01" placeholder="'+esc(item.metric)+'" value="'+esc(di.val||'')+'" onchange="setVal(\''+item.id+'\',this.value)">' : '')+
+        '<input class="notefield" placeholder="note (optional)" value="'+esc(di.note||'')+'" onchange="setNote(\''+item.id+'\',this.value)">'+
+        '</div></div></div></div>';
       return;
     }
-    var ex = getChoice(item.id, item.menu, item.ex);
-    var eff = effFor(item, ex, bi);
-    var last = lastPerf(ex);
+    var c=ctx(item.id), eff=c.eff, ex=c.ex;
+    if(!di.init && !di.skipped){ di.sets=[]; for(var n=0;n<eff.sets;n++) di.sets.push(blankSet(c.pair,null)); di.init=true; }
     var done = itemDone(di) && !di.skipped;
     var cls = (di.skipped?' skipped':(done?' done':'')) + ((di.collapsed&&done)?' collapsed':'');
-    html+='<div class="card'+cls+'" id="card-'+item.id+'" onclick="cardTap(\''+item.id+'\',event)">';
-    html+='<div class="exhead"><div><div class="slotlabel">'+esc(item.slot)+'<span class="tag '+eff.tag+'">'+eff.tag+'</span></div>';
-    if(item.menu && item.menu.length>1){
-      html+='<select class="swap" onclick="event.stopPropagation()" onchange="swapEx(\''+item.id+'\',this.value)">';
-      item.menu.forEach(function(m){ html+='<option '+(m===ex?'selected':'')+'>'+esc(m)+'</option>'; });
-      html+='</select>';
-    } else {
-      html+='<div class="exname">'+esc(ex)+'</div>';
-    }
-    html+='</div></div>';
-    if(item.menu && item.menu.length>1){
-      html+='<div class="locknote">'+(ex===item.ex?'Block '+bi.code+' kit pick · one substitute available if equipment is busy':'Substitute in use · kit pick is '+esc(item.ex))+'</div>';
-    }
-    html+='<div class="donesum" id="dsum-'+item.id+'">✓ <b>'+esc(fmtSets(di.sets))+'</b> — tap to edit</div>';
+    var isSub = ex!==item.ex;
+    html+='<div class="card'+cls+'" id="card-'+item.id+'" onclick="cardTap(\''+item.id+'\')">';
+    html+='<div class="exhead"><div><div class="slotlabel">'+esc(item.slot)+'<span class="tag '+eff.tag+'">'+eff.tag+'</span></div><div class="exname">'+esc(ex)+'</div><button class="howto" onclick="event.stopPropagation(); openGuide(\''+item.id+'\')">How to'+(c.pp.some(function(n){ return !!RIG.MOVES[n]; })?' · animated':'')+' ›</button></div>'+
+      (item.menu.length>1? '<button class="swapbtn'+(isSub?' sub':'')+'" onclick="event.stopPropagation(); openSwap(\''+item.id+'\')">⇄ '+(isSub?'Substitute':'Swap')+'</button>' : '')+'</div>';
+    html+='<div class="donesum" id="dsum-'+item.id+'"></div>';
     var _r=itemRest(item, ex);
     html+='<div class="target">Target: <b>'+esc(eff.target)+'</b> <span class="muted small">· rest '+esc(_r.l)+'</span></div>';
+    var gA=goalFor(item, ex, eff, bi, c.lastA), gB=c.pair? goalFor(item, ex, eff, bi, c.lastB) : gA;
+    if(gA) html+='<div class="goal">Today: '+esc(gA===gB? gA : 'A — '+gA+' · B — '+gB)+'</div>';
     if(eff.note) html+='<div class="note">'+esc(eff.note)+'</div>';
-    var _g=goalFor(item, ex, eff, bi, last);
-    if(_g) html+='<div class="goal">Today: '+esc(_g)+'</div>';
-    if(last) html+='<div class="lasttime">Last ('+fmtDate(last.date)+'): <b>'+esc(fmtSets(last.sets))+'</b></div>';
-    else html+='<div class="lasttime muted">No history yet for this exercise</div>';
-
+    if(c.pair){
+      html+='<div class="legend"><b>A</b> '+esc(c.pp[0])+' · <b>B</b> '+esc(c.pp[1])+'</div>';
+      if(c.lastA||c.lastB) html+='<div class="lasttime">Last: '+(c.lastA?'A <b>'+esc(fmtSets(c.lastA.sets,c.lt))+'</b>':'')+(c.lastA&&c.lastB?' · ':'')+(c.lastB?'B <b>'+esc(fmtSets(c.lastB.sets,c.lt))+'</b>':'')+'</div>';
+    } else if(c.lastA){
+      html+='<div class="lasttime">Last ('+fmtDate(c.lastA.date)+'): <b>'+esc(fmtSets(c.lastA.sets,c.lt))+'</b></div>';
+    }
     if(!di.skipped){
       html+='<div class="setrows">';
-      di.sets.forEach(function(s,idx){
-        html+='<div class="setrow"><span class="setnum">'+(idx+1)+'</span>'+
-          '<input type="number" inputmode="decimal" step="0.5" id="w-'+item.id+'-'+idx+'" onfocus="this.select()" placeholder="kg" value="'+(s.w===null||s.w===undefined?'':s.w)+'" onchange="setW(\''+item.id+'\','+idx+',this.value)">'+
-          '<button class="step" onclick="event.stopPropagation(); stepW(\''+item.id+'\','+idx+')">+2.5</button>'+
-          '<span class="x">×</span>'+
-          '<input type="number" inputmode="numeric" id="r-'+item.id+'-'+idx+'" onfocus="this.select()" placeholder="reps" value="'+(s.r===null||s.r===undefined?'':s.r)+'" onchange="setR(\''+item.id+'\','+idx+',this.value)">'+
-          '<button class="del" onclick="event.stopPropagation(); delSet(\''+item.id+'\','+idx+')">✕</button></div>';
-      });
+      di.sets.forEach(function(s,idx){ html+=rowHtml(item.id, idx, s, c); });
       html+='</div><div class="rowbtns">'+
-        '<button class="mini" onclick="event.stopPropagation(); addSet(\''+item.id+'\')">+ Set</button>'+
-        (last?'<button class="mini ghost" onclick="event.stopPropagation(); copyLast(\''+item.id+'\')">Copy last time</button>':'')+
-        '<button class="mini ghost" onclick="event.stopPropagation(); skipEx(\''+item.id+'\')">Skip</button></div>';
+        '<button class="mini" onclick="addSet(\''+item.id+'\')">+ Set</button>'+
+        (di.sets.length? '<button class="mini ghost" onclick="delSet(\''+item.id+'\')">− Set</button>' : '')+
+        '<button class="mini ghost" onclick="skipEx(\''+item.id+'\')">Skip</button></div>';
     } else {
       html+='<div class="rowbtns"><span class="note">Skipped.</span> <button class="mini ghost" onclick="event.stopPropagation(); unskipEx(\''+item.id+'\')">Undo</button></div>';
     }
     html+='</div>';
   });
 
-  html+='<button class="bigbtn" id="completebtn" onclick="completeDay(\'completed\')">Complete Day ✓</button>';
-  html+='<div class="note" id="completenote" style="text-align:center; margin-top:6px;">Log at least one set (or skip) every exercise to complete.</div>';
-  html+='<a class="skiplink" onclick="if(confirm(\'Skip this whole day? It will be logged as skipped and the program moves on.\'))completeDay(\'skipped\')">Skip this day →</a>';
+  html+='<button class="bigbtn" id="completebtn" onclick="completeDay(\'completed\')">Complete day ✓</button>';
+  html+='<div class="note" id="completenote" style="text-align:center; margin-top:6px;">Log at least one set (or skip) on every exercise to complete.</div>';
+  html+='<a class="skiplink" onclick="completeDay(\'skipped\')">Skip this day →</a>';
 
-  document.getElementById('page-today').innerHTML=html;
+  $('page-today').innerHTML=html;
   renderPointer();
   refreshTodayState();
-  save();
   if(_scrollPending){
     _scrollPending=false;
     setTimeout(function(){
       var cards=document.querySelectorAll('#page-today .card[id^="card-"]');
       for(var i=0;i<cards.length;i++){
-        if(!cards[i].classList.contains('done') && !cards[i].classList.contains('skipped')){
-          cards[i].scrollIntoView({behavior:'smooth', block:'center'}); break;
+        if(cards[i].classList.contains('done') && i+1<cards.length && !cards[i+1].classList.contains('done') && !cards[i+1].classList.contains('skipped')){
+          cards[i+1].scrollIntoView({behavior:'smooth', block:'center'}); break;
         }
       }
     },250);
@@ -870,187 +1283,379 @@ function refreshTodayState(){
   tpl.forEach(function(it){
     if(it.type!=='sets') return;
     tot++;
-    var di=ditem(it.id);
-    var el=document.getElementById('card-'+it.id);
+    var c=ctx(it.id), di=c.di;
     var isDone=itemDone(di);
     if(isDone) done++;
-    if(!di.skipped && !di.sets.some(function(s){return s.r>0;})) ready=false;
-    if(itemFull(di,it,bi) && !di.everAuto){ di.collapsed=true; di.everAuto=true; }
+    if(!di.skipped && !di.sets.some(setTouched)) ready=false;
+    if(itemFull(di, c.eff.sets, c.pair) && !di.everAuto){ di.collapsed=true; di.everAuto=true; }
+    var el=$('card-'+it.id);
     if(el){
       el.classList.toggle('done', isDone && !di.skipped);
       el.classList.toggle('skipped', !!di.skipped);
-      var col = !!(di.collapsed && isDone && !di.skipped);
-      el.classList.toggle('collapsed', col);
-      var ds=document.getElementById('dsum-'+it.id);
-      if(ds) ds.innerHTML='✓ <b>'+esc(fmtSets(di.sets))+'</b> — tap to edit';
+      el.classList.toggle('collapsed', !!(di.collapsed && isDone && !di.skipped));
+      var ds=$('dsum-'+it.id);
+      if(ds) ds.innerHTML='✓ <b>'+esc(sumText(c))+'</b> — tap to edit';
+      di.sets.forEach(function(s,idx){ var r=$('row-'+it.id+'-'+idx); if(r) r.classList.toggle('ok', setDone(s,c.pair)); });
     }
   });
-  var chip=document.getElementById('dchip');
-  if(chip) chip.textContent = done+'/'+tot+' logged';
-  var bar=document.querySelector('#pbar i');
-  if(bar) bar.style.width = (tot? Math.round(done/tot*100):0)+'%';
-  var btn=document.getElementById('completebtn');
-  if(btn) btn.disabled = !ready;
-  var note=document.getElementById('completenote');
-  if(note) note.style.display = ready? 'none':'block';
+  var chip=$('dchip'); if(chip) chip.textContent = done+'/'+tot+' logged';
+  var bar=document.querySelector('#pbar i'); if(bar) bar.style.width = (tot? Math.round(done/tot*100):0)+'%';
+  var btn=$('completebtn'); if(btn) btn.disabled = !ready;
+  var note=$('completenote'); if(note) note.style.display = ready? 'none':'block';
   save();
 }
-
-function cardTap(id,ev){
+function cardTap(id){
   var di=ditem(id);
   if(di.collapsed){ di.collapsed=false; save(); renderToday(); }
 }
 
-/* ---- today interactions ---- */
-function swapEx(id,val){
-  var bi=blockInfo(state.pointer.week);
-  if(bi.wk>1 && !bi.deload){
-    if(!confirm('Mid-block switch?\n\nYou are '+bi.wk+' weeks into this block - switching now breaks the progressive-overload thread on the current exercise. The substitute is there for busy equipment or a niggle; it has been checked to fit the rest of the day.\n\nSwitch anyway?')){ renderToday(); return; }
-  }
-  state.slotChoices[choiceKey(id)]=val; renderToday();
+/* ---- set interactions ---- */
+function restAfter(c){ if(state.autoTimer!==false){ var r=itemRest(c.it,c.ex); startRest(r.s, c.ex+' — '+r.l); } }
+function setW(id,idx,v,k){ ditem(id).sets[idx]['w'+k] = (v===''? null : parseFloat(v)); save(); }
+function setR(id,idx,v,k){
+  var c=ctx(id), s=c.di.sets[idx], was=setDone(s,c.pair);
+  s['r'+k] = (v===''? null : parseInt(v,10));
+  refreshTodayState();
+  if(!was && setDone(s,c.pair)) restAfter(c);
 }
-function addSet(id){ var di=ditem(id); var prev=di.sets[di.sets.length-1]; di.sets.push({w:prev?prev.w:null, r:prev?prev.r:null}); di.collapsed=false; renderToday(); }
-function delSet(id,idx){ ditem(id).sets.splice(idx,1); renderToday(); }
-function setW(id,idx,v){ ditem(id).sets[idx].w = v===''?null:parseFloat(v); save(); }
-function stepW(id,idx){
-  var di=ditem(id); var s=di.sets[idx];
-  if(s.w===null||s.w===undefined){
-    var seed=null;
-    if(idx>0 && di.sets[idx-1].w!=null) seed=di.sets[idx-1].w;
-    else {
-      var p=state.pointer, bi=blockInfo(p.week);
-      var it=dayTemplate(p.day,bi).find(function(x){return x.id===id;});
-      if(it){ var lp=lastPerf(getChoice(id,it.menu,it.ex)); if(lp&&lp.sets[idx]&&lp.sets[idx].w!=null) seed=lp.sets[idx].w; else if(lp&&lp.sets[0]&&lp.sets[0].w!=null) seed=lp.sets[0].w; }
-    }
-    s.w = (seed===null? 2.5 : seed+2.5);
-  } else { s.w = Math.round((s.w+2.5)*2)/2; }
-  var inp=document.getElementById('w-'+id+'-'+idx); if(inp) inp.value=s.w;
+function stepW(id,idx,dir,k){
+  var c=ctx(id), s=c.di.sets[idx], key='w'+k, step=state.step||2.5;
+  if(s[key]===null || s[key]===undefined){
+    var src=srcSet(k? c.lastB : c.lastA, idx), prev=idx>0? c.di.sets[idx-1][key] : null;
+    var seed=(prev!==null && prev!==undefined)? prev : ((src && src.w!==null && src.w!==undefined)? src.w : null);
+    s[key] = (seed!==null)? (dir>0? seed : Math.max(0, seed-step)) : (dir>0? step : 0);
+  } else {
+    s[key] = Math.max(0, Math.round((s[key]+dir*step)*100)/100);
+  }
+  var inp=$('w'+k+'-'+id+'-'+idx); if(inp) inp.value=s[key];
   save();
 }
-function setR(id,idx,v){
-  ditem(id).sets[idx].r = v===''?null:parseInt(v);
-  refreshTodayState();
-  if(v!=='' && parseInt(v)>0 && state.autoTimer!==false){
-    var p=state.pointer, bi=blockInfo(p.week);
-    var it=dayTemplate(p.day,bi).find(function(x){return x.id===id;});
-    if(it){ var ex=getChoice(id,it.menu,it.ex); var r=itemRest(it,ex); startRest(r.s, ex+' — '+r.l); }
+/* one-tap confirm: fills the row from the plan / last time, then starts the rest timer */
+function tickSet(id,idx){
+  var c=ctx(id), s=c.di.sets[idx], prev=idx>0? c.di.sets[idx-1] : null;
+  var needsW = !(c.lt==='bw' || c.lt==='added' || c.lt==='band');
+  var planned = c.eff.plan && c.eff.plan[idx];
+  if(setDone(s,c.pair)) return;
+  function fill(k, last){
+    var src=srcSet(last, idx), wk='w'+k, rk='r'+k;
+    var wi=$(wk+'-'+id+'-'+idx), ri=$(rk+'-'+id+'-'+idx);
+    var has=function(v){ return v!==null && v!==undefined; };
+    if(!has(s[wk]) && !planned){                        /* accessories: repeat last time's load */
+      if(src && has(src.w)) s[wk]=src.w;
+      else if(prev && has(prev[wk])) s[wk]=prev[wk];
+    }
+    if(wi && has(s[wk])) wi.value=s[wk];
+    if(needsW && !has(s[wk])){ if(wi) wi.focus(); return false; }   /* a load is needed before the set counts */
+    if(!(s[rk]>0)){
+      if(planned) s[rk]=planned;
+      else if(src && src.r>0) s[rk]=src.r;
+      else if(prev && prev[rk]>0) s[rk]=prev[rk];
+    }
+    if(!(s[rk]>0)){ if(ri) ri.focus(); return false; }
+    if(ri) ri.value=s[rk];
+    return true;
   }
+  var okA=fill('', c.lastA), okB=c.pair? fill('2', c.lastB) : true;
+  refreshTodayState();
+  if(okA && okB) restAfter(c);
 }
-function copyLast(id){
-  var p=state.pointer, bi=blockInfo(p.week);
-  var tpl=dayTemplate(p.day,bi);
-  var it=tpl.find(function(x){return x.id===id;});
-  var ex=getChoice(id, it.menu, it.ex);
-  var last=lastPerf(ex);
-  if(last){ ditem(id).sets = last.sets.map(function(s){ return {w:s.w, r:s.r}; }); renderToday(); }
-}
+function addSet(id){ var c=ctx(id), di=c.di; di.sets.push(blankSet(c.pair, di.sets[di.sets.length-1])); di.collapsed=false; di.init=true; renderToday(); }
+function delSet(id){ var di=ditem(id); di.sets.pop(); di.init=true; renderToday(); }
 function skipEx(id){ ditem(id).skipped=true; renderToday(); }
 function unskipEx(id){ ditem(id).skipped=false; renderToday(); }
 function toggleCheck(id,v){ ditem(id).checked=v; save(); renderToday(); }
 function setNote(id,v){ ditem(id).note=v; save(); }
+function setVal(id,v){ var di=ditem(id); di.val=v; if(v!=='' && !di.checked){ di.checked=true; renderToday(); } save(); }
 
+/* ---- how-to guide: animation where one exists, three-line technique card, Judd's note, source ---- */
+var _guideRaf=null, _guideClock=0, _guideLast=null, _guideSlow=false;
+function guideCard(name){
+  var g=GUIDE[name], need=GUIDE_NEEDS[name], cue=(EXLIB[name]||{}).cue, html='<div class="gname">'+esc(name)+'</div>';
+  if(RIG.MOVES[name]) html+='<div class="stage" data-move="'+esc(name)+'" onclick="_guideSlow=!_guideSlow"></div><div class="gcap" data-cap="'+esc(name)+'"></div>';
+  if(g) html+='<ol class="gcues"><li><b>Setup</b>'+esc(g[0])+'</li><li><b>Move</b>'+esc(g[1])+'</li><li><b>Watch</b>'+esc(g[2])+'</li></ol>';
+  if(cue) html+='<div class="gjudd"><b>Program note</b>'+esc(cue)+'</div>';
+  if(need) html+='<div class="gneed"><b>Judd\'s description needed</b> — '+esc(need)+'.</div>';
+  else if(g) html+='<div class="gsrc">Standard technique'+(RIG.MOVES[name]?' · figure solved from joint rules · tap the figure for half speed':'')+'</div>';
+  else html+='<div class="gneed"><b>No description on file yet.</b></div>';
+  return html;
+}
+function openGuide(id){
+  var c=ctx(id), html='<h3>How to</h3>';
+  c.pp.forEach(function(n){ html+=guideCard(n); });
+  if(c.pair){ var pc=(EXLIB[c.ex]||{}).cue; if(pc) html+='<div class="gjudd"><b>Program note</b>'+esc(pc)+'</div>'; }
+  html+='<button class="bigbtn secondary" onclick="closeSheet()">Close</button>';
+  sheet(html);
+  _guideClock=0; _guideLast=null; _guideSlow=false;
+  if(document.querySelector('#sheetbody .stage')) _guideRaf=requestAnimationFrame(guideTick);
+}
+function guideTick(ts){
+  if(_guideLast===null) _guideLast=ts;
+  _guideClock+=(ts-_guideLast)/1000*(_guideSlow?0.5:1); _guideLast=ts;
+  var st=document.querySelectorAll('#sheetbody .stage');
+  if(!st.length){ _guideRaf=null; return; }
+  for(var i=0;i<st.length;i++){ var n=st[i].getAttribute('data-move'); st[i].innerHTML=RIG.svgFor(n,_guideClock);
+    var cp=st[i].nextElementSibling; if(cp) cp.textContent=RIG.caption(n,_guideClock)+(_guideSlow?'  (half speed)':''); }
+  _guideRaf=requestAnimationFrame(guideTick);
+}
+function stopGuideLoop(){ if(_guideRaf){ cancelAnimationFrame(_guideRaf); _guideRaf=null; } }
+
+/* ---- exercise swap (kit pick ⇄ its one substitute) ---- */
+function openSwap(id){
+  var c=ctx(id), it=c.it, html='<h3>'+esc(it.slot)+'</h3>';
+  if(c.bi.wk>1 && !c.bi.deload) html+='<p>You are '+c.bi.wk+' weeks into this block. Switching now restarts the comparison for this slot — use the substitute for busy equipment or a niggle.</p>';
+  else html+='<p>The substitute has been checked to fit the rest of the day.</p>';
+  it.menu.forEach(function(m, i){
+    var e=effFor(it, m, c.bi);
+    html+='<button class="opt'+(m===c.ex?' active':'')+'" onclick="swapEx(\''+id+'\','+i+')"><div class="o1">'+esc(m)+'</div><div class="o2">'+(i===0?'Kit pick':'Substitute')+' · '+esc(e.target)+'</div></button>';
+  });
+  html+='<button class="bigbtn secondary" onclick="closeSheet()">Close</button>';
+  sheet(html);
+}
+function swapEx(id, i){
+  var c=ctx(id), val=c.it.menu[i];
+  if(val!==c.ex){
+    state.slotChoices[choiceKey(id)]=val;
+    if(!c.di.sets.some(setTouched)){ c.di.init=false; c.di.sets=[]; }
+  }
+  closeSheet(); renderToday();
+}
+
+/* ---- swap today's session (UNL: the day's label is its CNS load) ---- */
+function lastSession(){
+  for(var i=state.logs.length-1;i>=0;i--){ if(state.logs[i].status==='completed') return state.logs[i]; }
+  return null;
+}
+function daysAgo(iso){ return Math.round((new Date(todayISO()+'T00:00:00') - new Date(iso+'T00:00:00'))/86400000); }
+function swapWarn(d, bi, open){
+  var w=[], ls=lastSession(), recent = ls && daysAgo(ls.date)<2;
+  var legs=function(x){ return x===3 || x===6; };
+  var sprint = d===2 || (d===6 && bi.code==='C' && !bi.deload);
+  if(sprint && recent && legs(ls.day)) w.push('Your last session was a leg day. Judd\'s rule: no sprinting within 48 h of leg, hamstring or adductor work.');
+  if(legs(d) && recent && legs(ls.day)) w.push('Two heavy leg days back to back — the second will suffer.');
+  if(legs(d) && d!==2 && open.indexOf(2)>=0 && state.pointer.day===2) w.push('This moves leg work ahead of your sprint day. Leave at least 2 clear days before you sprint.');
+  if(d===2 && recent && ls.day===3) w.push('Sprint quality drops after heavy squats — best done fresh.');
+  return w;
+}
+function swapTodaySheet(){
+  var p=state.pointer, bi=blockInfo(p.week), open=openDays();
+  var html='<h3>Swap today\'s session</h3><p>The day\'s label is its nervous-system load, not its body part. Run down? Pick a lighter day and come back to this one. Days still open this week:</p>';
+  open.forEach(function(d){
+    var w=swapWarn(d, bi, open);
+    html+='<button class="opt'+(d===p.day?' active':'')+'" onclick="doSwapDay('+d+')"><div class="o1">Day '+d+' — '+esc(DAY_NAMES[d])+'</div><div class="o2">'+DAY_CNS[d]+' · ≈ '+estMinutes(d,bi,p.cycle)+' min'+(d===p.day?' · scheduled':'')+'</div>'+
+      w.map(function(x){ return '<div class="ow">⚠ '+esc(x)+'</div>'; }).join('')+'</button>';
+  });
+  if(draftHasData()) html+='<p style="margin-top:10px;">Sets already logged today will be cleared if you switch.</p>';
+  html+='<button class="bigbtn secondary" onclick="closeSheet()">Keep today as planned</button>';
+  sheet(html);
+}
+function doSwapDay(d){
+  if(d!==state.pointer.day){ state.pointer.day=d; state.draft=null; stopRest(); save(); _scrollPending=true; }
+  closeSheet(); renderToday(); window.scrollTo(0,0);
+}
+
+/* ---- complete / skip the day ---- */
 function isDayReady(tpl){
   for(var i=0;i<tpl.length;i++){
     var it=tpl[i];
     if(it.type!=='sets') continue;
     var di=ditem(it.id);
     if(di.skipped) continue;
-    var ok = di.sets.some(function(s){ return s.r>0; });
-    if(!ok) return false;
+    if(!di.sets.some(setTouched)) return false;
   }
   return true;
 }
-
 function completeDay(status){
-  var p=state.pointer, bi=blockInfo(p.week);
-  var tpl=dayTemplate(p.day,bi);
+  var p=state.pointer, bi=blockInfo(p.week), tpl=dayTemplate(p.day,bi);
   if(status==='completed'){
     if(!isDayReady(tpl)) return;
-    if(!confirm('Complete this day and advance to the next? Your log will be saved to History.')) return;
+    var n=0; tpl.forEach(function(it){ if(it.type==='sets'){ n+=ditem(it.id).sets.filter(setTouched).length; } });
+    ask('Complete this day?', n+' sets logged. It will be saved to your history and the program moves on.', 'Complete day', function(){ finishDay('completed'); });
+  } else {
+    ask('Skip this whole day?', 'It will be logged as skipped and the program moves on.', 'Skip day', function(){ finishDay('skipped'); });
   }
-  var d=draft();
-  var entries=[];
+}
+function finishDay(status){
+  var p=state.pointer, bi=blockInfo(p.week), tpl=dayTemplate(p.day,bi);
+  var d=draft(), entries=[], nSets=0;
   tpl.forEach(function(it){
-    if(it.type==='info'||it.type==='sec') return;
+    if(it.type==='info' || it.type==='sec') return;
     var di=d.items[it.id]||{};
-    if(it.type==='check'){ entries.push({slot:it.label, ex:it.label, type:'check', checked:!!di.checked, note:di.note||''}); }
-    else {
-      var ex=getChoice(it.id, it.menu, it.ex);
-      entries.push({slot:it.slot, ex:ex, type:'sets', sets:(di.sets||[]).filter(function(s){return s.r>0;}), skipped:!!di.skipped, target:effFor(it,ex,bi).target});
+    if(it.type==='check'){ entries.push({slot:it.label, ex:it.label, type:'check', checked:!!di.checked, note:di.note||'', val:di.val||'', metric:it.metric||''}); return; }
+    var ex=getChoice(it.id, it.menu, it.ex), eff=effFor(it,ex,bi), lt=ltOf(ex), sets=di.sets||[];
+    if(isPair(ex)){
+      var pp=parts(ex);
+      var a=sets.filter(function(s){return s.r>0;}).map(function(s){ return {w:s.w, r:s.r}; });
+      var b=sets.filter(function(s){return s.r2>0;}).map(function(s){ return {w:s.w2, r:s.r2}; });
+      entries.push({slot:it.slot, ex:pp[0], type:'sets', sets:a, skipped:!!di.skipped, target:eff.target, lt:lt, pairWith:pp[1]});
+      entries.push({slot:it.slot, ex:pp[1], type:'sets', sets:b, skipped:!!di.skipped, target:eff.target, lt:lt, pairWith:pp[0]});
+      nSets+=Math.max(a.length,b.length);
+    } else {
+      var one=sets.filter(function(s){return s.r>0;}).map(function(s){ return {w:s.w, r:s.r}; });
+      entries.push({slot:it.slot, ex:ex, type:'sets', sets:one, skipped:!!di.skipped, target:eff.target, lt:lt});
+      nSets+=one.length;
     }
   });
-  state.logs.push({ id:Date.now(), date:todayISO(), cycle:p.cycle, week:p.week, day:p.day, dayName:DAY_NAMES[p.day], block:bi.code+(bi.deload?'-deload':''), entries:entries, status:status });
+  var doneName=DAY_NAMES[p.day];
+  state.logs.push({ id:Date.now(), date:todayISO(), cycle:p.cycle, week:p.week, day:p.day, dayName:doneName, block:bi.code+(bi.deload?'-deload':''), entries:entries, status:status });
   state.draft=null;
   stopRest();
-  p.day++;
-  var msg=null;
-  if(p.day>7){ p.day=1; p.week++;
-    if(p.week>15){ p.week=1; p.cycle++; msg='CYCLE '+ (p.cycle) +' BEGINS. New baseline — make sure your e1RMs reflect the deload re-tests.'; }
-    else { var nb=blockInfo(p.week); if(nb.deload) msg='Deload week starts — half sets, −20%, re-test e1RMs at the end of the week.';
-           else if(p.week===6) msg='Block B — LOAD begins. Zercher squats and trap-bar deadlifts lead (Judd\'s strength-phase lifts) with contrast jumps. First week: find your loads, 2 reps in the tank. 3-min rest floors.';
-           else if(p.week===11) msg='Block C — EXPRESS begins. Full MM Speed ladder on Day 2. Lifting volume drops ~35%.'; }
+  doneDays().push(p.day);
+  var open=openDays(), msg='';
+  if(open.length){ p.day=open[0]; }
+  else {
+    p.day=1; p.week++; state.weekDone={};
+    if(p.week>15){ p.week=1; p.cycle++; msg='Cycle '+p.cycle+' begins. New baseline — make sure your maxes reflect the deload re-tests.'; }
+    else { var nb=blockInfo(p.week);
+      if(nb.deload) msg='Deload week starts — half sets, −20%, re-test your maxes at the end of the week.';
+      else if(p.week===6) msg='Block B — LOAD begins. Zercher squats and trap-bar deadlifts lead (Judd\'s strength-phase lifts) with contrast jumps. First week: find your loads, 2 reps in the tank. 3-minute rest floors.';
+      else if(p.week===11) msg='Block C — EXPRESS begins. Full speed ladder on Day 2. Lifting volume drops by about a third.'; }
   }
   save();
   _scrollPending=true;
   renderToday();
   window.scrollTo(0,0);
-  if(msg) setTimeout(function(){ alert(msg); },150);
+  var head = status==='completed'? 'Session logged' : 'Day skipped';
+  var body = (status==='completed'? doneName+' — '+nSets+' sets saved.\n' : '')+'Next up: Day '+p.day+' — '+DAY_NAMES[p.day]+'.'+(msg? '\n\n'+msg : '');
+  tell(head, body);
 }
 
-/* ============ RENDER: HISTORY ============ */
-function renderHistory(){
-  var html='<h2>History</h2>';
-  /* exercise progression selector */
+/* ============ PLAN (week browser + program) ============ */
+var _planTab='week';
+function planTab(t){ _planTab=t; renderPlan(); }
+function renderPlan(){
+  var html='<div class="segrow" style="margin-bottom:8px;"><button class="seg'+(_planTab==='week'?' active':'')+'" onclick="planTab(\'week\')">Week</button><button class="seg'+(_planTab==='program'?' active':'')+'" onclick="planTab(\'program\')">Program</button></div>';
+  html += _planTab==='week'? weekHtml() : blocksHtml();
+  $('page-plan').innerHTML=html;
+}
+
+/* ============ PROGRESS (history) ============ */
+function renderProgress(){
+  var html='<h2>Progress</h2>';
   var exNames={};
   state.logs.forEach(function(lg){ lg.entries.forEach(function(en){ if(en.type==='sets' && en.sets && en.sets.length) exNames[en.ex]=1; }); });
   var names=Object.keys(exNames).sort();
   if(names.length){
-    html+='<div class="card"><div class="slotlabel">Exercise progression</div><select class="swap" style="max-width:100%; width:100%; margin-top:6px;" onchange="renderExHistory(this.value)"><option value="">— pick an exercise —</option>';
+    html+='<div class="card"><div class="slotlabel">Exercise progression</div><select class="field" style="margin-top:6px;" onchange="renderExHistory(this.value)"><option value="">— pick an exercise —</option>';
     names.forEach(function(n){ html+='<option>'+esc(n)+'</option>'; });
     html+='</select><div id="exhist"></div></div>';
   }
-  if(!state.logs.length) html+='<p class="muted small">No sessions logged yet. Your first completed day will appear here.</p>';
+  if(!state.logs.length) html+='<p class="muted small" style="margin-top:8px;">No sessions logged yet. Your first completed day will appear here.</p>';
+  else html+='<h3>Sessions</h3>';
   state.logs.slice().reverse().forEach(function(lg){
-    html+='<details><summary>'+fmtDate(lg.date)+' — '+esc(lg.dayName)+' <span class="muted">· C'+lg.cycle+' W'+lg.week+' · '+esc(lg.block)+(lg.status==='skipped'?' · SKIPPED':'')+'</span></summary>';
+    html+='<details><summary>'+fmtDate(lg.date)+' — '+esc(lg.dayName)+' <span class="muted">· C'+lg.cycle+' W'+lg.week+' · '+esc(lg.block)+(lg.status==='skipped'?' · skipped':'')+'</span></summary>';
     lg.entries.forEach(function(en){
       if(en.type==='sets'){
-        html+='<div class="histset"><b>'+esc(en.ex)+'</b> — '+(en.skipped?'skipped':(en.sets.length?esc(fmtSets(en.sets)):'no sets'))+'</div>';
+        html+='<div class="histset"><b>'+esc(en.ex)+'</b> — '+(en.skipped?'skipped':(en.sets.length?esc(fmtSets(en.sets,en.lt)):'no sets'))+'</div>';
       } else {
-        html+='<div class="histset">'+(en.checked?'✓':'○')+' '+esc(en.ex)+(en.note?' — <i>'+esc(en.note)+'</i>':'')+'</div>';
+        html+='<div class="histset">'+(en.checked?'✓':'○')+' '+esc(en.ex)+(en.val?' — <b>'+esc(en.val)+'</b> '+esc((en.metric||'').replace(/^best /,'')):'')+(en.note?' — <i>'+esc(en.note)+'</i>':'')+'</div>';
       }
     });
-    html+='<div class="rowbtns"><button class="mini ghost" onclick="deleteLog('+lg.id+')">Delete entry</button></div>';
-    html+='</details>';
+    html+='<div class="rowbtns"><button class="mini ghost" onclick="deleteLog('+lg.id+')">Delete entry</button></div></details>';
   });
-  document.getElementById('page-history').innerHTML=html;
+  $('page-progress').innerHTML=html;
 }
 function renderExHistory(name){
-  var el=document.getElementById('exhist');
+  var el=$('exhist');
   if(!name){ el.innerHTML=''; return; }
   var rows='';
   state.logs.slice().reverse().forEach(function(lg){
     lg.entries.forEach(function(en){
       if(en.type==='sets' && en.ex===name && en.sets.length){
-        var best=0; en.sets.forEach(function(s){ var e=(s.w||0)*(1+(s.r||0)/30); if(e>best)best=e; });
-        rows+='<tr><td>'+fmtDate(lg.date)+'</td><td>'+esc(fmtSets(en.sets))+'</td><td>'+(best?Math.round(best)+' kg':'—')+'</td></tr>';
+        var best=0; en.sets.forEach(function(s){ if(s.w>0 && s.r>0){ var e=s.w*(s.r+1)*0.0333+s.w; if(e>best) best=e; } });
+        rows+='<tr><td>'+fmtDate(lg.date)+'</td><td>'+esc(fmtSets(en.sets,en.lt))+'</td><td>'+(best?Math.round(best)+' kg':'—')+'</td></tr>';
       }
     });
   });
-  el.innerHTML = rows? '<table><tr><th>Date</th><th>Sets</th><th>Best e1RM</th></tr>'+rows+'</table>' : '<p class="muted small" style="margin-top:8px;">No logged sets for this exercise yet.</p>';
+  el.innerHTML = rows? '<table><tr><th>Date</th><th>Sets</th><th>Est. max</th></tr>'+rows+'</table>' : '<p class="muted small" style="margin-top:8px;">No logged sets for this exercise yet.</p>';
 }
 function deleteLog(id){
-  if(!confirm('Delete this session from history? (Does not move the program pointer.)')) return;
-  state.logs = state.logs.filter(function(l){ return l.id!==id; });
-  save(); renderHistory();
+  ask('Delete this session?', 'It is removed from your history. The program position does not change.', 'Delete', function(){
+    state.logs = state.logs.filter(function(l){ return l.id!==id; });
+    save(); renderProgress();
+  });
 }
 
-/* ============ RENDER: WEEK ============ */
+/* ============ MORE (settings + about) ============ */
+function renderMore(){
+  var e=state.e1rms;
+  var html='<h2>More</h2>';
+  html+='<h3>Maxes (kg) — drive all load targets</h3><div class="card"><div class="grid2">';
+  [['squat','Back squat'],['bench','Bench press'],['deadlift','Deadlift'],['chin','Chin-up (added kg)'],['ohp','Overhead press']].forEach(function(l){
+    html+='<div class="settingrow"><label>'+l[1]+'</label><input type="number" step="0.5" inputmode="decimal" value="'+(e[l[0]]||'')+'" onchange="setE1(\''+l[0]+'\',this.value)"></div>';
+  });
+  html+='</div>';
+  var sug='';
+  [['squat','Back Squat'],['bench','Flat Bench Press'],['deadlift','Conventional Deadlift'],['chin','Chin-Ups (weighted)'],['ohp','Standing Military Press']].forEach(function(l){
+    var lb=Math.round(logBestE1(l[1])*2)/2;
+    if(lb>(e[l[0]]||0)+0.4) sug+='<div class="histset">'+esc(l[1])+': your logs suggest <b>'+lb+' kg</b> (entered: '+(e[l[0]]||'—')+') <button class="mini" onclick="setE1(\''+l[0]+'\','+lb+');renderMore();">Apply</button></div>';
+  });
+  if(sug) html+='<div class="banner ok small"><b>From your logs</b> (best set of 8 reps or fewer, last 4 months):'+sug+'</div>';
+  var blk='';
+  ['Zercher Wave Squats','Trap-Bar Deadlift','Heels-Elevated Hack Squat','Flat DB Bench Press','KB SA Z Press'].forEach(function(n){
+    var x=exE1RM(n); if(x) blk+='<div class="histset">'+esc(n)+': <b>'+(Math.round(x.v*2)/2)+' kg</b> <span class="muted">'+(x.src==='est'?'estimate until you log it':'from your logs')+'</span></div>';
+  });
+  if(blk) html+='<div class="note" style="margin-top:4px;">Block-specific lifts track their own max:</div>'+blk;
+  html+='<div class="note" style="margin-top:8px;">Estimated max from a hard set of 8 reps or fewer: kg × (reps + 1) × 0.0333 + kg. Percentages are ceilings — open every exercise conservative and ramp.</div>';
+  html+='<div class="grid3" style="margin-top:8px;"><input id="calw" class="field" type="number" placeholder="kg" step="0.5" style="background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px;font-size:16px;"><input id="calr" type="number" placeholder="reps" style="background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px;font-size:16px;"><button class="mini" onclick="calcMax()">Calc</button></div><div id="calout" class="note" style="margin-top:6px;"></div></div>';
+
+  html+='<h3>Preferences</h3><div class="card">';
+  html+='<div class="settingrow"><label>Weight step for the − / + buttons (kg)</label><select class="field" onchange="state.step=parseFloat(this.value);save();">'+[1,1.25,2,2.5,5].map(function(v){ return '<option'+((state.step||2.5)===v?' selected':'')+'>'+v+'</option>'; }).join('')+'</select></div>';
+  html+='<label class="checkitem" style="align-items:center;"><input type="checkbox" '+(state.autoTimer!==false?'checked':'')+' onchange="state.autoTimer=this.checked;save();"><div class="body small">Start the rest timer when a set is logged</div></label>';
+  html+='<label class="checkitem" style="align-items:center; margin-top:10px;"><input type="checkbox" '+(state.setupDone?'checked':'')+' onchange="state.setupDone=this.checked;save();"><div class="body small">Setup done — hide the first-run banner</div></label></div>';
+
+  html+='<h3>Program position</h3><div class="card"><div class="grid3">';
+  html+='<div class="settingrow"><label>Cycle</label><input id="jc" type="number" min="1" value="'+state.pointer.cycle+'"></div>';
+  html+='<div class="settingrow"><label>Week (1–15)</label><input id="jw" type="number" min="1" max="15" value="'+state.pointer.week+'"></div>';
+  html+='<div class="settingrow"><label>Day (1–7)</label><input id="jd" type="number" min="1" max="7" value="'+state.pointer.day+'"></div>';
+  html+='</div><button class="mini" onclick="jumpPointer()">Move</button> <span class="note">Fixes mistakes or restarts a day. Today\'s unsaved sets are cleared.</span></div>';
+
+  html+='<h3>Data</h3><div class="card">';
+  html+='<div class="rowbtns" style="margin-top:0;"><button class="mini" onclick="exportData()">Export backup</button>';
+  html+='<label class="mini" style="display:inline-flex; align-items:center; cursor:pointer;">Import backup<input type="file" accept=".json" style="display:none" onchange="importData(this)"></label>';
+  html+='<button class="mini ghost" onclick="resetAll()">Reset all</button></div>';
+  html+='<div class="note" style="margin-top:8px;">'+(PERSISTENT?'Data saves automatically on this device and works offline. Export a backup every few weeks.':'Preview mode — this environment cannot save.')+'</div></div>';
+
+  html+='<h3>About</h3><details><summary>The philosophy behind RAMSES</summary>'+aboutHtml()+'</details>';
+  html+='<a class="opt" href="madagascar.html" style="text-decoration:none;"><div class="o1">Travel pack</div><div class="o2">Bands, dumbbell and kettlebell sessions for when you are away from the gym</div></a>';
+  $('page-more').innerHTML=html;
+}
+function calcMax(){ var w=parseFloat($('calw').value), r=parseFloat($('calr').value); if(w&&r) $('calout').textContent='Estimated max ≈ '+(w*(r+1)*0.0333+w).toFixed(1)+' kg'; }
+function setE1(k,v){ state.e1rms[k]= (v===''? null : parseFloat(v)); state.setupDone=true; save(); }
+function jumpPointer(){
+  var c=parseInt($('jc').value,10)||1;
+  var w=Math.min(15,Math.max(1,parseInt($('jw').value,10)||1));
+  var d=Math.min(7,Math.max(1,parseInt($('jd').value,10)||1));
+  state.pointer={cycle:c,week:w,day:d}; state.draft=null; state.weekDone={}; save(); _scrollPending=true; showPage('today');
+}
+function resetAll(){
+  ask('Erase everything?', 'Logs, maxes and program position are all removed. This cannot be undone — export a backup first if unsure.', 'Erase everything', function(){
+    state=defaultState(); save(); showPage('today');
+  });
+}
+function exportData(){
+  var blob=new Blob([JSON.stringify(state,null,1)],{type:'application/json'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='ramses-backup-'+todayISO()+'.json'; a.click();
+  state.lastExport=Date.now(); save();
+}
+function importData(inp){
+  var f=inp.files[0]; if(!f) return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{ var s=JSON.parse(rd.result);
+      if(s && s.pointer && s.logs){ state=s; migrate(); save(); showPage('today'); tell('Backup restored','Your history and program position are back.'); }
+      else tell('Not a backup file','That file does not look like a RAMSES backup.');
+    }catch(e){ tell('Could not read the file','The backup file could not be opened.'); }
+  };
+  rd.readAsText(f);
+}
+/* ============ WEEK BROWSER ============ */
 var DAY_BRIEF = { 2:'Accels · resisted/hill slot · sub-max 40s (full ladder in Block C) · agility · hip-flexor core', 7:'Zone 2 45–60 min conversational + 10–20 min mobility' };
 function dayBrief(d, bi, cycle){
   if(DAY_BRIEF[d]) return DAY_BRIEF[d];
   return dayTemplate(d,bi).filter(function(it){ return it.type==='sets'; }).map(function(it){ return getChoiceFor(it.id,it.menu,it.ex,cycle,bi); }).join(' · ');
 }
-function renderWeek(){
+function weekHtml(){
   var p=state.pointer, curBi=blockInfo(p.week);
   if(!window._wkView) window._wkView = null;
   var v = window._wkView || {code:curBi.code, wk:(curBi.deload?'DL':curBi.wk)};
@@ -1061,7 +1666,7 @@ function renderWeek(){
   var isCur = (absWeek===p.week);
   var bm = bi.deload? BLOCK_META.D : BLOCK_META[bi.code];
 
-  var html='<h2>Week overview</h2>';
+  var html='';
   /* browser controls */
   html+='<div class="wkctl"><div class="segrow">';
   ['A','B','C'].forEach(function(c){
@@ -1093,7 +1698,7 @@ function renderWeek(){
     html+='</details>';
   }
   html+='<div class="banner small">Spacing is deliberate (UNL): sprints on D2 when the CNS is freshest, heavy quads the day after, hinge + Nordics on D6 — three days before the next sprint day. Don\'t reshuffle D2 next to leg days.</div>';
-  document.getElementById('page-week').innerHTML=html;
+  return html;
 }
 function wkSel(code, wk){
   var p=state.pointer, curBi=blockInfo(p.week);
@@ -1101,17 +1706,18 @@ function wkSel(code, wk){
   if(code) v.code=code;
   if(wk) v.wk = (wk==='DL')?'DL':parseInt(wk);
   window._wkView=v;
-  renderWeek();
+  renderPlan();
 }
-function wkReset(){ window._wkView=null; renderWeek(); }
+function wkReset(){ window._wkView=null; renderPlan(); }
 
-/* ============ RENDER: HOME ============ */
-function renderHome(){
+
+/* ============ ABOUT ============ */
+function aboutHtml(){
   var html='';
-  html+='<div class="card" style="text-align:center; padding:22px 16px;">'+
+  html+='<div style="text-align:center; padding:16px 0 6px;">'+
     '<svg style="width:84px;height:84px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="64" height="64" rx="14" fill="#131512"/><rect x="15" y="5" width="34" height="49" rx="17" fill="#D9C89A"/><line x1="24" y1="59" x2="40" y2="59" stroke="#D9C89A" stroke-width="3.5"/><path d="M41.83 41.5V40.61C41.07 40.18 40.77 39.69 40.77 38.64C40.64 31.56 40.51 31.23 37.45 29.91C40.15 28.86 41.5 26.92 41.5 23.99C41.5 20.27 39.29 17.5 35.05 17.5H22.17V41.5H27.11V31.99H32.77C34.91 31.99 35.84 32.84 35.84 34.85L35.77 37.38C35.77 39.62 35.9 40.35 36.53 41.5ZM36.56 24.68C36.56 26.82 35.87 27.87 33.07 27.87H27.11V21.62H33.07C35.77 21.62 36.56 22.6 36.56 24.68Z" fill="#131512"/></svg>'+
     '<h2 style="margin:10px 0 2px; letter-spacing:.14em; font-style:italic;">RAMSES</h2>'+
-    '<div class="muted small" style="text-transform:uppercase; letter-spacing:.12em; font-size:.66rem;">Resistance · Athleticism · Muscle · Speed · Endurance · Strength</div><div class="muted small" style="margin-top:2px; font-size:.68rem;">Sherif\'s Hybrid Athlete Program</div>'+
+    '<div class="muted small" style="text-transform:uppercase; letter-spacing:.12em; font-size:.75rem;">Resistance · Athleticism · Muscle · Speed · Endurance · Strength</div><div class="muted small" style="margin-top:2px; font-size:.75rem;">Sherif\'s Hybrid Athlete Program</div>'+
     '<div class="note" style="margin-top:10px;">Strength you can see. Speed you can use. Built to run for years.</div></div>';
   html+='<h3>What this is</h3><p class="small">One permanent six-day training week, cycled through repeating 15-week blocks, that builds and keeps a muscular, lean physique while systematically training everything bodybuilding never touches: power, speed, agility and an engine. Built from Judd Lienhard\'s MASS Method — his programs, his published principles, his structure and sprint articles — fused with 16 years of your own training and your proven exercise pool.</p>';
   html+='<h3>MASS: the foundation</h3><p class="small">MASS = Movement, Athleticism, Strength, Speed. The core claims: train movement patterns, not just muscles; small precise doses of true high-intensity work (heavy lifts, jumps, sprints) buy disproportionate returns; the dead-stop lift, the athletic pushup and the sprint are skills to be practiced, not punishments; and everything is periodized, because no body can chase every adaptation at once.</p>';
@@ -1120,16 +1726,16 @@ function renderHome(){
   html+='<h3>Muscle kept, athlete built</h3><p class="small">The physique is protected by audit, not hope: every muscle stays in the 10–20 effective-set weekly band at ~2×/week frequency, with the hypertrophy rules baked into every card — full range of motion, the 6–8 rep compound sweet spot, long compound rests, failure reserved for isolation. Roughly 60% of the program serves athleticism, 40% serves the mirror — and each feeds the other.</p>';
   html+='<h3>Power and speed, rationed like medicine</h3><p class="small">Rate of force development is trained daily but cheaply: one dead-stop set per pattern, a few ballistic sets, extensive plyos as primers. Sprinting — the most potent and most expensive stimulus here — is earned through tissue prep (Bulgarians, RDLs, Nordics, hip-flexor work, bounding) and rationed hard: never more than 5 all-out reps, ≥3 minutes between them, never within 48 hours of heavy hamstring work.</p>';
   html+='<h3>How the app enforces it</h3><p class="small">Today always shows the correct session for exactly where you are in the cycle — waves, loads, deloads and the speed ladder adjust themselves. Each block has its own kit — a session designed as a set, with one checked substitute per slot — and the same kit returns every cycle, so overload is measured like-for-like. Completing a day advances the pointer; your history builds the evidence. Your jobs: show up, log honestly, re-test at deloads, export a backup when nudged.</p>';
-  html+='<div class="banner" style="border-color:var(--gold);"><b>Travel block Aug 18–31:</b> the <a href="madagascar.html" style="color:var(--gold);">Madagascar Pack</a> — speed sessions + Judd\'s bands/DB/KB workouts. RAMSES Cycle 1 starts Sept 1.</div>';
   html+='<div class="banner ok small">Built on Judd Lienhard\'s MASS Method programs and published principles · UNL structure · tolerance-bucket periodization · MM Speed sprint ladder · personalized for Sherif, Aug 2026.</div>';
-  document.getElementById('page-home').innerHTML=html;
+  return html;
 }
 
-/* ============ RENDER: BLOCKS ============ */
-function renderBlocks(){
+
+/* ============ PROGRAM ============ */
+function blocksHtml(){
   var p=state.pointer;
-  var html='<h2>Program</h2>';
-  html+='<details style="border-left:4px solid var(--accent);"><summary>The principles — why this program is built this way</summary>'+
+  var html='';
+  html+='<details style="border-left:4px solid var(--hi);"><summary>The principles — why this program is built this way</summary>'+
     '<div class="histset" style="margin-top:8px;"><b>1 · One skeleton, forever.</b> The week never changes shape, so the same lifts can be progressively overloaded for years. Variety comes from block dials and exercise rotation — never from restructuring.</div>'+
     '<div class="histset"><b>2 · The nervous system runs the week (UNL).</b> Days are ordered by CNS demand, not body part: moderate start → sprint day when wiring is freshest → heavy-leg peak → deliberate descent back to full recovery. Sprinting taxes the CNS more than anything else you do; it gets the freshest slot.</div>'+
     '<div class="histset"><b>3 · Every quality at its effective dose (the tolerance bucket).</b> You cannot fill every bucket at once. Each block runs ONE quality at its optimal dose while the rest hold at minimal effective dose — which is smaller than intuition says, and capabilities you have already built return fast.</div>'+
@@ -1146,85 +1752,26 @@ function renderBlocks(){
   var rows=[['1–4','A — BUILD'],['5','Deload + e1RM re-test'],['6–9','B — LOAD'],['10','Deload + re-test'],['11–14','C — EXPRESS'],['15','Deload → next cycle']];
   rows.forEach(function(r,i){
     var cur=(i===0&&p.week<=4)||(i===1&&p.week===5)||(i===2&&p.week>=6&&p.week<=9)||(i===3&&p.week===10)||(i===4&&p.week>=11&&p.week<=14)||(i===5&&p.week===15);
-    html+='<tr><td'+(cur?' class="cur"':'')+'>'+r[0]+'</td><td>'+r[1]+(cur?' <span style="color:var(--accent);font-size:.72rem;">← now (cycle '+p.cycle+')</span>':'')+'</td></tr>';
+    html+='<tr><td'+(cur?' class="cur"':'')+'>'+r[0]+'</td><td>'+r[1]+(cur?' <span style="color:var(--accent);font-size:.76rem;">← now (cycle '+p.cycle+')</span>':'')+'</td></tr>';
   });
   html+='</table>';
 
-  html+='<div class="card" style="border-left:4px solid var(--blue);"><div class="bname">Block A — BUILD <span class="muted small">wks 1–4 (+ deload wk 5)</span></div>'+
+  html+='<div class="card" style="border-left:4px solid var(--hi);"><div class="bname">Block A — BUILD <span class="muted small">wks 1–4 (+ deload wk 5)</span></div>'+
     '<div class="note" style="margin-top:6px;">Hypertrophy bias — your MM Hypertrophy analogue.</div>'+
     '<div class="histset" style="margin-top:6px;">· Main lifts: MM intensification wave 12-10-10-8 → 8-8-6-6 → 8-6-6-4 → 8-6-6-12 (back-off AMRAP)<br>· Kit: flat bench · back squat · conventional deadlift (1×3 + 2×5, no high-rep pulls) · MM chin scheme · seated-row wave<br>· Extra accessory sets; MM failure sets live here (chins, dips, leg extensions)<br>· One dead-stop set per pattern; ballistic power at minimum dose<br>· D2 holds at accels + resisted + sub-max level, modest volume</div></div>';
-  html+='<div class="card" style="border-left:4px solid var(--accent);"><div class="bname">Block B — LOAD <span class="muted small">wks 6–9 (+ deload wk 10)</span></div>'+
+  html+='<div class="card" style="border-left:4px solid var(--hi);"><div class="bname">Block B — LOAD <span class="muted small">wks 6–9 (+ deload wk 10)</span></div>'+
     '<div class="note" style="margin-top:6px;">Strength/power bias — Judd\'s strength waves from the MASS powerbuilding (H3) strength phase. Note: his actual MM Strength program keeps a linear-speed day and an agility day inside the strength week — exactly what this skeleton does.</div>'+
     '<div class="histset" style="margin-top:6px;">· Kit (Judd\'s own strength-phase lifts): Zercher wave squats · trap-bar deadlift · flat bench — each tracks its own max<br>· Waves: 5-4-4-3 → 6-6-4-4 → 6-4-4-2 → 4-3-3-2 @ ~83–90%<br>· Dead-stop tools every pattern: pin bench · block bench · box squat · dead-stop Zercher · Pendlay<br>· Contrast supersets ON: Zercher squat⇄broad jumps · trap-bar DL⇄trap-bar jumps · bench⇄plyo pushups · Bulgarians⇄split jumps<br>· Fewer accessory sets; 3-min rest floors on all main work</div></div>';
-  html+='<div class="card" style="border-left:4px solid var(--gold);"><div class="bname">Block C — EXPRESS <span class="muted small">wks 11–14 (+ deload wk 15)</span></div>'+
+  html+='<div class="card" style="border-left:4px solid var(--hi);"><div class="bname">Block C — EXPRESS <span class="muted small">wks 11–14 (+ deload wk 15)</span></div>'+
     '<div class="note" style="margin-top:6px;">Athletic bias — your in-house MM Speed/Phase-3 analogue.</div>'+
     '<div class="histset" style="margin-top:6px;">· D2 runs the full MM Speed ladder: resisted/stairs → accels + sub-max → 3×40 full → 4×40 → 5×40 (≥3 min rests)<br>· Second short speed dose opens D6 (bounding, box/stair jump-ups or sled, ~15 min); tempo moves to D5<br>· Kit: back squat and conventional deadlift return at 3×4 crisp @ ~82%; step-ups replace split-stance work (the ladder already loads it); athletic pushups and DB clean-to-overhead come in<br>· D5 shortened; optional agility/METCON finisher weekly</div></div>';
   html+='<div class="card" style="border-left:4px solid var(--muted);"><div class="bname">Deload <span class="muted small">wks 5 · 10 · 15</span></div>'+
     '<div class="histset" style="margin-top:6px;">· Half sets, −20% load, every rep crisp — speed work stays sharp at low volume<br>· Zone 2 and mobility in full<br>· Last 2–3 days: re-test the five e1RMs (top set ≤8 reps, ~1 in reserve) and update them in Settings — the next block\'s loads come from them</div></div>';
   html+='<div class="banner small">Hard rules across all blocks: ≥3 min per all-out sprint rep (~20:1 rest:work — speed is never cardio) · never sprint within 48 h of heavy hams/adductors/Nordics · isolation may hit failure, barbell compounds stop 1–2 short · the day\'s label is its CNS load — swap days when sleep or drive is off rather than grinding.</div>';
   html+='<div class="banner ok small"><b>Judd\'s loading rules</b> (from his own program guidance): first set of every exercise conservative — a couple of reps in the tank — then ramp across sets and across weeks; never chase PRs in week 1 of a block with unfamiliar movements; technique breakdown, not failure, is the signal to back off. Listed rests are minimums: rest until your heart rate is down and the next set can be done safely and as well as the last — 1–4 min on strength/power work; 30–45 s only for end-of-session accessories.</div>';
-  document.getElementById('page-blocks').innerHTML=html;
+  return html;
 }
 
-/* ============ RENDER: SETTINGS ============ */
-function renderSettings(){
-  var e=state.e1rms;
-  var html='<h2>Settings</h2>';
-  html+='<h3>e1RMs (kg) — drive all load targets</h3><div class="card"><div class="grid2">';
-  [['squat','Squat'],['bench','Bench'],['deadlift','Deadlift'],['chin','Weighted chin (added kg)'],['ohp','Overhead press']].forEach(function(l){
-    html+='<div class="settingrow"><label>'+l[1]+'</label><input type="number" step="0.5" inputmode="decimal" value="'+(e[l[0]]||'')+'" onchange="setE1(\''+l[0]+'\',this.value)"></div>';
-  });
-  html+='</div>';
-  var sug='';
-  [['squat','Back Squat'],['bench','Flat Bench Press'],['deadlift','Conventional Deadlift'],['chin','Chin-Ups (weighted)'],['ohp','Standing Military Press']].forEach(function(l){
-    var lb=Math.round(logBestE1(l[1])*2)/2;
-    if(lb>(e[l[0]]||0)+0.4) sug+='<div class="histset">'+esc(l[1])+': your logs suggest <b>'+lb+' kg</b> (entered: '+(e[l[0]]||'—')+') <button class="mini" onclick="setE1(\''+l[0]+'\','+lb+');renderSettings();">Apply</button></div>';
-  });
-  if(sug) html+='<div class="banner ok small" style="margin-top:8px;"><b>From your logs</b> (best set of 8 reps or fewer, last 4 months):'+sug+'</div>';
-  var blk='';
-  ['Zercher Wave Squats','Trap-Bar Deadlift','Heels-Elevated Hack Squat','Flat DB Bench Press','KB SA Z Press'].forEach(function(n){
-    var x=exE1RM(n); if(x) blk+='<div class="histset">'+esc(n)+': <b>'+(Math.round(x.v*2)/2)+' kg</b> <span class="muted">'+(x.src==='est'?'estimate until you log it':'from your logs')+'</span></div>';
-  });
-  if(blk) html+='<div class="note" style="margin-top:8px;">Block-specific lifts track their own max:</div>'+blk;
-  html+='<div class="note">Epley from a hard top set (≤8 reps, ~1 left): e1RM = kg × (reps+1) × 0.0333 + kg. Percentages are ceilings, not commands — per Judd: open every exercise conservative and ramp up across sets and weeks. Quick calc:</div>';
-  html+='<div class="grid3" style="margin-top:8px;"><input id="calw" type="number" placeholder="kg" step="0.5" style="background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px;"><input id="calr" type="number" placeholder="reps" style="background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px;"><button class="mini" onclick="var w=parseFloat(document.getElementById(\'calw\').value),r=parseFloat(document.getElementById(\'calr\').value); if(w&&r)document.getElementById(\'calout\').textContent=\'e1RM ≈ \'+ (w*(r+1)*0.0333+w).toFixed(1)+\' kg\';">Calc</button></div><div id="calout" class="note" style="margin-top:6px;"></div></div>';
-
-  html+='<h3>Program pointer</h3><div class="card"><div class="grid3">';
-  html+='<div class="settingrow"><label>Cycle</label><input id="jc" type="number" min="1" value="'+state.pointer.cycle+'"></div>';
-  html+='<div class="settingrow"><label>Week (1–15)</label><input id="jw" type="number" min="1" max="15" value="'+state.pointer.week+'"></div>';
-  html+='<div class="settingrow"><label>Day (1–7)</label><input id="jd" type="number" min="1" max="7" value="'+state.pointer.day+'"></div>';
-  html+='</div><button class="mini" onclick="jumpPointer()">Move pointer</button> <span class="note">Use this to fix mistakes or restart a day. Draft for the current day is cleared.</span></div>';
-
-  html+='<h3>Data</h3><div class="card">';
-  html+='<button class="mini" onclick="exportData()">Export backup (JSON)</button> ';
-  html+='<label class="mini" style="display:inline-block; cursor:pointer;">Import backup<input type="file" accept=".json" style="display:none" onchange="importData(this)"></label> ';
-  html+='<button class="mini ghost" onclick="if(confirm(\'Erase EVERYTHING — logs, e1RMs, pointer?\')){state=defaultState();save();renderAll();}">Reset all</button>';
-  html+='<div class="note" style="margin-top:8px;">'+(PERSISTENT?'✓ Data saves automatically in this browser. Export a backup every few weeks anyway.':'⚠ PREVIEW MODE — this environment cannot save. Download the file and open it in your phone/computer browser; data will then persist.')+'</div>';
-  html+='<div class="note" style="margin-top:6px;">Phone setup: save this file → open in Safari/Chrome → Share → Add to Home Screen. It behaves like an app from then on.</div></div>';
-
-  html+='<div class="card"><label class="checkitem" style="align-items:center;"><input type="checkbox" '+(state.autoTimer!==false?'checked':'')+' onchange="state.autoTimer=this.checked;save();"><div class="body small">Auto-start rest timer when a set is logged</div></label>'+
-  '<label class="checkitem" style="align-items:center; margin-top:10px;"><input type="checkbox" '+(state.setupDone?'checked':'')+' onchange="state.setupDone=this.checked;save();renderToday();"><div class="body small">Setup done — hide the first-run banner</div></label></div>';
-  document.getElementById('page-settings').innerHTML=html;
-}
-function setE1(k,v){ state.e1rms[k]= v===''?null:parseFloat(v); state.setupDone=true; save(); }
-function jumpPointer(){
-  var c=parseInt(document.getElementById('jc').value)||1;
-  var w=Math.min(15,Math.max(1,parseInt(document.getElementById('jw').value)||1));
-  var d=Math.min(7,Math.max(1,parseInt(document.getElementById('jd').value)||1));
-  state.pointer={cycle:c,week:w,day:d}; state.draft=null; save(); showPage('today'); renderAll();
-}
-function exportData(){
-  var blob=new Blob([JSON.stringify(state,null,1)],{type:'application/json'});
-  var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-  a.download='hybrid-athlete-backup-'+todayISO()+'.json'; a.click();
-  state.lastExport=Date.now(); save();
-}
-function importData(inp){
-  var f=inp.files[0]; if(!f) return;
-  var rd=new FileReader();
-  rd.onload=function(){ try{ var s=JSON.parse(rd.result); if(s && s.pointer && s.logs){ state=s; save(); renderAll(); alert('Backup restored.'); } else alert('Not a valid backup file.'); }catch(e){ alert('Could not read backup.'); } };
-  rd.readAsText(f);
-}
 
 /* ============ REST TIMER ============ */
 var restT={end:0,total:0,label:'',iv:null};
@@ -1265,29 +1812,25 @@ function buzz(){
   }catch(e){}
 }
 
+
 /* ============ NAV & INIT ============ */
 function showPage(name){
-  var pb=document.getElementById('pbar'); if(pb) pb.style.display = (name==='today')?'block':'none';
+  var pb=$('pbar'); if(pb) pb.style.display = (name==='today')?'block':'none';
   document.querySelectorAll('section.page').forEach(function(s){ s.classList.remove('show'); });
-  document.getElementById('page-'+name).classList.add('show');
+  $('page-'+name).classList.add('show');
   document.querySelectorAll('nav.bottom button').forEach(function(b){ b.classList.toggle('active', b.dataset.page===name); });
   if(name==='today') renderToday();
-  if(name==='history') renderHistory();
-  if(name==='home') renderHome();
-  if(name==='week') renderWeek();
-  if(name==='blocks') renderBlocks();
-  if(name==='settings') renderSettings();
+  if(name==='plan') renderPlan();
+  if(name==='progress') renderProgress();
+  if(name==='more') renderMore();
+  renderPointer();
   window.scrollTo(0,0);
 }
 document.querySelectorAll('nav.bottom button').forEach(function(b){ b.addEventListener('click', function(){ showPage(b.dataset.page); }); });
-
-function renderAll(){ renderPointer(); renderToday(); }
-document.getElementById('storagebanner').innerHTML = PERSISTENT? '' : '<div class="banner warn small"><b>Preview mode:</b> data cannot be saved here. Download this file and open it in your phone browser (then Add to Home Screen) for full app behaviour with saved history.</div>';
-renderAll();
-if(!state.setupDone){ showPage('home'); }
-setTimeout(function(){ var sp=document.getElementById('splash'); if(sp&&sp.parentNode) sp.parentNode.removeChild(sp); },1400);
+$('storagebanner').innerHTML = PERSISTENT? '' : '<div class="banner warn small"><b>Preview mode:</b> data cannot be saved here. Open the app from your home screen for saved history.</div>';
+showPage('today');
+setTimeout(function(){ var sp=$('splash'); if(sp&&sp.parentNode) sp.parentNode.removeChild(sp); },1400);
 if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serviceWorker.register('./sw.js').catch(function(){}); }
-
 </script>
 </body>
 </html>
